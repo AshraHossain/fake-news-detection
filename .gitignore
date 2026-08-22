@@ -8,3 +8,4 @@ graphify-out/.graphify_*
 __pycache__/
 *.py[cod]
 .venv/
+data/*.tsv

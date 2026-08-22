@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake News Detector</title>
+<style>
+  :root {
+    --bg: oklch(97% 0.01 250);
+    --surface: oklch(100% 0 0);
+    --ink: oklch(22% 0.02 260);
+    --muted: oklch(55% 0.02 260);
+    --line: oklch(90% 0.01 260);
+    --fake: oklch(58% 0.19 25);
+    --real: oklch(58% 0.13 155);
+    --accent: oklch(55% 0.16 265);
+    --shadow: 0 1px 2px oklch(20% 0.03 260 / 0.06), 0 8px 24px oklch(20% 0.03 260 / 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: oklch(18% 0.02 265);
+      --surface: oklch(23% 0.02 265);
+      --ink: oklch(94% 0.01 260);
+      --muted: oklch(68% 0.02 260);
+      --line: oklch(32% 0.02 265);
+      --fake: oklch(66% 0.18 25);
+      --real: oklch(70% 0.14 155);
+      --accent: oklch(72% 0.14 265);
+      --shadow: 0 1px 2px oklch(0% 0 0 / 0.3), 0 10px 30px oklch(0% 0 0 / 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 4rem) 1.25rem 5rem; }
+  header { margin-bottom: 2rem; }
+  h1 {
+    font-size: clamp(1.9rem, 1rem + 4vw, 3rem); line-height: 1.05; letter-spacing: -0.03em;
+    margin: 0 0 0.4rem; font-weight: 680;
+  }
+  h1 .em { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 1.02rem; max-width: 34rem; }
+  textarea {
+    width: 100%; min-height: 9rem; resize: vertical; padding: 1rem 1.1rem;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+    color: var(--ink); font: inherit; font-size: 1rem; box-shadow: var(--shadow);
+  }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .row { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.9rem; flex-wrap: wrap; }
+  button {
+    font: inherit; font-weight: 600; padding: 0.7rem 1.4rem; border: none; border-radius: 11px;
+    background: var(--accent); color: oklch(99% 0 0); cursor: pointer; letter-spacing: 0.01em;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  button:hover { filter: brightness(1.07); }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hint { color: var(--muted); font-size: 0.85rem; }
+  .card {
+    margin-top: 1.6rem; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .verdict { display: flex; align-items: baseline; gap: 0.75rem; padding: 1.3rem 1.4rem 0.6rem; }
+  .verdict .label { font-size: 1.7rem; font-weight: 720; letter-spacing: -0.02em; }
+  .verdict.fake .label { color: var(--fake); }
+  .verdict.real .label { color: var(--real); }
+  .verdict .p { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+  .meter { height: 8px; background: color-mix(in oklch, var(--line) 70%, transparent); margin: 0 1.4rem; border-radius: 99px; overflow: hidden; }
+  .meter > i { display: block; height: 100%; border-radius: 99px; transition: width .5s cubic-bezier(0.16,1,0.3,1); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.4rem; padding: 1.2rem 1.4rem 1.5rem; }
+  @media (max-width: 34rem) { .grid { grid-template-columns: 1fr; } }
+  .grid h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 0 0.6rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip {
+    font-size: 0.85rem; padding: 0.25rem 0.6rem; border-radius: 8px; font-variant-numeric: tabular-nums;
+    border: 1px solid transparent;
+  }
+  .chip.f { background: color-mix(in oklch, var(--fake) 15%, transparent); color: var(--fake); border-color: color-mix(in oklch, var(--fake) 30%, transparent); }
+  .chip.r { background: color-mix(in oklch, var(--real) 15%, transparent); color: var(--real); border-color: color-mix(in oklch, var(--real) 30%, transparent); }
+  .err { margin-top: 1.4rem; padding: 0.9rem 1.1rem; border-radius: 12px; background: color-mix(in oklch, var(--fake) 12%, var(--surface)); color: var(--fake); border: 1px solid color-mix(in oklch, var(--fake) 30%, transparent); }
+  footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  footer code { background: color-mix(in oklch, var(--line) 60%, transparent); padding: 0.1rem 0.35rem; border-radius: 5px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Is it <span class="em">fake</span>?</h1>
+    <p class="sub">Paste a news article. The model scores how much it reads like the FAKE-labelled articles in its training corpus &mdash; and shows the words that tipped it.</p>
+  </header>
+
+  <textarea id="text" placeholder="Paste article title and body here&hellip;" spellcheck="false"></textarea>
+  <div class="row">
+    <button id="go">Analyze</button>
+    <span class="hint" id="hint">&#8984;/Ctrl + Enter</span>
+  </div>
+
+  <div id="err" class="err hidden"></div>
+
+  <div id="card" class="card hidden">
+    <div class="verdict" id="verdict">
+      <span class="label" id="vlabel"></span>
+      <span class="p" id="vp"></span>
+    </div>
+    <div class="meter"><i id="bar"></i></div>
+    <div class="grid">
+      <div>
+        <h3>Pushed toward fake</h3>
+        <div class="chips" id="fake"></div>
+      </div>
+      <div>
+        <h3>Pushed toward real</h3>
+        <div class="chips" id="real"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Stylometry, not fact-checking &mdash; it detects publisher style, not truth. Trained on a 2016 US-election corpus; expect drops elsewhere. API: <code>POST /explain</code>.
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const chip = (t, cls) => `<span class="chip ${cls}">${t.term} <b>${t.weight > 0 ? "+" : ""}${t.weight}</b></span>`;
+
+async function analyze() {
+  const text = $("text").value.trim();
+  $("err").classList.add("hidden");
+  if (text.length < 20) { showErr("Need at least ~20 characters to classify."); return; }
+  $("go").disabled = true; $("go").textContent = "Analyzing…";
+  try {
+    const res = await fetch("/explain", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+    const data = await res.json();
+    if (!res.ok) { showErr(data.detail || "Request failed."); return; }
+    render(data);
+  } catch (e) {
+    showErr("Could not reach the API.");
+  } finally {
+    $("go").disabled = false; $("go").textContent = "Analyze";
+  }
+}
+
+function render(d) {
+  const fake = d.label === "FAKE";
+  $("card").classList.remove("hidden");
+  $("verdict").className = "verdict " + (fake ? "fake" : "real");
+  $("vlabel").textContent = fake ? "Likely FAKE" : "Likely REAL";
+  const pct = Math.round(d.p_fake * 100);
+  $("vp").textContent = `P(fake) = ${d.p_fake.toFixed(3)}`;
+  const bar = $("bar");
+  bar.style.width = pct + "%";
+  bar.style.background = fake ? "var(--fake)" : "var(--real)";
+  $("fake").innerHTML = d.pushed_fake.length ? d.pushed_fake.map((t) => chip(t, "f")).join("") : "<span class='hint'>none</span>";
+  $("real").innerHTML = d.pushed_real.length ? d.pushed_real.map((t) => chip(t, "r")).join("") : "<span class='hint'>none</span>";
+}
+
+function showErr(msg) { const e = $("err"); e.textContent = msg; e.classList.remove("hidden"); $("card").classList.add("hidden"); }
+
+$("go").addEventListener("click", analyze);
+$("text").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") analyze(); });
+</script>
+</body>
+</html>

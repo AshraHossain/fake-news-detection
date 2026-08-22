@@ -98,6 +98,19 @@ def test_train_predict_roundtrip() -> None:
     assert hits[0]["p_fake"] > 0.5 > hits[1]["p_fake"], hits
 
 
+def test_explain_signs_track_label() -> None:
+    split = data.make_split(synthetic_frame(), test_size=0.25, seed=7)
+    pipeline, _ = model.train(split, seed=7)
+
+    result = model.explain(pipeline, FAKE_PHRASES[0] * 8)
+    assert result["label"] == "FAKE", result
+    # Sign convention: positive weight => pushes FAKE. If the fold-averaging or
+    # the classes_[0] flip were wrong, a FAKE verdict would show negative drivers.
+    assert result["pushed_fake"], "a confident FAKE call must expose FAKE drivers"
+    assert all(t["weight"] > 0 for t in result["pushed_fake"]), result["pushed_fake"]
+    assert all(t["weight"] < 0 for t in result["pushed_real"]), result["pushed_real"]
+
+
 def test_predict_rejects_bad_input() -> None:
     split = data.make_split(synthetic_frame(), test_size=0.25, seed=7)
     pipeline, _ = model.train(split, seed=7)

@@ -19,6 +19,19 @@ The deep model is included in `fnd/deep.py` for reference, but the linear
 baseline wins here by ~20 points. Frozen 50-dimensional embeddings truncated to
 54 tokens throw away most of the article, and 54 tokens is roughly a headline.
 
+### The 95% is domain-bound
+
+On the **LIAR** dataset (short political claims — a different distribution), the
+same model scores **0.4738**, below chance:
+
+| | in-domain (news.csv) | cross-domain (LIAR) |
+|---|---|---|
+| Accuracy | 0.9492 | **0.4738** |
+
+That collapse is the honest headline: the model learned article/publisher
+*style*, not truthfulness. Reproduce with `python scripts/crossdomain_eval.py`.
+Full detail and intended-use limits in [MODEL_CARD.md](MODEL_CARD.md).
+
 ## Usage
 
 ```bash
@@ -39,6 +52,13 @@ python -m fnd.cli predict --file article.txt
 
 `predict` also accepts `--text "..."` or piped stdin, and emits
 `{"label": "FAKE", "p_fake": 0.98}`.
+
+`explain` classifies *and* shows which words drove the call:
+
+```bash
+python -m fnd.cli explain --text "SHOCKING: the rigged election the media refuses to report."
+# -> label, p_fake, pushed_fake:[rigged, shocking, refuses...], pushed_real:[...]
+```
 
 ```bash
 python tests/test_fnd.py
@@ -79,12 +99,15 @@ curl -X POST localhost:8000/predict -H 'content-type: application/json' \
 # {"label":"REAL","p_fake":0.22}
 ```
 
-`GET /health` reports model readiness; interactive docs at `/docs`. Under-length
-or empty text returns `422`, not a guess. To run without Docker:
+Endpoints: `GET /` (a small web UI — textarea in, verdict + highlighted driver
+words out), `POST /predict`, `POST /explain`, `GET /health`, `/docs`.
+Under-length or empty text returns `422`, not a guess. To run without Docker:
 
 ```bash
 pip install -r requirements-api.txt && uvicorn fnd.api:app
 ```
+
+Open `http://localhost:8000/` for the UI.
 
 Optional deep model:
 
@@ -99,8 +122,11 @@ pip install -r requirements-deep.txt && python -m fnd.cli deep-train
 | `fnd/data.py` | download, validate, clean, stratified split |
 | `fnd/model.py` | pipeline, train/evaluate/save/load/predict |
 | `fnd/deep.py` | optional GloVe + Conv1D + LSTM |
-| `fnd/api.py` | FastAPI `/predict` + `/health` |
-| `fnd/cli.py` | `download` / `train` / `evaluate` / `predict` / `deep-train` |
+| `fnd/api.py` | FastAPI `/`, `/predict`, `/explain`, `/health` |
+| `fnd/static/index.html` | self-contained web UI |
+| `fnd/cli.py` | `download` / `train` / `evaluate` / `predict` / `explain` / `deep-train` |
+| `scripts/crossdomain_eval.py` | LIAR cross-domain honesty check |
+| `MODEL_CARD.md` | intended use, metrics, limits |
 | `tests/test_fnd.py` | assert-based self-check, no network |
 
 ## What "robust" means here

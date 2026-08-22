@@ -56,6 +56,12 @@ def cmd_predict(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_explain(args: argparse.Namespace) -> int:
+    document = _read_documents(args)[0]
+    print(json.dumps(model.explain(model.load(Path(args.model)), document), indent=2))
+    return 0
+
+
 def cmd_deep_train(args: argparse.Namespace) -> int:
     from . import deep
 
@@ -91,6 +97,11 @@ def build_parser() -> argparse.ArgumentParser:
     predict.add_argument("--text")
     predict.add_argument("--file")
     predict.set_defaults(func=cmd_predict)
+
+    explain = subparsers.add_parser("explain", help="classify and show which words drove it")
+    explain.add_argument("--text")
+    explain.add_argument("--file")
+    explain.set_defaults(func=cmd_explain)
 
     deep_train = subparsers.add_parser("deep-train", help="train the GloVe+CNN+LSTM model")
     deep_train.add_argument("--epochs", type=int, default=50)

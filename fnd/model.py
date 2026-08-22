@@ -187,3 +187,56 @@ def predict(pipeline: Pipeline, documents: Sequence[str]) -> list[dict[str, floa
         }
         for probability in probabilities
     ]
+
+
+def _mean_svm_coefficients(classifier: CalibratedClassifierCV) -> np.ndarray:
+    """Average the wrapped LinearSVC weights across the calibration folds.
+
+    CalibratedClassifierCV keeps one fitted LinearSVC per fold; the raw margin
+    weights live on each `.estimator`, not on the calibrator. Averaging them
+    recovers a single linear direction pointing toward the positive class.
+    """
+    try:
+        rows = [np.ravel(cc.estimator.coef_) for cc in classifier.calibrated_classifiers_]
+    except AttributeError as exc:  # not a linear base estimator
+        raise ModelError("model is not linear; explanation is unavailable") from exc
+    coefficients = np.mean(rows, axis=0)
+    # LinearSVC on 2 classes has one row oriented toward classes_[1]; flip if
+    # FAKE is classes_[0] so a positive weight always means "pushes toward FAKE".
+    if list(classifier.classes_).index(POSITIVE_LABEL) == 0:
+        coefficients = -coefficients
+    return coefficients
+
+
+def explain(pipeline: Pipeline, document: str, top_k: int = 8) -> dict:
+    """Return the features that pushed one document toward FAKE or REAL.
+
+    Contribution = tfidf(feature) * weight(feature). Positive pushes FAKE,
+    negative pushes REAL. Char n-grams are folded out; only word features are
+    reported, since raw character grams read as noise to a human.
+    """
+    cleaned = _validate_documents([document])
+    features: FeatureUnion = pipeline.named_steps["features"]
+    classifier: CalibratedClassifierCV = pipeline.named_steps["classifier"]
+
+    vector = features.transform(cleaned)  # 1 x n_features sparse row
+    coefficients = _mean_svm_coefficients(classifier)
+    names = features.get_feature_names_out()
+
+    row = vector.tocoo()
+    contributions = [
+        (names[col], float(vector[0, col] * coefficients[col]))
+        for col in row.col
+        if names[col].startswith("word__")  # skip char_wb grams — unreadable
+    ]
+    contributions.sort(key=lambda pair: pair[1])
+
+    def clean(name: str) -> str:
+        return name.split("__", 1)[1]
+
+    pushed_real = [{"term": clean(n), "weight": round(w, 4)} for n, w in contributions[:top_k] if w < 0]
+    pushed_fake = [
+        {"term": clean(n), "weight": round(w, 4)} for n, w in reversed(contributions[-top_k:]) if w > 0
+    ]
+    verdict = predict(pipeline, [document])[0]
+    return {**verdict, "pushed_fake": pushed_fake, "pushed_real": pushed_real}
