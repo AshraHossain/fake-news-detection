@@ -1,6 +1,6 @@
-"""Fake news detection: TF-IDF + linear SVM baseline, optional GloVe/LSTM model."""
+"""Fake news detection: calibrated TF-IDF + linear SVM baseline, optional GloVe/LSTM model."""
 
-from . import data, model
+from . import contracts, data, model
 
-__all__ = ["data", "model"]
-__version__ = "0.1.0"
+__all__ = ["contracts", "data", "model"]
+__version__ = "0.2.0"

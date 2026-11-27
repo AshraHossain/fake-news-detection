@@ -126,7 +126,26 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
-const chip = (t, cls) => `<span class="chip ${cls}">${t.term} <b>${t.weight > 0 ? "+" : ""}${t.weight}</b></span>`;
+
+function renderChips(container, items, cls) {
+  container.replaceChildren();
+  if (!items.length) {
+    const empty = document.createElement("span");
+    empty.className = "hint";
+    empty.textContent = "none";
+    container.appendChild(empty);
+    return;
+  }
+  for (const item of items) {
+    const chip = document.createElement("span");
+    chip.className = `chip ${cls}`;
+    chip.append(document.createTextNode(`${item.term} `));
+    const weight = document.createElement("b");
+    weight.textContent = `${item.weight > 0 ? "+" : ""}${item.weight}`;
+    chip.appendChild(weight);
+    container.appendChild(chip);
+  }
+}
 
 async function analyze() {
   const text = $("text").value.trim();
@@ -158,8 +177,8 @@ function render(d) {
   const bar = $("bar");
   bar.style.width = pct + "%";
   bar.style.background = fake ? "var(--fake)" : "var(--real)";
-  $("fake").innerHTML = d.pushed_fake.length ? d.pushed_fake.map((t) => chip(t, "f")).join("") : "<span class='hint'>none</span>";
-  $("real").innerHTML = d.pushed_real.length ? d.pushed_real.map((t) => chip(t, "r")).join("") : "<span class='hint'>none</span>";
+  renderChips($("fake"), d.pushed_fake, "f");
+  renderChips($("real"), d.pushed_real, "r");
 }
 
 function showErr(msg) { const e = $("err"); e.textContent = msg; e.classList.remove("hidden"); $("card").classList.add("hidden"); }
