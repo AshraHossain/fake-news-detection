@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fake-news-detection"
+version = "0.2.0"
+description = "Calibrated TF-IDF + LinearSVC fake-news stylometry classifier with explainability, OWASP-hardened FastAPI, and reproducible evaluation."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+authors = [{ name = "Ashraf Hossain" }]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "joblib>=1.4,<2",
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<4",
+    "pydantic>=2.8,<3",
+    "scikit-learn>=1.5,<2",
+    "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+deep = [
+    "tensorflow>=2.16,<3",
+]
+
+[project.scripts]
+fnd = "fnd.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.0,<3",
+    "mypy>=1.11,<2",
+    "pytest>=8,<10",
+    "pytest-cov>=5,<8",
+    "ruff>=0.8,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["fnd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "unit: fast offline unit tests with deterministic inputs and mocks",
+    "integration: API, CLI, eval, and end-to-end pipeline tests using offline fixtures",
+    "live: tests requiring live network downloads, real corpus files, or TensorFlow",
+]
+addopts = "-m 'not live' -p no:cacheprovider"
+
+[tool.coverage.run]
+branch = true
+source = ["fnd"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+exclude = ["tests/"]
