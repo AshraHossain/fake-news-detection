@@ -6,24 +6,29 @@ on:
   pull_request:
 
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
-      - name: self-check
-        run: python tests/test_fnd.py
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --frozen --group dev
+      - name: Run lint, typecheck, offline tests + branch coverage, and eval scorecard
+        run: make check
 
   docker:
     runs-on: ubuntu-latest
+    needs: [check]
     steps:
       - uses: actions/checkout@v4
-      # Build trains the model on the downloaded corpus, so a green build also
-      # proves the full train path works end to end.
-      - run: docker build -t fnd .
-      - name: predict smoke test
-        run: docker run --rm fnd predict --text "The committee said Wednesday it would raise rates a quarter point, citing labor market strength."
+      - name: Build CLI image (trains baseline on downloaded corpus)
+        run: docker build -t fnd:ci .
+      - name: CLI predict smoke test
+        run: docker run --rm fnd:ci predict --text "The committee said Wednesday it would raise rates a quarter point, citing labor market strength."
+      - name: Build API image
+        run: docker build --target serve -t fnd-api:ci .
+      - name: Verify non-root container user
+        run: test "$(docker run --rm --entrypoint id fnd-api:ci -u)" = "10001"

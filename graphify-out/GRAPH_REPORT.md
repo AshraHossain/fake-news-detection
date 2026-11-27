@@ -1,98 +1,149 @@
-# Graph Report - .  (2026-07-31)
+# Graph Report - fake-news-detection  (2026-11-26)
 
 ## Corpus Check
-- cluster-only mode — file stats not available
+- 39 files · ~14,340 words
+- Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 111 nodes · 192 edges · 7 communities
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 12 edges (avg confidence: 0.6)
+- 371 nodes · 712 edges · 20 communities (15 shown, 5 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 28 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `98808ea8`
+- Built from commit: `c2579866`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- [[_COMMUNITY_Dataset Loading|Dataset Loading]]
-- [[_COMMUNITY_CLI Interface|CLI Interface]]
-- [[_COMMUNITY_Neural Model Architecture|Neural Model Architecture]]
-- [[_COMMUNITY_Test Suite|Test Suite]]
-- [[_COMMUNITY_HTTP Prediction API|HTTP Prediction API]]
-- [[_COMMUNITY_ML Pipeline Training|ML Pipeline Training]]
-- [[_COMMUNITY_Project Documentation|Project Documentation]]
+- model.py
+- Fake News Detection
+- contracts.py
+- test_core.py
+- cli.py
+- create_app
+- test_deep_keras_adapter_offline_with_mocked_tensorflow
+- PLANNING.md — Fake News Detection (`fnd`)
+- test_cli_and_eval.py
+- Model Card — Fake News Detector
+- MockFakeNewsPipeline
+- test_invariants.py
+- [0.2.0] - 2026-11-26
+- Fake News Detection Offline Smoke Test
+- test_live.py
+- adapters-and-api.md
+- core-and-contracts.md
+- testing-and-eval.md
+- CI Workflow
+- fake-news-detection
 
 ## God Nodes (most connected - your core abstractions)
-1. `Fake News Detection` - 17 edges
-2. `Split` - 14 edges
-3. `Pipeline` - 7 edges
-4. `train()` - 7 edges
-5. `Namespace` - 6 edges
-6. `DataError` - 6 edges
-7. `load_frame()` - 6 edges
-8. `train()` - 6 edges
-9. `ModelError` - 6 edges
-10. `Report` - 6 edges
+1. `create_app()` - 33 edges
+2. `DataError` - 16 edges
+3. `test_deep_keras_adapter_offline_with_mocked_tensorflow()` - 16 edges
+4. `Fake News Detection` - 16 edges
+5. `MockFakeNewsPipeline` - 14 edges
+6. `validate_https_url()` - 13 edges
+7. `run_evaluation()` - 13 edges
+8. `build_parser()` - 12 edges
+9. `ModelError` - 12 edges
+10. `predict_documents()` - 12 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Fake News Detection` --references--> `tests.test_fnd`  [EXTRACTED]
-  README.md → tests/test_fnd.py
-- `CI Workflow` --calls--> `tests.test_fnd`  [EXTRACTED]
-  .github/workflows/ci.yml → tests/test_fnd.py
-- `Conv1D-LSTM Classifier` --calls--> `tensorflow`  [INFERRED]
-  README.md → requirements-deep.txt
-- `Split` --uses--> `Split`  [INFERRED]
-  fnd/deep.py → fnd/data.py
-- `Path` --uses--> `Split`  [INFERRED]
-  fnd/deep.py → fnd/data.py
+- `test_downloader_load_frame_and_mocked_network()` --calls--> `download_corpus()`  [EXTRACTED]
+  tests/test_adapters.py → fnd/adapters/downloader.py
+- `test_downloader_load_frame_and_mocked_network()` --calls--> `load_frame()`  [EXTRACTED]
+  tests/test_adapters.py → fnd/adapters/downloader.py
+- `test_mock_fake_news_pipeline_predict_and_explain()` --calls--> `MockFakeNewsPipeline`  [EXTRACTED]
+  tests/test_adapters.py → fnd/adapters/mock_model.py
+- `test_storage_save_load_checksum_and_errors()` --calls--> `load_pipeline()`  [EXTRACTED]
+  tests/test_adapters.py → fnd/adapters/storage.py
+- `test_contract_immutability_and_bounds()` --calls--> `ArticleRequest`  [EXTRACTED]
+  tests/test_core.py → fnd/contracts.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (7 total, 0 thin omitted)
+## Communities (20 total, 5 thin omitted)
 
-### Community 0 - "Dataset Loading"
-Cohesion: 0.15
-Nodes (22): Immutable train/test partition of the corpus., Split, build_pipeline(), evaluate(), load(), ModelError, predict(), Path (+14 more)
+### Community 0 - "model.py"
+Cohesion: 0.07
+Nodes (47): BaseModel, CalibratedClassifierCV, EvalReport, EvalScorecard, ExplanationResult, ModelError, PredictionResult, Immutable offline benchmark and guardrail scorecard. (+39 more)
 
-### Community 1 - "CLI Interface"
+### Community 1 - "Fake News Detection"
 Cohesion: 0.10
-Nodes (21): CI Workflow, Conv1D-LSTM Classifier, fastapi, GeeksforGeeks Fake News Detection Walkthrough, joblib, LinearSVC Classifier, numpy, pandas (+13 more)
+Nodes (25): Conv1D-LSTM Classifier, fake-news Corpus (lutzhamel), build_model(), ensure_glove(), load_embeddings(), Any, ndarray, Path (+17 more)
 
-### Community 2 - "Neural Model Architecture"
-Cohesion: 0.15
-Nodes (17): fake-news Corpus (lutzhamel), checksum(), DataError, download(), load_frame(), make_split(), DataFrame, Path (+9 more)
+### Community 2 - "contracts.py"
+Cohesion: 0.09
+Nodes (37): Optional GloVe + Conv1D + LSTM adapter mirroring the TensorFlow walkthrough.…, download_corpus(), load_frame(), DataFrame, Path, HTTPS-allowlisted corpus downloader and CSV loader adapter., Fetch the corpus to `path` over HTTPS unless already cached. Returns the path., Load, parse, and validate the corpus into a clean DataFrame. (+29 more)
 
-### Community 3 - "Test Suite"
-Cohesion: 0.22
-Nodes (12): build_model(), ensure_glove(), load_embeddings(), Path, Split, Optional GloVe + Conv1D + LSTM model, mirroring the TensorFlow walkthrough.  Kep, Download and extract glove.6B.50d.txt if absent (~820 MB zip)., Build an embedding matrix; words absent from GloVe stay zero. (+4 more)
+### Community 3 - "test_core.py"
+Cohesion: 0.09
+Nodes (30): _attach_security_headers(), guardrails_middleware(), finalize(), Pure deterministic core logic for fake-news-detection., extract_presented_token(), is_json_content_type(), Pure security primitives: timing-safe auth, sliding-window rate limiter, and…, Constant-time token comparison that always fails closed on empty values. (+22 more)
 
-### Community 4 - "HTTP Prediction API"
+### Community 4 - "cli.py"
+Cohesion: 0.19
+Nodes (22): ArgumentParser, build_parser(), cmd_deep_train(), cmd_download(), cmd_eval(), cmd_evaluate(), cmd_explain(), cmd_predict() (+14 more)
+
+### Community 5 - "create_app"
+Cohesion: 0.10
+Nodes (30): FastAPI, load_pipeline(), Any, Load a persisted classifier and verify it exposes `predict_proba`., create_app(), explain(), get_pipeline(), health() (+22 more)
+
+### Community 6 - "test_deep_keras_adapter_offline_with_mocked_tensorflow"
+Cohesion: 0.07
+Nodes (18): file_checksum(), Path, Pipeline, Persist a fitted scikit-learn pipeline atomically via a temporary file., Compute SHA-256 hex digest of a file for reproducibility metadata., save_pipeline(), checksum(), Path (+10 more)
+
+### Community 7 - "PLANNING.md — Fake News Detection (`fnd`)"
+Cohesion: 0.07
+Nodes (24): AGENTS.md — Fake News Detection (`fnd`), Governance & Repo-Specific Invariants, Module Layout, Verified Commands, What This Project Is, Architecture — Fake News Detection (`fnd`), Key Design Decisions, Layer Responsibilities & Dependency Direction (+16 more)
+
+### Community 8 - "test_cli_and_eval.py"
+Cohesion: 0.12
+Nodes (25): CaptureFixture, fixture, main(), CLI entrypoint returning process exit status., load_liar(), main(), Cross-domain honesty check: score the baseline on the LIAR dataset. The model…, Load cached LIAR test statements or download them once over HTTPS. (+17 more)
+
+### Community 9 - "Model Card — Fake News Detector"
+Cohesion: 0.17
+Nodes (12): Cross-domain (LIAR, 1,279 short political claims), Ethical considerations, Explainability, In-domain (news.csv held-out test, 1,261 articles), Intended use, Maintenance, Metrics, Model Card — Fake News Detector (+4 more)
+
+### Community 10 - "MockFakeNewsPipeline"
 Cohesion: 0.27
-Nodes (11): ArgumentParser, build_parser(), cmd_deep_train(), cmd_download(), cmd_evaluate(), cmd_predict(), cmd_train(), main() (+3 more)
+Nodes (6): MockFakeNewsPipeline, ndarray, Deterministic zero-artifact lexical classifier for offline demos, CI, and tests., Return calibrated-like probabilities shaped `(n_samples, 2)` for `[FAKE, REAL]`., Return predicted class labels (`FAKE` or `REAL`)., Return deduplicated lexical contributions matching `explain_document` sign…
 
-### Community 5 - "ML Pipeline Training"
-Cohesion: 0.31
-Nodes (8): BaseModel, Article, health(), _pipeline(), predict(), Prediction, FastAPI wrapper over the trained pipeline. Run: uvicorn fnd.api:app., Fake news detection: TF-IDF + linear SVM baseline, optional GloVe/LSTM model.
+### Community 11 - "test_invariants.py"
+Cohesion: 0.36
+Nodes (8): _iter_imported_modules(), Path, unit, Architectural layering and immutability invariant tests (AST-enforced)., test_all_contract_models_are_frozen(), test_contracts_and_core_never_import_framework_or_io_modules(), test_web_ui_does_not_use_innerhtml_interpolation(), _uses_os_environ()
 
-### Community 6 - "Project Documentation"
-Cohesion: 0.33
-Nodes (8): DataFrame, Self-check: `python tests/test_fnd.py`. No network, no framework.  Covers the br, synthetic_frame(), test_cleaning_drops_junk(), test_missing_columns_rejected(), test_predict_rejects_bad_input(), test_split_is_stratified_and_disjoint(), test_train_predict_roundtrip()
+### Community 12 - "[0.2.0] - 2026-11-26"
+Cohesion: 0.29
+Nodes (6): [0.1.0] - 2026-08-21, [0.2.0] - 2026-11-26, Added, Added, Changelog, Fixed
+
+### Community 13 - "Fake News Detection Offline Smoke Test"
+Cohesion: 0.29
+Nodes (6): 1. Static Quality & Type Gate, 2. Offline Unit, Integration & Invariant Test Suite, 3. Deterministic Evaluation & Guardrail Scorecard, 4. CLI Offline Mock Verification, 5. Local Trained Artifact Check (Optional, if `data/news.csv` and `artifacts/baseline.joblib` exist), Fake News Detection Offline Smoke Test
+
+### Community 14 - "test_live.py"
+Cohesion: 0.40
+Nodes (4): live, Live tests requiring local corpus/artifacts (excluded by default via `-m 'not…, Exercise the real `news.csv` corpus and saved `baseline.joblib` when explicitly…, test_live_trained_artifact_and_corpus_roundtrip()
 
 ## Knowledge Gaps
-- **10 isolated node(s):** `ArgumentParser`, `Series`, `Results`, `Docker`, `HTTP API` (+5 more)
-  These have ≤1 connection - possible missing edges or undocumented components.
+- **50 isolated node(s):** `fake-news-detection`, `Adapters, API & CLI Rules`, `Core & Contracts Rules`, `Testing & Evaluation Rules`, `1. Static Quality & Type Gate` (+45 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 175 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Fake News Detection` connect `CLI Interface` to `Dataset Loading`, `Neural Model Architecture`, `Test Suite`, `HTTP Prediction API`, `ML Pipeline Training`?**
-  _High betweenness centrality (0.232) - this node is a cross-community bridge._
-- **Why does `Split` connect `Dataset Loading` to `Neural Model Architecture`, `Test Suite`?**
-  _High betweenness centrality (0.150) - this node is a cross-community bridge._
-- **Are the 8 inferred relationships involving `Split` (e.g. with `Path` and `Split`) actually correct?**
-  _`Split` has 8 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Fake news detection: TF-IDF + linear SVM baseline, optional GloVe/LSTM model.`, `FastAPI wrapper over the trained pipeline. Run: uvicorn fnd.api:app.`, `ArgumentParser` to the rest of the system?**
-  _34 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `CLI Interface` be split into smaller, more focused modules?**
-  _Cohesion score 0.10276679841897234 - nodes in this community are weakly interconnected._
+- **Why does `Fake News Detection` connect `Fake News Detection` to `model.py`, `contracts.py`, `cli.py`, `create_app`, `PLANNING.md — Fake News Detection (`fnd`)`?**
+  _High betweenness centrality (0.245) - this node is a cross-community bridge._
+- **Why does `create_app()` connect `create_app` to `model.py`, `contracts.py`, `MockFakeNewsPipeline`, `test_core.py`?**
+  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+- **Why does `MockFakeNewsPipeline` connect `MockFakeNewsPipeline` to `model.py`, `contracts.py`, `cli.py`, `create_app`, `test_deep_keras_adapter_offline_with_mocked_tensorflow`?**
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
+- **Are the 4 inferred relationships involving `create_app()` (e.g. with `ArticleRequest` and `ExplanationResult`) actually correct?**
+  _`create_app()` has 4 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 2 inferred relationships involving `DataError` (e.g. with `Split` and `run_guardrail_checks()`) actually correct?**
+  _`DataError` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `fake-news-detection`, `Adapters, API & CLI Rules`, `Core & Contracts Rules` to the rest of the system?**
+  _50 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `model.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.0660377358490566 - nodes in this community are weakly interconnected._

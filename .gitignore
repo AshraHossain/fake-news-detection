@@ -1,11 +1,27 @@
+# Datasets and trained artifacts (generated locally or during Docker build)
 data/*.csv
 data/*.txt
+data/*.tsv
 artifacts/*.joblib
 artifacts/*.keras
+
+# Knowledge graph caches & snapshots
 graphify-out/cache/
 graphify-out/[0-9]*/
 graphify-out/.graphify_*
+
+# Python, testing & tooling caches
 __pycache__/
 *.py[cod]
 .venv/
-data/*.tsv
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.deepeval/
+dist/
+*.egg-info/
+
+# OS files
+.DS_Store

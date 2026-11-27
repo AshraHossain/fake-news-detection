@@ -9,7 +9,7 @@ it fails. Read this before using it for anything that matters.
 - **Model:** TF-IDF features (word 1–2 grams + character 3–5 grams) into a
   probability-calibrated linear SVM (`LinearSVC` wrapped in
   `CalibratedClassifierCV`). No neural network in the default path.
-- **Version:** 0.1.0
+- **Version:** 0.2.0
 - **License / code:** see repository. Architecture inspired by the GeeksforGeeks
   TensorFlow walkthrough; all code written fresh.
 
@@ -51,7 +51,7 @@ it fails. Read this before using it for anything that matters.
 | Macro-F1 | 0.4592 |
 | Drop vs in-domain | **−0.4754** |
 
-Run it yourself: `python scripts/crossdomain_eval.py`.
+Run it yourself: `uv run python scripts/crossdomain_eval.py`.
 
 ## The headline limitation
 

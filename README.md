@@ -1,164 +1,214 @@
-# Fake News Detection
+# Fake News Detection (`fnd`)
 
-![ci](https://github.com/AshraHossain/fake-news-detection/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/AshraHossain/fake-news-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/AshraHossain/fake-news-detection/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Coverage 99%](https://img.shields.io/badge/coverage-99%25-2ea44f)
+![Ruff](https://img.shields.io/badge/lint-ruff-261230?logo=ruff)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-Binary FAKE/REAL classifier over the 6,335-article `news.csv` corpus (title + body).
+A calibrated TF-IDF (word 1–2 + char 3–5) + `LinearSVC` news stylometry classifier with word-level linear explainability, an OWASP-hardened FastAPI service + XSS-safe web UI, and a deterministic offline evaluation harness. Designed for honest ML engineering: strong in-domain calibration paired with explicit cross-domain failure reporting.
 
-## Results
+---
 
-Held-out test set (20%, stratified, seed 42):
+## Results & Honest Cross-Domain Benchmark
 
-| Model | Accuracy | F1 (FAKE) | ROC-AUC | Train time |
+### 1. Corpus Benchmark (`news.csv` Held-Out 20%, Stratified, Seed 42)
+
+| Model | Accuracy | F1 (FAKE) | ROC-AUC | Train Time |
 |---|---|---|---|---|
-| TF-IDF (word 1-2 + char 3-5) → calibrated LinearSVC | **0.9492** | 0.9493 | 0.9895 | ~55 s CPU |
-| GloVe-50d → Conv1D → LSTM (the walkthrough's model) | ~0.75 val | — | — | minutes + 820 MB download |
+| TF-IDF (word 1–2 + char 3–5) -> calibrated `LinearSVC` | **0.9492** | **0.9493** | **0.9895** | ~55 s CPU |
+| GloVe-50d -> Conv1D -> LSTM (`fnd/adapters/deep_keras.py`) | ~0.75 val | — | — | minutes + 820 MB download |
 
-5-fold CV on the training split: macro-F1 `0.9572 ± 0.0062`.
+5-fold CV on the training split: macro-F1 `0.9572 +/- 0.0062`.
 
-The deep model is included in `fnd/deep.py` for reference, but the linear
-baseline wins here by ~20 points. Frozen 50-dimensional embeddings truncated to
-54 tokens throw away most of the article, and 54 tokens is roughly a headline.
+### 2. The 95% Is Domain-Bound (Cross-Domain LIAR Collapse)
 
-### The 95% is domain-bound
+On the **LIAR** dataset (1,279 short political claims — a completely different distribution), the same model drops to **0.4738**, below chance:
 
-On the **LIAR** dataset (short political claims — a different distribution), the
-same model scores **0.4738**, below chance:
-
-| | in-domain (news.csv) | cross-domain (LIAR) |
+| Benchmark | In-Domain (`news.csv`) | Cross-Domain (LIAR) |
 |---|---|---|
-| Accuracy | 0.9492 | **0.4738** |
+| Accuracy | 0.9492 | **0.4738** (`-0.4754` drop) |
 
-That collapse is the honest headline: the model learned article/publisher
-*style*, not truthfulness. Reproduce with `python scripts/crossdomain_eval.py`.
-Full detail and intended-use limits in [MODEL_CARD.md](MODEL_CARD.md).
+That collapse is the honest headline: the classifier learned article and publisher *style*, not factual truthfulness. Reproduce locally with `uv run python scripts/crossdomain_eval.py`. Full intended-use limits are documented in [MODEL_CARD.md](MODEL_CARD.md).
 
-## Usage
+### 3. Reproducible Offline Evaluation & Guardrail Scorecard (`make eval`)
 
-```bash
-pip install -r requirements.txt
-```
+Executed offline with zero network calls or external artifacts (`uv run python -m fnd.eval`):
 
-```bash
-python -m fnd.cli download
-```
-
-```bash
-python -m fnd.cli train --cross-validate
-```
-
-```bash
-python -m fnd.cli predict --file article.txt
-```
-
-`predict` also accepts `--text "..."` or piped stdin, and emits
-`{"label": "FAKE", "p_fake": 0.98}`.
-
-`explain` classifies *and* shows which words drove the call:
-
-```bash
-python -m fnd.cli explain --text "SHOCKING: the rigged election the media refuses to report."
-# -> label, p_fake, pushed_fake:[rigged, shocking, refuses...], pushed_real:[...]
-```
-
-```bash
-python tests/test_fnd.py
-```
-
-### Docker
-
-The build trains the model, so the image ships ready to classify:
-
-```bash
-docker build -t fnd .
-```
-
-```bash
-docker run --rm fnd predict --text "SHOCKING: secret documents prove everything you know is a lie."
-```
-
-Any subcommand works — the entrypoint is the CLI:
-
-```bash
-docker run --rm fnd evaluate --data /app/data/news.csv
-```
-
-`evaluate` and `train` need the corpus, which is not in the runtime image; mount
-it with `-v "$PWD/data:/app/data"`. `predict` needs nothing mounted.
-
-### HTTP API
-
-A FastAPI wrapper serves the same model over HTTP:
-
-```bash
-docker build --target serve -t fnd-api . && docker run --rm -p 8000:8000 fnd-api
-```
-
-```bash
-curl -X POST localhost:8000/predict -H 'content-type: application/json' \
-  -d '{"text":"The committee said Wednesday it would raise rates a quarter point."}'
-# {"label":"REAL","p_fake":0.22}
-```
-
-Endpoints: `GET /` (a small web UI — textarea in, verdict + highlighted driver
-words out), `POST /predict`, `POST /explain`, `GET /health`, `/docs`.
-Under-length or empty text returns `422`, not a guess. To run without Docker:
-
-```bash
-pip install -r requirements-api.txt && uvicorn fnd.api:app
-```
-
-Open `http://localhost:8000/` for the UI.
-
-Optional deep model:
-
-```bash
-pip install -r requirements-deep.txt && python -m fnd.cli deep-train
-```
-
-## Layout
-
-| File | Role |
+| Metric | Measured Result |
 |---|---|
-| `fnd/data.py` | download, validate, clean, stratified split |
-| `fnd/model.py` | pipeline, train/evaluate/save/load/predict |
-| `fnd/deep.py` | optional GloVe + Conv1D + LSTM |
-| `fnd/api.py` | FastAPI `/`, `/predict`, `/explain`, `/health` |
-| `fnd/static/index.html` | self-contained web UI |
-| `fnd/cli.py` | `download` / `train` / `evaluate` / `predict` / `explain` / `deep-train` |
-| `scripts/crossdomain_eval.py` | LIAR cross-domain honesty check |
-| `MODEL_CARD.md` | intended use, metrics, limits |
-| `tests/test_fnd.py` | assert-based self-check, no network |
+| Synthetic Benchmark Samples | `40` held-out articles (stratified 25% split) |
+| Accuracy / F1 (FAKE) / ROC-AUC | `1.0000` / `1.0000` / `1.0000` |
+| Security Guardrail Pass Rate (`401`, `415`, `413`, `422`, `200`+OWASP, `429`, `<untrusted_context>`, SSRF) | **8 / 8 (100.0%)** |
+| Inference Latency (p50 / p95) | `1.26 ms` / `1.50 ms` |
 
-## What "robust" means here
+---
 
-Robustness lives in the boundaries, not in extra layers:
+## Architecture
 
-- Corpus validated on load — required columns, label whitelist, minimum length,
-  de-duplication. A malformed CSV raises `DataError` rather than training on junk.
-- Splits are stratified and asserted disjoint in the test suite; the reported
-  number is always held-out, never training accuracy.
-- Character n-grams sit alongside word n-grams so spacing tricks and misspellings
-  (`F R E E`, `vacciiine`) don't shatter the feature space.
-- Probabilities are calibrated (`CalibratedClassifierCV`), so `p_fake` is usable
-  as a threshold rather than a raw margin.
-- `predict` refuses non-strings and documents under 20 characters instead of
-  guessing from noise.
+### Layered System Architecture
 
-## Known limits
+```mermaid
+flowchart LR
+    subgraph Client["Client and CI Surface"]
+        WEB["XSS-Safe Web UI (index.html)"]
+        CLI["fnd CLI (fnd/cli.py)"]
+        EV["Eval Harness (fnd/eval.py)"]
+    end
+    subgraph Edge["Edge and Guardrails (fnd/api.py)"]
+        MW["Telemetry & Security Middleware (401/413/415/429, OWASP, X-Request-ID)"]
+        PROBES["Health Probes (/health, /healthz, /readyz)"]
+    end
+    subgraph Core["Deterministic Pure Core (fnd/core/ & fnd/contracts.py)"]
+        DTO["Frozen Pydantic Contracts"]
+        VAL["Sanitizer, untrusted_context Framing, HTTPS Guard"]
+        CLF["TF-IDF + Calibrated LinearSVC & Word Explainer"]
+        SEC["Timing-Safe Token Check & Sliding-Window Limiter"]
+    end
+    subgraph Adapters["Isolated I/O Adapters (fnd/adapters/)"]
+        STORE["Atomic Joblib Storage"]
+        DL["HTTPS Allowlisted Downloader"]
+        MOCK["MockFakeNewsPipeline (FND_MOCK=1)"]
+        DEEP["Optional GloVe + Conv1D + LSTM"]
+    end
+    subgraph Backends["Live Artifacts vs. Offline Mock"]
+        LIVE[("baseline.joblib + news.csv")]
+        OFFLINE[("Zero-Artifact Offline Mock")]
+    end
 
-- **The corpus is the ceiling.** It is 2016 US-election-era English news from a
-  fixed set of outlets. Part of the 95% is the model learning *publisher style*,
-  not falsehood. Expect a large drop on any other domain, era, or language.
-- **No claim verification.** This is stylometry. It cannot tell you whether a
-  well-written statement is true — only whether it reads like articles labelled
-  FAKE in this dataset. Do not deploy it as an arbiter of truth.
-- Retrain before using on new data, and re-measure; don't carry the 0.9492 over.
+    WEB & CLI & EV --> MW
+    MW --> PROBES & SEC & DTO
+    DTO --> VAL --> CLF
+    CLF --> STORE & MOCK
+    VAL --> DL
+    STORE -. "Live Mode" .-> LIVE
+    DL -. "HTTPS Download" .-> LIVE
+    MOCK -. "Mock Mode (FND_MOCK=1)" .-> OFFLINE
+    DEEP -. "Optional --extra deep" .-> LIVE
+```
 
-## Provenance
+### End-to-End Request Choreography
 
-Pipeline design (GloVe 50d, `maxlen=54`, Conv1D-64/kernel-5, MaxPool-4, LSTM-64,
-sigmoid, adam/binary-crossentropy) follows the architecture described in the
-[GeeksforGeeks TensorFlow walkthrough](https://www.geeksforgeeks.org/nlp/fake-news-detection-model-using-tensorflow-in-python/).
-Hyperparameters are facts about a configuration; all code here is written fresh,
-not copied. Corpus mirrored from
-[lutzhamel/fake-news](https://github.com/lutzhamel/fake-news).
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Caller as Client / Web UI
+    participant MW as FastAPI Guardrails Middleware
+    participant Core as Pure Core (validation + classifier)
+    participant Adp as Storage / Mock Adapter
+
+    rect rgb(235, 244, 255)
+        Note over Caller,MW: Edge Telemetry & OWASP Enforcement
+        Caller->>MW: POST /explain {"text": "..."}
+        MW->>MW: Assign X-Request-ID & start latency clock
+        MW->>MW: Verify API_AUTH_TOKEN (401), JSON MIME (415), Size Cap (413), Rate Limit (429)
+    end
+
+    rect rgb(236, 250, 240)
+        Note over MW,Adp: Deterministic Classification & Word Attribution
+        MW->>Core: Parse frozen ArticleRequest
+        Core->>Adp: Load cached baseline.joblib (live) or MockFakeNewsPipeline (mock)
+        Adp-->>Core: Probability-capable classifier
+        Core->>Core: sanitize_text() & validate_documents() (20..200,000 chars)
+        Core->>Core: predict_proba() + averaged LinearSVC word weights
+        Core-->>MW: Frozen ExplanationResult
+    end
+
+    MW-->>Caller: 200 OK + OWASP Headers + X-Request-ID + X-Process-Time-Ms
+```
+
+---
+
+## Quickstart
+
+### 1. One-Command Setup & Verification
+
+```bash
+make setup    # uv sync --group dev
+make check    # ruff lint/format + mypy strict + pytest (branch cov) + offline eval scorecard
+```
+
+### 2. Offline Mock Mode (Zero Artifacts Required)
+
+```bash
+uv run python -m fnd.cli predict --mock --text "SHOCKING: secret documents prove everything you know is a lie."
+uv run python -m fnd.cli explain --mock --text "The committee said Monday officials reported quarterly figures."
+make dev-mock  # FND_MOCK=1 uv run uvicorn fnd.api:app --reload
+```
+
+### 3. Full Corpus Training, Evaluation & Live Serving
+
+```bash
+uv run python -m fnd.cli download
+uv run python -m fnd.cli train --cross-validate
+uv run python -m fnd.cli evaluate --data data/news.csv
+uv run python -m fnd.cli predict --text "SHOCKING: secret documents prove everything you know is a lie."
+uv run python -m fnd.cli explain --text "SHOCKING: the rigged election the media refuses to report."
+make dev       # http://localhost:8000/ (Web UI), /docs, /healthz, /readyz, /predict, /explain
+```
+
+```bash
+curl -X POST http://localhost:8000/predict \
+  -H 'content-type: application/json' \
+  -d '{"text":"The committee said Wednesday it would raise rates a quarter point."}'
+```
+
+Optional deep-learning reference model (`tensorflow`):
+
+```bash
+uv sync --extra deep
+uv run python -m fnd.cli deep-train
+```
+
+### 4. Docker & Docker Compose
+
+```bash
+# Default target: batch CLI image (trains baseline during build)
+make docker-build
+docker run --rm fnd:latest predict --text "SHOCKING: secret documents prove everything you know is a lie."
+
+# HTTP API target (non-root UID 10001 + /readyz healthcheck)
+make docker-build-api
+docker run --rm -p 8000:8000 fnd-api:latest
+
+# Or via Docker Compose
+docker compose up --build
+```
+
+---
+
+## Security Controls & Operational Guardrails
+
+Full threat model in [SECURITY.md](SECURITY.md):
+
+- **Timing-Safe Auth (`401`)**: Optional `API_AUTH_TOKEN` verified with `hmac.compare_digest` via `X-API-Key` or `Authorization: Bearer <token>`; probes (`/health`, `/healthz`, `/readyz`) remain unauthenticated.
+- **Abuse & Boundary Controls**: Sliding-window rate limiting (`RATE_LIMIT_PER_MINUTE`, `429` + `Retry-After: 60`), byte cap (`MAX_PAYLOAD_BYTES`, `413`), strict JSON `Content-Type` (`415`), and minimum/maximum document length validation (`422`).
+- **OWASP Headers & XSS-Safe UI**: `X-Request-ID`, `X-Process-Time-Ms`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`, strict `Content-Security-Policy`, and zero `.innerHTML` in `fnd/static/index.html`.
+- **SSRF & Prompt-Injection Hygiene**: Outbound downloads enforce `https://` + host allowlists via `validate_https_url()`; untrusted text can be safely framed with `frame_untrusted_text()` (`<untrusted_context>`).
+
+---
+
+## Project Layout
+
+| Path | Role |
+|---|---|
+| `fnd/contracts.py` | Frozen Pydantic DTOs & domain errors (`DataError`, `ModelError`) |
+| `fnd/core/` | Pure deterministic validation, `<untrusted_context>` framing, TF-IDF+SVM classifier, security primitives |
+| `fnd/adapters/` | Isolated joblib storage, HTTPS downloader, offline `MockFakeNewsPipeline`, optional Keras/GloVe adapter |
+| `fnd/api.py` & `fnd/static/index.html` | Hardened FastAPI service (`/`, `/health`, `/healthz`, `/readyz`, `/predict`, `/explain`) + XSS-safe Web UI |
+| `fnd/cli.py` & `fnd/eval.py` | `fnd` CLI and deterministic offline evaluation & guardrail scorecard runner |
+| `fnd/{data,model,deep}.py` | Backward-compatible public facades |
+| `scripts/crossdomain_eval.py` | LIAR cross-domain honesty benchmark |
+| `PLANNING.md` / `ARCHITECTURE.md` / `MODEL_CARD.md` / `SECURITY.md` | Governance, design decisions, honest limits, and threat model |
+
+## Known Limits
+
+- **Domain-bound stylometry**: Trained on 2016 US-election English news articles. Part of the 95% accuracy reflects publisher/outlet style rather than falsehood; expect sharp accuracy drops on other domains, eras, or languages.
+- **Not a fact-checker**: Cannot judge whether a well-written claim is factually true. Do not use for automated moderation without human review.
+- **Retrain & re-measure** before applying to any new corpus; never carry `0.9492` onto new distributions.
+
+## Provenance & License
+
+Optional deep-learning hyperparameters (GloVe 50d, `maxlen=54`, Conv1D-64/kernel-5, MaxPool-4, LSTM-64) follow the [GeeksforGeeks TensorFlow walkthrough](https://www.geeksforgeeks.org/nlp/fake-news-detection-model-using-tensorflow-in-python/); all source code is written fresh. Corpus mirrored from [lutzhamel/fake-news](https://github.com/lutzhamel/fake-news). Released under the [MIT License](LICENSE).
