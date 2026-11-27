@@ -17,7 +17,7 @@ RUN uv run python -m fnd.cli download && uv run python -m fnd.cli train
 
 
 # HTTP service variant (explicit target, not the default).
-FROM python:3.12-slim AS serve
+FROM python:3.12-slim-bookworm AS serve
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:$PATH"
 WORKDIR /app
@@ -36,7 +36,7 @@ ENTRYPOINT ["uvicorn", "fnd.api:app", "--host", "0.0.0.0", "--port", "8000"]
 
 
 # Default target: the batch CLI image. Must stay last so a bare `docker build` picks it.
-FROM python:3.12-slim AS cli
+FROM python:3.12-slim-bookworm AS cli
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:$PATH"
 WORKDIR /app
