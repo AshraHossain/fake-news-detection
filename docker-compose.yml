@@ -1,0 +1,30 @@
+services:
+  fnd-api:
+    build:
+      context: .
+      target: serve
+    image: fnd-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      FND_MOCK: "${FND_MOCK:-0}"
+      API_AUTH_TOKEN: "${API_AUTH_TOKEN:-}"
+      RATE_LIMIT_PER_MINUTE: "${RATE_LIMIT_PER_MINUTE:-120}"
+      MAX_PAYLOAD_BYTES: "${MAX_PAYLOAD_BYTES:-262144}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/readyz').status==200 else 1)",
+        ]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s

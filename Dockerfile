@@ -1,28 +1,28 @@
-# Multi-stage. The default (last) target is the CLI image, so `docker build -t fnd .`
-# gives you `fnd predict ...`. The HTTP service is an explicit target:
-#   docker build --target serve -t fnd-api .
-FROM python:3.12-slim AS builder
+# Multi-stage uv-based build.
+# Default (last) target is the batch CLI image: `docker build -t fnd .`
+# HTTP service target: `docker build --target serve -t fnd-api .`
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS builder
 
 WORKDIR /app
-ENV PIP_NO_CACHE_DIR=1 PYTHONDONTWRITEBYTECODE=1
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy PYTHONDONTWRITEBYTECODE=1
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY pyproject.toml uv.lock README.md ./
+RUN uv sync --frozen --no-dev --no-install-project
 
 COPY fnd/ fnd/
-# Corpus and pip cache stay in this stage; only the trained artifact crosses over.
-RUN python -m fnd.cli download && python -m fnd.cli train
+RUN uv sync --frozen --no-dev
+
+# Corpus stays in the builder stage; only the trained artifact crosses over.
+RUN uv run python -m fnd.cli download && uv run python -m fnd.cli train
 
 
 # HTTP service variant (explicit target, not the default).
 FROM python:3.12-slim AS serve
 
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:$PATH"
 WORKDIR /app
 
-COPY requirements-api.txt requirements.txt ./
-RUN pip install --no-cache-dir -r requirements-api.txt
-
+COPY --from=builder /app/.venv /app/.venv
 COPY fnd/ fnd/
 COPY --from=builder /app/artifacts/baseline.joblib artifacts/baseline.joblib
 
@@ -31,22 +31,20 @@ USER fnd
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
-  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/readyz').status==200 else 1)"
 ENTRYPOINT ["uvicorn", "fnd.api:app", "--host", "0.0.0.0", "--port", "8000"]
 
 
-# Default target: the batch CLI image. Must stay last so the bare build picks it.
+# Default target: the batch CLI image. Must stay last so a bare `docker build` picks it.
 FROM python:3.12-slim AS cli
 
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:$PATH"
 WORKDIR /app
 
-COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+COPY --from=builder /app/.venv /app/.venv
 COPY fnd/ fnd/
-COPY tests/ tests/
 COPY --from=builder /app/artifacts/baseline.joblib artifacts/baseline.joblib
 
-# ponytail: no healthcheck — this is a batch CLI, not a long-running service.
 RUN useradd --create-home --uid 10001 fnd && chown -R fnd:fnd /app
 USER fnd
 
