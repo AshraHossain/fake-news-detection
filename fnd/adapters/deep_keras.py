@@ -40,12 +40,15 @@ def ensure_glove(path: Path = GLOVE_PATH, url: str = GLOVE_URL) -> Path:
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix(".partial")
     try:
-        with urllib.request.urlopen(validated_url, timeout=600) as response:  # noqa: S310
-            archive = zipfile.ZipFile(io.BytesIO(response.read()))
-    except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile) as exc:
+        with (
+            urllib.request.urlopen(validated_url, timeout=600) as response,  # noqa: S310
+            zipfile.ZipFile(io.BytesIO(response.read())) as archive,
+        ):
+            payload = archive.read(GLOVE_MEMBER)
+    except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, KeyError) as exc:
         raise DataError(f"could not fetch GloVe archive from {validated_url}: {exc}") from exc
 
-    tmp.write_bytes(archive.read(GLOVE_MEMBER))
+    tmp.write_bytes(payload)
     tmp.replace(target)
     return target
 

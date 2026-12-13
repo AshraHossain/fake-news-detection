@@ -30,21 +30,21 @@
     "semantic_hash": ""
   },
   "fnd/api.py": {
-    "mtime": 1795742657.3324697,
-    "seen": 1795742754.4914849,
-    "ast_hash": "a71939480aa986b2d697138ad4ebaf66",
+    "mtime": 1797187437.2679508,
+    "seen": 1797187540.3904371,
+    "ast_hash": "8ef7b44cd8e1db066d01485c7cd2e75e",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1795742657.3257174,
-    "seen": 1795742754.491494,
-    "ast_hash": "c3baa771f162b9d78fa722c56f6e7062",
+    "mtime": 1797187515.7275064,
+    "seen": 1797187540.390453,
+    "ast_hash": "bd2e3b1a1b60acc1749df363f60a0e9c",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795742657.33064,
-    "seen": 1795742754.491498,
-    "ast_hash": "14797a45ed89b56e87924e13c2df85d6",
+    "mtime": 1797187515.7605808,
+    "seen": 1797187540.3904572,
+    "ast_hash": "67abe41ffeff1ff9e0b422780b33b8a8",
     "semantic_hash": ""
   },
   "fnd/adapters/__init__.py": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "fnd/adapters/deep_keras.py": {
-    "mtime": 1795742657.3318124,
-    "seen": 1795742754.491483,
-    "ast_hash": "1790a77d7a3bac8f7eb628f7232ed0c2",
+    "mtime": 1797187469.9543622,
+    "seen": 1797187540.390435,
+    "ast_hash": "a35f2f06449a8d9bb28c59552acec787",
     "semantic_hash": ""
   },
   "fnd/adapters/downloader.py": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "fnd/adapters/storage.py": {
-    "mtime": 1795742657.3322322,
-    "seen": 1795742754.4914849,
-    "ast_hash": "d6ebec3054f7d06ede17c0a6a29755d5",
+    "mtime": 1797187469.939068,
+    "seen": 1797187540.3904371,
+    "ast_hash": "463d07340910f65f2d0b7739866faf84",
     "semantic_hash": ""
   },
   "fnd/contracts.py": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "fnd/core/security.py": {
-    "mtime": 1795742657.3331833,
-    "seen": 1795742754.491487,
-    "ast_hash": "ed36b304fe2225466dabc5e39d8c7607",
+    "mtime": 1797187333.11185,
+    "seen": 1797187540.3904388,
+    "ast_hash": "900aa099cd79ac5fab42d069d17934b2",
     "semantic_hash": ""
   },
   "fnd/core/validation.py": {
@@ -132,15 +132,15 @@
     "semantic_hash": ""
   },
   "tests/test_adapters.py": {
-    "mtime": 1795742657.3368375,
-    "seen": 1795742754.491491,
-    "ast_hash": "39d1babf4557f76be6bb08dcfc977101",
+    "mtime": 1797187453.2988267,
+    "seen": 1797187540.390444,
+    "ast_hash": "ca8d834506755c385199c1989c1c0209",
     "semantic_hash": ""
   },
   "tests/test_api.py": {
-    "mtime": 1795742657.3370004,
-    "seen": 1795742754.491491,
-    "ast_hash": "f790e6cf76ca6f6f04b432d140750e01",
+    "mtime": 1797187422.3084157,
+    "seen": 1797187540.390444,
+    "ast_hash": "28dc9d42d0b04e9c310fda776a42e1a9",
     "semantic_hash": ""
   },
   "tests/test_cli_and_eval.py": {
@@ -150,15 +150,15 @@
     "semantic_hash": ""
   },
   "tests/test_core.py": {
-    "mtime": 1795742657.3373086,
-    "seen": 1795742754.491492,
-    "ast_hash": "165e63794f388c8b06af6950cc170adf",
+    "mtime": 1797187405.8047552,
+    "seen": 1797187540.390445,
+    "ast_hash": "f9032d5ec0917a42eb79671fd4c970aa",
     "semantic_hash": ""
   },
   "tests/test_invariants.py": {
-    "mtime": 1795742657.3374393,
-    "seen": 1795742754.491492,
-    "ast_hash": "55eb2f20fc18dd561a663005db377166",
+    "mtime": 1797187486.1081672,
+    "seen": 1797187540.390445,
+    "ast_hash": "2bca8af7186d4c435d28101fccb74af3",
     "semantic_hash": ""
   },
   "tests/test_live.py": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1795742657.3286686,
-    "seen": 1795742754.491495,
-    "ast_hash": "ae32b9085d555baa1d15a32a78ba535f",
+    "mtime": 1797187213.4463732,
+    "seen": 1797187540.390454,
+    "ast_hash": "2567b793c04f1d836b4115cd32e504a7",
     "semantic_hash": ""
   },
   "ARCHITECTURE.md": {
@@ -210,15 +210,15 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795742657.3293405,
-    "seen": 1795742754.4914958,
-    "ast_hash": "8d0578770cc337a877b9704005d2675c",
+    "mtime": 1797187213.4463732,
+    "seen": 1797187540.390455,
+    "ast_hash": "2567b793c04f1d836b4115cd32e504a7",
     "semantic_hash": ""
   },
   "GEMINI.md": {
-    "mtime": 1795742657.3297045,
-    "seen": 1795742754.4914958,
-    "ast_hash": "98dd6cbb5a8c1bc1812d5fe50f9d4df7",
+    "mtime": 1797187213.4463732,
+    "seen": 1797187540.390455,
+    "ast_hash": "2567b793c04f1d836b4115cd32e504a7",
     "semantic_hash": ""
   },
   "MODEL_CARD.md": {
@@ -234,21 +234,51 @@
     "semantic_hash": ""
   },
   "SECURITY.md": {
-    "mtime": 1795742657.330782,
-    "seen": 1795742754.491498,
-    "ast_hash": "4cb14eedbb7967fc70ffea87a6184f18",
+    "mtime": 1797187515.7441878,
+    "seen": 1797187540.3904572,
+    "ast_hash": "8d043d3e7edd5316ece2193ebf700f5e",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
-    "mtime": 1795742657.3309002,
-    "seen": 1795742754.491498,
-    "ast_hash": "1acc845fc95422de11a8f84873323370",
+    "mtime": 1797187515.6901114,
+    "seen": 1797187540.390458,
+    "ast_hash": "ba1675368322466ee78adb3a96e99e5c",
     "semantic_hash": ""
   },
   "fnd/static/index.html": {
     "mtime": 1795742657.334143,
     "seen": 1795742754.491499,
     "ast_hash": "e14f0e5d4afba7c6baedb2ce4c1054e2",
+    "semantic_hash": ""
+  },
+  ".agents/rules/adapters-and-api.md": {
+    "mtime": 1795742657.3209457,
+    "seen": 1797187540.3904462,
+    "ast_hash": "150a70bb40389ce521552c409a768866",
+    "semantic_hash": ""
+  },
+  ".agents/rules/core-and-contracts.md": {
+    "mtime": 1795742657.321223,
+    "seen": 1797187540.39045,
+    "ast_hash": "88ad429f3bfe95305ba81ad4fb1d3bb2",
+    "semantic_hash": ""
+  },
+  ".agents/rules/testing-and-eval.md": {
+    "mtime": 1795742657.3240268,
+    "seen": 1797187540.39045,
+    "ast_hash": "3c5e3895471208526607c59320e8bf9a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/fnd-smoke-test/SKILL.md": {
+    "mtime": 1795742657.324372,
+    "seen": 1797187540.390451,
+    "ast_hash": "1e98fc4234f8d229aa4ae8c8cdbff491",
+    "semantic_hash": ""
+  },
+  "task_plan.md": {
+    "mtime": 1797187515.77894,
+    "seen": 1797187540.3904588,
+    "ast_hash": "2f31839fd4e2afda3120d70e0b7933c1",
     "semantic_hash": ""
   }
 }

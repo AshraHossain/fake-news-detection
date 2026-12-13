@@ -37,6 +37,13 @@ def test_api_mock_mode_endpoints_and_owasp_headers() -> None:
         assert body["mode"] == "mock"
         assert body["model_loaded"] is True
 
+    # Unsafe X-Request-ID is rejected and replaced with a generated UUID
+    bad_req_id = "bad id with spaces"
+    sanitized_resp = client.get("/healthz", headers={"X-Request-ID": bad_req_id})
+    assert sanitized_resp.status_code == 200
+    assert sanitized_resp.headers["x-request-id"] != bad_req_id
+    assert len(sanitized_resp.headers["x-request-id"]) == 36
+
     # Predict FAKE
     pred = client.post(
         "/predict",
@@ -145,11 +152,20 @@ def test_api_live_mode_missing_and_loaded_artifact(tmp_path: Path) -> None:
     app_missing = api.create_app(mock_mode=False, model_path=missing_path)
     client_missing = TestClient(app_missing)
 
-    # Liveness /healthz returns 200 degraded; readiness /readyz & /health return 503
+    # Liveness /healthz returns 200 degraded; readiness & inference return 503 without leaking paths
     assert client_missing.get("/healthz").status_code == 200
     assert client_missing.get("/healthz").json()["model_loaded"] is False
-    assert client_missing.get("/readyz").status_code == 503
-    assert client_missing.get("/health").status_code == 503
+    for route in ("/readyz", "/health"):
+        probe_resp = client_missing.get(route)
+        assert probe_resp.status_code == 503
+        assert str(missing_path) not in probe_resp.text
+    for route in ("/predict", "/explain"):
+        inf_resp = client_missing.post(
+            route,
+            json={"text": "The committee said Monday officials reported quarterly figures."},
+        )
+        assert inf_resp.status_code == 503
+        assert str(missing_path) not in inf_resp.text
 
     # Train and save a real pipeline artifact, then verify live serving
     from tests.conftest import make_synthetic_frame

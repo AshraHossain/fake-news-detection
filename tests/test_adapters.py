@@ -22,7 +22,7 @@ from tests.conftest import FAKE_PHRASES, REAL_PHRASES
 
 @pytest.mark.unit
 def test_storage_save_load_checksum_and_errors(
-    tmp_path: Path, synthetic_frame: pd.DataFrame
+    tmp_path: Path, synthetic_frame: pd.DataFrame, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     split = data.make_split(synthetic_frame, test_size=0.25, seed=7)
     pipeline, _ = model.train(split, seed=7)
@@ -44,6 +44,19 @@ def test_storage_save_load_checksum_and_errors(
     joblib.dump({"not": "a classifier"}, bad_artifact)
     with pytest.raises(contracts.ModelError, match="probability-capable"):
         storage.load_pipeline(bad_artifact)
+
+    # Failed atomic write cleans up .partial file
+    failed_path = tmp_path / "failed.joblib"
+
+    def _fail_dump(obj: object, target: Path, compress: int = 3) -> None:
+        Path(target).write_bytes(b"corrupt")
+        raise OSError("disk full")
+
+    monkeypatch.setattr(storage.joblib, "dump", _fail_dump)
+    with pytest.raises(OSError, match="disk full"):
+        storage.save_pipeline(pipeline, failed_path)
+    assert not failed_path.exists()
+    assert not failed_path.with_suffix(".joblib.partial").exists()
 
 
 @pytest.mark.unit

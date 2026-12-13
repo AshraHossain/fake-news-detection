@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import hmac
+import re
 import time
 from collections import deque
 from collections.abc import Callable
 from types import MappingProxyType
+
+_SAFE_REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
 OWASP_BASE_HEADERS: MappingProxyType[str, str] = MappingProxyType(
     {
@@ -56,28 +59,53 @@ def is_json_content_type(content_type: str | None) -> bool:
     return media_type == "application/json"
 
 
+def sanitize_request_id(request_id: str | None) -> str | None:
+    """Return a safe caller-supplied request ID or None if missing/malformed."""
+    if not request_id:
+        return None
+    candidate = request_id.strip()
+    if not _SAFE_REQUEST_ID_RE.match(candidate):
+        return None
+    return candidate
+
+
 class SlidingWindowRateLimiter:
-    """In-memory per-client sliding-window rate limiter with injectable clock."""
+    """In-memory per-client sliding-window rate limiter with injectable clock.
+
+    # ponytail: single-process dict with stale-bucket pruning; move to Redis/gateway
+    # when scaling horizontally beyond one worker process.
+    """
 
     def __init__(
         self,
         limit: int = 120,
         window_seconds: float = 60.0,
         time_fn: Callable[[], float] = time.monotonic,
+        max_clients: int = 10_000,
     ) -> None:
         if limit < 1:
             raise ValueError(f"limit must be >= 1, got {limit}")
         if window_seconds <= 0:
             raise ValueError(f"window_seconds must be > 0, got {window_seconds}")
+        if max_clients < 1:
+            raise ValueError(f"max_clients must be >= 1, got {max_clients}")
         self._limit = limit
         self._window_seconds = window_seconds
         self._time_fn = time_fn
+        self._max_clients = max_clients
         self._events: dict[str, deque[float]] = {}
+
+    def _prune_expired(self, cutoff: float) -> None:
+        stale = [key for key, events in self._events.items() if not events or events[-1] <= cutoff]
+        for key in stale:
+            del self._events[key]
 
     def allow(self, client_key: str) -> bool:
         """Record a hit if under quota within the sliding window; otherwise reject."""
         now = self._time_fn()
         cutoff = now - self._window_seconds
+        if client_key not in self._events and len(self._events) >= self._max_clients:
+            self._prune_expired(cutoff)
         bucket = self._events.setdefault(client_key, deque())
         while bucket and bucket[0] <= cutoff:
             bucket.popleft()

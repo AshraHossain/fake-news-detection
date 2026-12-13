@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import dataclasses
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,7 @@ from pydantic import BaseModel
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FND_ROOT = REPO_ROOT / "fnd"
 
+FORBIDDEN_ADAPTER_IMPORTS = frozenset({"fastapi", "starlette", "uvicorn"})
 FORBIDDEN_CORE_IMPORTS = frozenset(
     {
         "fastapi",
@@ -76,6 +78,48 @@ def test_all_contract_models_are_frozen() -> None:
     assert len(model_classes) >= 5
     for cls in model_classes:
         assert cls.model_config.get("frozen") is True, f"{cls.__name__} must be frozen"
+
+
+@pytest.mark.unit
+def test_adapters_never_import_web_framework_modules() -> None:
+    adapters = sorted((FND_ROOT / "adapters").glob("*.py"))
+    assert len(adapters) >= 4
+    for path in adapters:
+        violations = _iter_imported_modules(path) & FORBIDDEN_ADAPTER_IMPORTS
+        assert not violations, f"{path.relative_to(REPO_ROOT)} imported forbidden: {violations}"
+
+
+@pytest.mark.unit
+def test_core_dataclasses_are_frozen() -> None:
+    from fnd.core import validation
+
+    dc_classes = [
+        obj
+        for obj in vars(validation).values()
+        if isinstance(obj, type) and dataclasses.is_dataclass(obj)
+    ]
+    assert dc_classes
+    for cls in dc_classes:
+        assert cls.__dataclass_params__.frozen is True, f"{cls.__name__} must be frozen"
+
+
+@pytest.mark.unit
+def test_agent_instruction_and_skill_paths_are_normalized() -> None:
+    agents_md = (REPO_ROOT / "AGENTS.md").resolve()
+    assert agents_md.is_file()
+    for alias in ("GEMINI.md", "CLAUDE.md"):
+        alias_path = REPO_ROOT / alias
+        assert alias_path.is_symlink(), f"{alias} must symlink to AGENTS.md"
+        assert alias_path.resolve() == agents_md
+
+    for root in (REPO_ROOT / ".agents", REPO_ROOT / ".claude"):
+        for sub in ("rules", "skills"):
+            target = root / sub
+            assert target.is_dir() and not target.is_symlink(), f"{target} must be a real dir"
+        for skill_dir in (root / "skills").iterdir():
+            if skill_dir.is_dir():
+                assert not skill_dir.is_symlink(), f"{skill_dir} must not be a symlinked dir"
+                assert (skill_dir / "SKILL.md").is_file()
 
 
 @pytest.mark.unit

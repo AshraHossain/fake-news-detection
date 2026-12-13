@@ -11,9 +11,16 @@ tests/
 .ruff_cache/
 .mypy_cache/
 .deepeval/
+.coverage
+htmlcov/
 __pycache__/
 *.py[cod]
 .DS_Store
+.env
+.env.*
+*.bak
+Dockerfile*
+docker-compose*.yml
 AGENTS.md
 ARCHITECTURE.md
 CHANGELOG.md
@@ -22,3 +29,4 @@ GEMINI.md
 MODEL_CARD.md
 PLANNING.md
 SECURITY.md
+task_plan.md

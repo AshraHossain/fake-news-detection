@@ -166,13 +166,29 @@ def test_train_evaluate_predict_and_explain(synthetic_frame: pd.DataFrame) -> No
 
 
 @pytest.mark.unit
-def test_mean_svm_coefficients_non_linear_error() -> None:
+def test_mean_svm_coefficients_orientation_and_non_linear_error() -> None:
+    import numpy as np
+
     class DummyCalibrator:
-        classes_ = ("FAKE", "REAL")
-        calibrated_classifiers_ = (type("CC", (), {"estimator": object()})(),)
+        def __init__(self, classes: tuple[str, str], estimator: object) -> None:
+            self.classes_ = classes
+            self.calibrated_classifiers_ = (type("CC", (), {"estimator": estimator})(),)
+
+    linear_est = type("Est", (), {"coef_": np.array([[0.25, -0.5]])})()
+    flipped = classifier.mean_svm_coefficients(
+        DummyCalibrator(("FAKE", "REAL"), linear_est)  # type: ignore[arg-type]
+    )
+    assert np.allclose(flipped, [-0.25, 0.5])
+
+    unflipped = classifier.mean_svm_coefficients(
+        DummyCalibrator(("REAL", "FAKE"), linear_est)  # type: ignore[arg-type]
+    )
+    assert np.allclose(unflipped, [0.25, -0.5])
 
     with pytest.raises(contracts.ModelError, match="not linear"):
-        classifier.mean_svm_coefficients(DummyCalibrator())  # type: ignore[arg-type]
+        classifier.mean_svm_coefficients(
+            DummyCalibrator(("FAKE", "REAL"), object())  # type: ignore[arg-type]
+        )
 
 
 @pytest.mark.unit
@@ -200,17 +216,35 @@ def test_security_helpers_and_rate_limiter() -> None:
     assert security.is_json_content_type("text/plain") is False
     assert security.is_json_content_type(None) is False
 
+    assert security.sanitize_request_id("req-123_abc.4") == "req-123_abc.4"
+    assert security.sanitize_request_id("  req-1  ") == "req-1"
+    assert security.sanitize_request_id("bad\r\nheader") is None
+    assert security.sanitize_request_id("a" * 65) is None
+    assert security.sanitize_request_id("") is None
+    assert security.sanitize_request_id(None) is None
+
     now = [100.0]
     limiter = security.SlidingWindowRateLimiter(
-        limit=2, window_seconds=60.0, time_fn=lambda: now[0]
+        limit=2, window_seconds=60.0, time_fn=lambda: now[0], max_clients=2
     )
     assert limiter.allow("client-1") is True
     assert limiter.allow("client-1") is True
     assert limiter.allow("client-1") is False
     now[0] = 161.0
-    assert limiter.allow("client-1") is True
+    assert limiter.allow("client-1") is True  # pops expired timestamps from existing bucket
+    assert limiter.allow("client-2") is True
+    now[0] = 170.0
+    # client-1 and client-2 are still active -> prune keeps both
+    assert limiter.allow("client-3") is True
+    assert len(limiter._events) == 3
+    now[0] = 240.0
+    # all previous buckets expired -> prune removes stale clients
+    assert limiter.allow("client-4") is True
+    assert len(limiter._events) == 1
 
     with pytest.raises(ValueError, match="limit"):
         security.SlidingWindowRateLimiter(limit=0)
     with pytest.raises(ValueError, match="window_seconds"):
         security.SlidingWindowRateLimiter(limit=5, window_seconds=0.0)
+    with pytest.raises(ValueError, match="max_clients"):
+        security.SlidingWindowRateLimiter(limit=5, max_clients=0)

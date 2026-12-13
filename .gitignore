@@ -23,5 +23,10 @@ htmlcov/
 dist/
 *.egg-info/
 
+# Local secrets & config backups
+.env
+.env.*
+*.bak
+
 # OS files
 .DS_Store

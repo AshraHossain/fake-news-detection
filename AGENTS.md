@@ -1,6 +1,11 @@
 # AGENTS.md — Fake News Detection (`fnd`)
 
-Portable instructions for **Antigravity (Gemini)**, **Claude Code**, and other coding agents.
+> Canonical agent instructions for **Antigravity (`agy`)**, **Gemini**, **Claude Code**, and **Codex** (`GEMINI.md` and `CLAUDE.md` symlink here). Inherits global rules from `~/.agents/AGENTS.md` and `~/.agents/PARTNERSHIP_PROTOCOL.md`.
+
+## Source of Truth & Scoped Customizations
+- **Plan & Architecture**: [PLANNING.md](PLANNING.md), [ARCHITECTURE.md](ARCHITECTURE.md), [MODEL_CARD.md](MODEL_CARD.md), [SECURITY.md](SECURITY.md)
+- **Scoped Rules**: `.agents/rules/*.md` (per-file symlinks in `.claude/rules/`)
+- **Repo Skills**: `.agents/skills/*/SKILL.md` (per-file symlinks in `.claude/skills/*/SKILL.md`; never symlink skill directories)
 
 ## What This Project Is
 A calibrated TF-IDF (word 1–2 + char 3–5) + `LinearSVC` news stylometry classifier (`fnd/`) with linear word-contribution explainability, an OWASP-hardened FastAPI service + XSS-safe web UI, an optional GloVe+Conv1D+LSTM reference model, and a reproducible offline evaluation harness.
@@ -33,9 +38,11 @@ scripts/
   crossdomain_eval.py   # LIAR dataset cross-domain honesty benchmark
 ```
 
-## Governance & Repo-Specific Invariants
-- **Planning & Architecture**: Keep [PLANNING.md](PLANNING.md), [ARCHITECTURE.md](ARCHITECTURE.md), [MODEL_CARD.md](MODEL_CARD.md), and [SECURITY.md](SECURITY.md) aligned with code changes; refresh `graphify-out/` after structural edits.
-- **Strict Layering**: `fnd/contracts.py` and `fnd/core/` never import `fastapi`, `uvicorn`, `urllib`, `joblib`, `tensorflow`, or read `os.environ` (enforced by AST tests in `tests/test_invariants.py`).
-- **Immutability**: All DTOs and schemas use `ConfigDict(frozen=True)` or `@dataclass(frozen=True)` with immutable collections (`tuple`, `frozenset`).
+## Inherited Standards (Global + Repo)
+- **Strict Layering & Immutability**: `fnd/contracts.py` and `fnd/core/` never import `fastapi`, `starlette`, `uvicorn`, `urllib.request`, `joblib`, `tensorflow`, `httpx*`, or read `os.environ` (AST-enforced in `tests/test_invariants.py`). All DTOs use `ConfigDict(frozen=True)` or `@dataclass(frozen=True)` with `tuple`/`frozenset`.
 - **Honest Stylometry Framing**: Never claim fact-checking or truth verification; preserve cross-domain LIAR limits in docs and UI.
-- **Defense-in-Depth & Offline-First**: Timing-safe `API_AUTH_TOKEN` (`401`), sliding-window rate limit (`429`), size cap (`413`), JSON MIME enforcement (`415`), HTTPS allowlist for downloads, `<untrusted_context>` framing, and offline-by-default `pytest` (`branch = true`).
+- **TDD & Offline Verification**: Write failing tests first (red-green-refactor), mark every test `@pytest.mark.{unit,integration,live}`, keep default `pytest` 100% offline (`-m 'not live'`) with `>= 80%` branch coverage (target `>= 95%`), and run `make check` before claiming done.
+- **Security & Defense-in-Depth**: Timing-safe `API_AUTH_TOKEN` (`401`), sliding-window rate limit (`429`), payload byte cap (`413`), JSON MIME enforcement (`415`), OWASP headers, XSS-safe DOM UI (zero `.innerHTML`), HTTPS allowlist SSRF checks (`validate_https_url`), atomic `.partial` writes, and `<untrusted_context>` framing.
+- **Containers & CI**: Pin base image tags/digests (never `:latest`), multi-stage builds, non-root `USER` (`fnd`, UID `10001`), `.dockerignore`, `HEALTHCHECK`, read-only rootfs + `cap_drop: [ALL]` in Compose, and exact `make check` parity in `.github/workflows/ci.yml`.
+- **Cloud / Vertex AI / ADK Extensions (If Added)**: Keep deterministic logic in `fnd/core/`; isolate any `google-genai` / Vertex AI / ADK adapters in `fnd/adapters/` using `uv` + ADC auth (never hardcoded keys), frozen contracts, bounded retries/timeouts/fallbacks, and offline mocks.
+- **Token Efficiency & Harness Hygiene**: Prefer minimal standard-library/existing patterns (Ponytail), keep rule files concise (`<100` lines, `<12,000` chars), refresh `graphify-out/` after structural edits, and use Conventional Commits (`type(scope): description`).

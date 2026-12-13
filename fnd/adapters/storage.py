@@ -21,8 +21,12 @@ def save_pipeline(pipeline: Pipeline, path: Path = DEFAULT_MODEL_PATH) -> Path:
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix(target.suffix + ".partial")
-    joblib.dump(pipeline, tmp, compress=3)
-    tmp.replace(target)
+    try:
+        joblib.dump(pipeline, tmp, compress=3)
+        tmp.replace(target)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
     return target
 
 
@@ -38,5 +42,6 @@ def load_pipeline(path: Path = DEFAULT_MODEL_PATH) -> Any:
 
 
 def file_checksum(path: Path) -> str:
-    """Compute SHA-256 hex digest of a file for reproducibility metadata."""
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    """Compute SHA-256 hex digest of a file in constant memory."""
+    with Path(path).open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()

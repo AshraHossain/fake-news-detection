@@ -17,19 +17,6 @@
       "source_location": "L61"
     },
     {
-      "id": "fnd_contracts_evalscorecard",
-      "label": "EvalScorecard",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "model.py",
-      "file_type": "code",
-      "norm_label": "evalscorecard",
-      "source_file": "fnd/contracts.py",
-      "source_location": "L99"
-    },
-    {
       "id": "fnd_contracts_explanationresult",
       "label": "ExplanationResult",
       "_callable": true,
@@ -114,11 +101,24 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 10,
-      "community_name": "MockFakeNewsPipeline",
+      "community_name": "eval.py",
       "file_type": "code",
       "norm_label": "mockfakenewspipeline",
       "source_file": "fnd/adapters/mock_model.py",
       "source_location": "L49"
+    },
+    {
+      "id": "fnd_contracts_evalscorecard",
+      "label": "EvalScorecard",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "evalscorecard",
+      "source_file": "fnd/contracts.py",
+      "source_location": "L99"
     },
     {
       "id": "fnd_contracts_dataerror",
@@ -157,7 +157,7 @@
       "file_type": "code",
       "norm_label": "slidingwindowratelimiter",
       "source_file": "fnd/core/security.py",
-      "source_location": "L59"
+      "source_location": "L72"
     },
     {
       "id": "fnd_contracts_articlerequest",
@@ -232,18 +232,6 @@
       "norm_label": ".predict_proba()",
       "source_file": "fnd/core/classifier.py",
       "source_location": "L43"
-    },
-    {
-      "id": "fnd_core_classifier_compute_latency_percentiles",
-      "label": "compute_latency_percentiles()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "model.py",
-      "file_type": "code",
-      "norm_label": "compute_latency_percentiles()",
-      "source_file": "fnd/core/classifier.py",
-      "source_location": "L221"
     },
     {
       "id": "fnd_core_classifier_customexplainableprotocol_explain_terms",
@@ -330,96 +318,12 @@
       "source_location": "L53"
     },
     {
-      "id": "fnd_eval_build_benchmark_corpus",
-      "label": "build_benchmark_corpus()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "model.py",
-      "file_type": "code",
-      "norm_label": "build_benchmark_corpus()",
-      "source_file": "fnd/eval.py",
-      "source_location": "L37"
-    },
-    {
-      "id": "fnd_eval_run_evaluation",
-      "label": "run_evaluation()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "model.py",
-      "file_type": "code",
-      "norm_label": "run_evaluation()",
-      "source_file": "fnd/eval.py",
-      "source_location": "L124"
-    },
-    {
-      "id": "fnd_adapters_deep_keras_build_model",
-      "label": "build_model()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "code",
-      "norm_label": "build_model()",
-      "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L65"
-    },
-    {
-      "id": "fnd_adapters_deep_keras_ensure_glove",
-      "label": "ensure_glove()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "code",
-      "norm_label": "ensure_glove()",
-      "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L33"
-    },
-    {
-      "id": "fnd_adapters_deep_keras_load_embeddings",
-      "label": "load_embeddings()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "code",
-      "norm_label": "load_embeddings()",
-      "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L53"
-    },
-    {
-      "id": "fnd_adapters_deep_keras_train",
-      "label": "train()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "code",
-      "norm_label": "train()",
-      "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L97"
-    },
-    {
-      "id": "fnd_adapters_deep_keras_train_encode",
-      "label": "encode()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "code",
-      "norm_label": "encode()",
-      "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L115"
-    },
-    {
       "id": "fnd_adapters_mock_model_mockfakenewspipeline_explain_terms",
       "label": ".explain_terms()",
       "_callable": true,
       "_origin": "ast",
       "community": 10,
-      "community_name": "MockFakeNewsPipeline",
+      "community_name": "eval.py",
       "file_type": "code",
       "norm_label": ".explain_terms()",
       "source_file": "fnd/adapters/mock_model.py",
@@ -431,7 +335,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 10,
-      "community_name": "MockFakeNewsPipeline",
+      "community_name": "eval.py",
       "file_type": "code",
       "norm_label": ".predict()",
       "source_file": "fnd/adapters/mock_model.py",
@@ -443,7 +347,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 10,
-      "community_name": "MockFakeNewsPipeline",
+      "community_name": "eval.py",
       "file_type": "code",
       "norm_label": ".predict_proba()",
       "source_file": "fnd/adapters/mock_model.py",
@@ -455,11 +359,119 @@
       "_callable": true,
       "_origin": "ast",
       "community": 10,
-      "community_name": "MockFakeNewsPipeline",
+      "community_name": "eval.py",
       "file_type": "code",
       "norm_label": "._score_document()",
       "source_file": "fnd/adapters/mock_model.py",
       "source_location": "L54"
+    },
+    {
+      "id": "fnd_core_classifier_compute_latency_percentiles",
+      "label": "compute_latency_percentiles()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "compute_latency_percentiles()",
+      "source_file": "fnd/core/classifier.py",
+      "source_location": "L221"
+    },
+    {
+      "id": "fnd_core_validation_frame_untrusted_text",
+      "label": "frame_untrusted_text()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "frame_untrusted_text()",
+      "source_file": "fnd/core/validation.py",
+      "source_location": "L46"
+    },
+    {
+      "id": "fnd_core_validation_make_split",
+      "label": "make_split()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "make_split()",
+      "source_file": "fnd/core/validation.py",
+      "source_location": "L133"
+    },
+    {
+      "id": "fnd_core_validation_to_documents",
+      "label": "to_documents()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "to_documents()",
+      "source_file": "fnd/core/validation.py",
+      "source_location": "L128"
+    },
+    {
+      "id": "fnd_eval_build_benchmark_corpus",
+      "label": "build_benchmark_corpus()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "build_benchmark_corpus()",
+      "source_file": "fnd/eval.py",
+      "source_location": "L37"
+    },
+    {
+      "id": "fnd_eval_format_scorecard",
+      "label": "format_scorecard()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "format_scorecard()",
+      "source_file": "fnd/eval.py",
+      "source_location": "L161"
+    },
+    {
+      "id": "fnd_eval_main",
+      "label": "main()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "main()",
+      "source_file": "fnd/eval.py",
+      "source_location": "L178"
+    },
+    {
+      "id": "fnd_eval_run_evaluation",
+      "label": "run_evaluation()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "run_evaluation()",
+      "source_file": "fnd/eval.py",
+      "source_location": "L124"
+    },
+    {
+      "id": "fnd_eval_run_guardrail_checks",
+      "label": "run_guardrail_checks()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "run_guardrail_checks()",
+      "source_file": "fnd/eval.py",
+      "source_location": "L58"
     },
     {
       "id": "tests_test_invariants_iter_imported_modules",
@@ -471,7 +483,31 @@
       "file_type": "code",
       "norm_label": "_iter_imported_modules()",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L29"
+      "source_location": "L31"
+    },
+    {
+      "id": "tests_test_invariants_test_adapters_never_import_web_framework_modules",
+      "label": "test_adapters_never_import_web_framework_modules()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "test_invariants.py",
+      "file_type": "code",
+      "norm_label": "test_adapters_never_import_web_framework_modules()",
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L84"
+    },
+    {
+      "id": "tests_test_invariants_test_agent_instruction_and_skill_paths_are_normalized",
+      "label": "test_agent_instruction_and_skill_paths_are_normalized()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "test_invariants.py",
+      "file_type": "code",
+      "norm_label": "test_agent_instruction_and_skill_paths_are_normalized()",
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L107"
     },
     {
       "id": "tests_test_invariants_test_all_contract_models_are_frozen",
@@ -483,7 +519,7 @@
       "file_type": "code",
       "norm_label": "test_all_contract_models_are_frozen()",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L68"
+      "source_location": "L70"
     },
     {
       "id": "tests_test_invariants_test_contracts_and_core_never_import_framework_or_io_modules",
@@ -495,7 +531,19 @@
       "file_type": "code",
       "norm_label": "test_contracts_and_core_never_import_framework_or_io_modules()",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L57"
+      "source_location": "L59"
+    },
+    {
+      "id": "tests_test_invariants_test_core_dataclasses_are_frozen",
+      "label": "test_core_dataclasses_are_frozen()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "test_invariants.py",
+      "file_type": "code",
+      "norm_label": "test_core_dataclasses_are_frozen()",
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L93"
     },
     {
       "id": "tests_test_invariants_test_web_ui_does_not_use_innerhtml_interpolation",
@@ -507,7 +555,7 @@
       "file_type": "code",
       "norm_label": "test_web_ui_does_not_use_innerhtml_interpolation()",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L82"
+      "source_location": "L126"
     },
     {
       "id": "tests_test_invariants_uses_os_environ",
@@ -519,7 +567,7 @@
       "file_type": "code",
       "norm_label": "_uses_os_environ()",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L43"
+      "source_location": "L45"
     },
     {
       "id": "tests_test_live_test_live_trained_artifact_and_corpus_roundtrip",
@@ -532,6 +580,66 @@
       "norm_label": "test_live_trained_artifact_and_corpus_roundtrip()",
       "source_file": "tests/test_live.py",
       "source_location": "L11"
+    },
+    {
+      "id": "fnd_adapters_deep_keras_build_model",
+      "label": "build_model()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "code",
+      "norm_label": "build_model()",
+      "source_file": "fnd/adapters/deep_keras.py",
+      "source_location": "L68"
+    },
+    {
+      "id": "fnd_adapters_deep_keras_ensure_glove",
+      "label": "ensure_glove()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "code",
+      "norm_label": "ensure_glove()",
+      "source_file": "fnd/adapters/deep_keras.py",
+      "source_location": "L33"
+    },
+    {
+      "id": "fnd_adapters_deep_keras_load_embeddings",
+      "label": "load_embeddings()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "code",
+      "norm_label": "load_embeddings()",
+      "source_file": "fnd/adapters/deep_keras.py",
+      "source_location": "L56"
+    },
+    {
+      "id": "fnd_adapters_deep_keras_train",
+      "label": "train()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "code",
+      "norm_label": "train()",
+      "source_file": "fnd/adapters/deep_keras.py",
+      "source_location": "L100"
+    },
+    {
+      "id": "fnd_adapters_deep_keras_train_encode",
+      "label": "encode()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "code",
+      "norm_label": "encode()",
+      "source_file": "fnd/adapters/deep_keras.py",
+      "source_location": "L118"
     },
     {
       "id": "fnd_adapters_downloader_download_corpus",
@@ -570,30 +678,6 @@
       "source_location": "L102"
     },
     {
-      "id": "fnd_core_validation_frame_untrusted_text",
-      "label": "frame_untrusted_text()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "contracts.py",
-      "file_type": "code",
-      "norm_label": "frame_untrusted_text()",
-      "source_file": "fnd/core/validation.py",
-      "source_location": "L46"
-    },
-    {
-      "id": "fnd_core_validation_make_split",
-      "label": "make_split()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "contracts.py",
-      "file_type": "code",
-      "norm_label": "make_split()",
-      "source_file": "fnd/core/validation.py",
-      "source_location": "L133"
-    },
-    {
       "id": "fnd_core_validation_sanitize_text",
       "label": "sanitize_text()",
       "_callable": true,
@@ -618,18 +702,6 @@
       "source_location": "L36"
     },
     {
-      "id": "fnd_core_validation_to_documents",
-      "label": "to_documents()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "contracts.py",
-      "file_type": "code",
-      "norm_label": "to_documents()",
-      "source_file": "fnd/core/validation.py",
-      "source_location": "L128"
-    },
-    {
       "id": "fnd_core_validation_validate_https_url",
       "label": "validate_https_url()",
       "_callable": true,
@@ -642,16 +714,28 @@
       "source_location": "L74"
     },
     {
-      "id": "fnd_eval_run_guardrail_checks",
-      "label": "run_guardrail_checks()",
+      "id": "scripts_crossdomain_eval_load_liar",
+      "label": "load_liar()",
       "_callable": true,
       "_origin": "ast",
       "community": 2,
       "community_name": "contracts.py",
       "file_type": "code",
-      "norm_label": "run_guardrail_checks()",
-      "source_file": "fnd/eval.py",
-      "source_location": "L58"
+      "norm_label": "load_liar()",
+      "source_file": "scripts/crossdomain_eval.py",
+      "source_location": "L40"
+    },
+    {
+      "id": "scripts_crossdomain_eval_main",
+      "label": "main()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "code",
+      "norm_label": "main()",
+      "source_file": "scripts/crossdomain_eval.py",
+      "source_location": "L64"
     },
     {
       "id": "fnd_api_attach_security_headers",
@@ -663,7 +747,7 @@
       "file_type": "code",
       "norm_label": "_attach_security_headers()",
       "source_file": "fnd/api.py",
-      "source_location": "L63"
+      "source_location": "L64"
     },
     {
       "id": "fnd_api_create_app_guardrails_middleware",
@@ -675,7 +759,7 @@
       "file_type": "code",
       "norm_label": "guardrails_middleware()",
       "source_file": "fnd/api.py",
-      "source_location": "L120"
+      "source_location": "L121"
     },
     {
       "id": "fnd_api_create_app_guardrails_middleware_finalize",
@@ -687,7 +771,7 @@
       "file_type": "code",
       "norm_label": "finalize()",
       "source_file": "fnd/api.py",
-      "source_location": "L128"
+      "source_location": "L129"
     },
     {
       "id": "fnd_core_security_extract_presented_token",
@@ -699,7 +783,7 @@
       "file_type": "code",
       "norm_label": "extract_presented_token()",
       "source_file": "fnd/core/security.py",
-      "source_location": "L37"
+      "source_location": "L40"
     },
     {
       "id": "fnd_core_security_is_json_content_type",
@@ -711,7 +795,19 @@
       "file_type": "code",
       "norm_label": "is_json_content_type()",
       "source_file": "fnd/core/security.py",
-      "source_location": "L51"
+      "source_location": "L54"
+    },
+    {
+      "id": "fnd_core_security_sanitize_request_id",
+      "label": "sanitize_request_id()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "test_core.py",
+      "file_type": "code",
+      "norm_label": "sanitize_request_id()",
+      "source_file": "fnd/core/security.py",
+      "source_location": "L62"
     },
     {
       "id": "fnd_core_security_slidingwindowratelimiter_allow",
@@ -723,7 +819,7 @@
       "file_type": "code",
       "norm_label": ".allow()",
       "source_file": "fnd/core/security.py",
-      "source_location": "L77"
+      "source_location": "L103"
     },
     {
       "id": "fnd_core_security_slidingwindowratelimiter_init",
@@ -735,7 +831,19 @@
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "fnd/core/security.py",
-      "source_location": "L62"
+      "source_location": "L79"
+    },
+    {
+      "id": "fnd_core_security_slidingwindowratelimiter_prune_expired",
+      "label": "._prune_expired()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "test_core.py",
+      "file_type": "code",
+      "norm_label": "._prune_expired()",
+      "source_file": "fnd/core/security.py",
+      "source_location": "L98"
     },
     {
       "id": "fnd_core_security_verify_token",
@@ -747,7 +855,7 @@
       "file_type": "code",
       "norm_label": "verify_token()",
       "source_file": "fnd/core/security.py",
-      "source_location": "L30"
+      "source_location": "L33"
     },
     {
       "id": "tests_test_core_test_clean_corpus_frame_drops_junk_and_validates",
@@ -771,7 +879,7 @@
       "file_type": "code",
       "norm_label": "test_compute_latency_percentiles()",
       "source_file": "tests/test_core.py",
-      "source_location": "L179"
+      "source_location": "L195"
     },
     {
       "id": "tests_test_core_test_contract_immutability_and_bounds",
@@ -786,16 +894,28 @@
       "source_location": "L15"
     },
     {
-      "id": "tests_test_core_test_mean_svm_coefficients_non_linear_error",
-      "label": "test_mean_svm_coefficients_non_linear_error()",
+      "id": "tests_test_core_test_mean_svm_coefficients_orientation_and_non_linear_error",
+      "label": "test_mean_svm_coefficients_orientation_and_non_linear_error()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
       "community_name": "test_core.py",
       "file_type": "code",
-      "norm_label": "test_mean_svm_coefficients_non_linear_error()",
+      "norm_label": "test_mean_svm_coefficients_orientation_and_non_linear_error()",
       "source_file": "tests/test_core.py",
       "source_location": "L169"
+    },
+    {
+      "id": "tests_test_core_test_mean_svm_coefficients_orientation_and_non_linear_error_init",
+      "label": "__init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "test_core.py",
+      "file_type": "code",
+      "norm_label": "__init__()",
+      "source_file": "tests/test_core.py",
+      "source_location": "L173"
     },
     {
       "id": "tests_test_core_test_sanitize_and_frame_untrusted_text",
@@ -819,7 +939,7 @@
       "file_type": "code",
       "norm_label": "test_security_helpers_and_rate_limiter()",
       "source_file": "tests/test_core.py",
-      "source_location": "L187"
+      "source_location": "L203"
     },
     {
       "id": "tests_test_core_test_split_validation_and_stratification",
@@ -990,6 +1110,18 @@
       "source_location": "L23"
     },
     {
+      "id": "fnd_cli_main",
+      "label": "main()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "cli.py",
+      "file_type": "code",
+      "norm_label": "main()",
+      "source_file": "fnd/cli.py",
+      "source_location": "L168"
+    },
+    {
       "id": "fnd_cli_read_documents",
       "label": "_read_documents()",
       "_callable": true,
@@ -1026,30 +1158,6 @@
       "source_location": "L17"
     },
     {
-      "id": "fnd_eval_format_scorecard",
-      "label": "format_scorecard()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "cli.py",
-      "file_type": "code",
-      "norm_label": "format_scorecard()",
-      "source_file": "fnd/eval.py",
-      "source_location": "L161"
-    },
-    {
-      "id": "fnd_eval_main",
-      "label": "main()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "cli.py",
-      "file_type": "code",
-      "norm_label": "main()",
-      "source_file": "fnd/eval.py",
-      "source_location": "L178"
-    },
-    {
       "id": "fnd_adapters_storage_load_pipeline",
       "label": "load_pipeline()",
       "_callable": true,
@@ -1059,7 +1167,7 @@
       "file_type": "code",
       "norm_label": "load_pipeline()",
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L29"
+      "source_location": "L33"
     },
     {
       "id": "fnd_api_create_app",
@@ -1071,7 +1179,7 @@
       "file_type": "code",
       "norm_label": "create_app()",
       "source_file": "fnd/api.py",
-      "source_location": "L77"
+      "source_location": "L78"
     },
     {
       "id": "fnd_api_create_app_explain",
@@ -1083,7 +1191,7 @@
       "file_type": "code",
       "norm_label": "explain()",
       "source_file": "fnd/api.py",
-      "source_location": "L223"
+      "source_location": "L228"
     },
     {
       "id": "fnd_api_create_app_get_pipeline",
@@ -1095,7 +1203,7 @@
       "file_type": "code",
       "norm_label": "get_pipeline()",
       "source_file": "fnd/api.py",
-      "source_location": "L112"
+      "source_location": "L113"
     },
     {
       "id": "fnd_api_create_app_health",
@@ -1107,7 +1215,7 @@
       "file_type": "code",
       "norm_label": "health()",
       "source_file": "fnd/api.py",
-      "source_location": "L212"
+      "source_location": "L216"
     },
     {
       "id": "fnd_api_create_app_healthz",
@@ -1119,7 +1227,7 @@
       "file_type": "code",
       "norm_label": "healthz()",
       "source_file": "fnd/api.py",
-      "source_location": "L199"
+      "source_location": "L203"
     },
     {
       "id": "fnd_api_create_app_index",
@@ -1131,7 +1239,7 @@
       "file_type": "code",
       "norm_label": "index()",
       "source_file": "fnd/api.py",
-      "source_location": "L195"
+      "source_location": "L199"
     },
     {
       "id": "fnd_api_create_app_predict",
@@ -1143,7 +1251,7 @@
       "file_type": "code",
       "norm_label": "predict()",
       "source_file": "fnd/api.py",
-      "source_location": "L216"
+      "source_location": "L220"
     },
     {
       "id": "fnd_api_create_app_probe_ready",
@@ -1155,7 +1263,7 @@
       "file_type": "code",
       "norm_label": "_probe_ready()",
       "source_file": "fnd/api.py",
-      "source_location": "L186"
+      "source_location": "L193"
     },
     {
       "id": "fnd_api_create_app_readyz",
@@ -1167,7 +1275,19 @@
       "file_type": "code",
       "norm_label": "readyz()",
       "source_file": "fnd/api.py",
-      "source_location": "L208"
+      "source_location": "L212"
+    },
+    {
+      "id": "fnd_api_create_app_require_pipeline",
+      "label": "_require_pipeline()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "create_app",
+      "file_type": "code",
+      "norm_label": "_require_pipeline()",
+      "source_file": "fnd/api.py",
+      "source_location": "L187"
     },
     {
       "id": "fnd_api_env_bool",
@@ -1179,7 +1299,7 @@
       "file_type": "code",
       "norm_label": "_env_bool()",
       "source_file": "fnd/api.py",
-      "source_location": "L46"
+      "source_location": "L47"
     },
     {
       "id": "fnd_api_env_int",
@@ -1191,7 +1311,7 @@
       "file_type": "code",
       "norm_label": "_env_int()",
       "source_file": "fnd/api.py",
-      "source_location": "L53"
+      "source_location": "L54"
     },
     {
       "id": "tests_test_api_test_api_env_helpers_and_body_size_fallback",
@@ -1203,7 +1323,7 @@
       "file_type": "code",
       "norm_label": "test_api_env_helpers_and_body_size_fallback()",
       "source_file": "tests/test_api.py",
-      "source_location": "L174"
+      "source_location": "L190"
     },
     {
       "id": "tests_test_api_test_api_live_mode_missing_and_loaded_artifact",
@@ -1215,7 +1335,7 @@
       "file_type": "code",
       "norm_label": "test_api_live_mode_missing_and_loaded_artifact()",
       "source_file": "tests/test_api.py",
-      "source_location": "L143"
+      "source_location": "L150"
     },
     {
       "id": "tests_test_api_test_api_mock_mode_endpoints_and_owasp_headers",
@@ -1239,7 +1359,7 @@
       "file_type": "code",
       "norm_label": "test_api_security_guardrails_401_413_415_422_429()",
       "source_file": "tests/test_api.py",
-      "source_location": "L63"
+      "source_location": "L70"
     },
     {
       "id": "fnd_adapters_storage_file_checksum",
@@ -1251,7 +1371,7 @@
       "file_type": "code",
       "norm_label": "file_checksum()",
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L40"
+      "source_location": "L44"
     },
     {
       "id": "fnd_adapters_storage_save_pipeline",
@@ -1287,7 +1407,7 @@
       "file_type": "code",
       "norm_label": "test_deep_keras_adapter_offline_with_mocked_tensorflow()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L141"
+      "source_location": "L154"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_bad_glove",
@@ -1299,7 +1419,7 @@
       "file_type": "code",
       "norm_label": "_bad_glove()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L172"
+      "source_location": "L185"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_compile",
@@ -1311,7 +1431,7 @@
       "file_type": "code",
       "norm_label": "compile()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L191"
+      "source_location": "L204"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_enter",
@@ -1323,7 +1443,7 @@
       "file_type": "code",
       "norm_label": "__enter__()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L158"
+      "source_location": "L171"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_evaluate",
@@ -1335,7 +1455,7 @@
       "file_type": "code",
       "norm_label": "evaluate()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L197"
+      "source_location": "L210"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_exit",
@@ -1347,7 +1467,7 @@
       "file_type": "code",
       "norm_label": "__exit__()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L161"
+      "source_location": "L174"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_fit",
@@ -1359,7 +1479,7 @@
       "file_type": "code",
       "norm_label": "fit()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L194"
+      "source_location": "L207"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_fit_on_texts",
@@ -1371,7 +1491,7 @@
       "file_type": "code",
       "norm_label": "fit_on_texts()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L208"
+      "source_location": "L221"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_init",
@@ -1383,7 +1503,7 @@
       "file_type": "code",
       "norm_label": "__init__()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L187"
+      "source_location": "L200"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_read",
@@ -1395,7 +1515,7 @@
       "file_type": "code",
       "norm_label": "read()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L155"
+      "source_location": "L168"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_save",
@@ -1407,7 +1527,7 @@
       "file_type": "code",
       "norm_label": "save()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L200"
+      "source_location": "L213"
     },
     {
       "id": "tests_test_adapters_test_deep_keras_adapter_offline_with_mocked_tensorflow_texts_to_sequences",
@@ -1419,7 +1539,7 @@
       "file_type": "code",
       "norm_label": "texts_to_sequences()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L211"
+      "source_location": "L224"
     },
     {
       "id": "tests_test_adapters_test_downloader_load_frame_and_mocked_network",
@@ -1431,7 +1551,7 @@
       "file_type": "code",
       "norm_label": "test_downloader_load_frame_and_mocked_network()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L50"
+      "source_location": "L63"
     },
     {
       "id": "tests_test_adapters_test_downloader_load_frame_and_mocked_network_boom",
@@ -1443,7 +1563,7 @@
       "file_type": "code",
       "norm_label": "_boom()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L103"
+      "source_location": "L116"
     },
     {
       "id": "tests_test_adapters_test_downloader_load_frame_and_mocked_network_enter",
@@ -1455,7 +1575,7 @@
       "file_type": "code",
       "norm_label": "__enter__()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L81"
+      "source_location": "L94"
     },
     {
       "id": "tests_test_adapters_test_downloader_load_frame_and_mocked_network_exit",
@@ -1467,7 +1587,7 @@
       "file_type": "code",
       "norm_label": "__exit__()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L84"
+      "source_location": "L97"
     },
     {
       "id": "tests_test_adapters_test_downloader_load_frame_and_mocked_network_init",
@@ -1479,7 +1599,7 @@
       "file_type": "code",
       "norm_label": "__init__()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L75"
+      "source_location": "L88"
     },
     {
       "id": "tests_test_adapters_test_downloader_load_frame_and_mocked_network_read",
@@ -1491,7 +1611,7 @@
       "file_type": "code",
       "norm_label": "read()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L78"
+      "source_location": "L91"
     },
     {
       "id": "tests_test_adapters_test_mock_fake_news_pipeline_predict_and_explain",
@@ -1503,7 +1623,7 @@
       "file_type": "code",
       "norm_label": "test_mock_fake_news_pipeline_predict_and_explain()",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L112"
+      "source_location": "L125"
     },
     {
       "id": "tests_test_adapters_test_storage_save_load_checksum_and_errors",
@@ -1518,40 +1638,16 @@
       "source_location": "L24"
     },
     {
-      "id": "fnd_cli_main",
-      "label": "main()",
+      "id": "tests_test_adapters_test_storage_save_load_checksum_and_errors_fail_dump",
+      "label": "_fail_dump()",
       "_callable": true,
       "_origin": "ast",
-      "community": 8,
-      "community_name": "test_cli_and_eval.py",
+      "community": 6,
+      "community_name": "test_deep_keras_adapter_offline_with_mocked_tensorflow",
       "file_type": "code",
-      "norm_label": "main()",
-      "source_file": "fnd/cli.py",
-      "source_location": "L168"
-    },
-    {
-      "id": "scripts_crossdomain_eval_load_liar",
-      "label": "load_liar()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "test_cli_and_eval.py",
-      "file_type": "code",
-      "norm_label": "load_liar()",
-      "source_file": "scripts/crossdomain_eval.py",
-      "source_location": "L40"
-    },
-    {
-      "id": "scripts_crossdomain_eval_main",
-      "label": "main()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "test_cli_and_eval.py",
-      "file_type": "code",
-      "norm_label": "main()",
-      "source_file": "scripts/crossdomain_eval.py",
-      "source_location": "L64"
+      "norm_label": "_fail_dump()",
+      "source_file": "tests/test_adapters.py",
+      "source_location": "L51"
     },
     {
       "id": "tests_conftest_make_synthetic_frame",
@@ -1704,17 +1800,6 @@
       "source_location": ""
     },
     {
-      "id": "fnd_eval_py_dataframe",
-      "label": "DataFrame",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "model.py",
-      "file_type": "code",
-      "norm_label": "dataframe",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
       "id": "fnd_model",
       "label": "model.py",
       "_origin": "ast",
@@ -1746,17 +1831,6 @@
       "norm_label": "runtimeerror",
       "source_file": "",
       "source_location": ""
-    },
-    {
-      "id": "fnd_contracts_rationale_100",
-      "label": "Immutable offline benchmark and guardrail scorecard.",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "model.py",
-      "file_type": "rationale",
-      "norm_label": "immutable offline benchmark and guardrail scorecard.",
-      "source_file": "fnd/contracts.py",
-      "source_location": "L100"
     },
     {
       "id": "fnd_contracts_rationale_19",
@@ -1880,17 +1954,6 @@
       "source_location": "L183"
     },
     {
-      "id": "fnd_core_classifier_rationale_222",
-      "label": "Compute deterministic (p50, p95) latency in milliseconds.",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "model.py",
-      "file_type": "rationale",
-      "norm_label": "compute deterministic (p50, p95) latency in milliseconds.",
-      "source_file": "fnd/core/classifier.py",
-      "source_location": "L222"
-    },
-    {
       "id": "fnd_core_classifier_rationale_37",
       "label": "Minimal scikit-learn-compatible classifier surface.",
       "_origin": "ast",
@@ -1946,28 +2009,6 @@
       "source_location": "L54"
     },
     {
-      "id": "fnd_eval_rationale_125",
-      "label": "Run deterministic offline classification, guardrail, and latency benchmarks.",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "model.py",
-      "file_type": "rationale",
-      "norm_label": "run deterministic offline classification, guardrail, and latency benchmarks.",
-      "source_file": "fnd/eval.py",
-      "source_location": "L125"
-    },
-    {
-      "id": "fnd_eval_rationale_38",
-      "label": "Generate a reproducible offline labelled corpus for deterministic benchmarking.",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "model.py",
-      "file_type": "rationale",
-      "norm_label": "generate a reproducible offline labelled corpus for deterministic benchmarking.",
-      "source_file": "fnd/eval.py",
-      "source_location": "L38"
-    },
-    {
       "id": "fnd_model_rationale_1",
       "label": "Backward-compatible facade over `fnd.core.classifier` and\u2026",
       "_origin": "ast",
@@ -1976,50 +2017,6 @@
       "file_type": "rationale",
       "norm_label": "backward-compatible facade over `fnd.core.classifier` and...",
       "source_file": "fnd/model.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "fnd_adapters_deep_keras_py_any",
-      "label": "Any",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "code",
-      "norm_label": "any",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "fnd_adapters_deep_keras_py_ndarray",
-      "label": "ndarray",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "code",
-      "norm_label": "ndarray",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "fnd_adapters_deep_keras_py_path",
-      "label": "Path",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "code",
-      "norm_label": "path",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "fnd_deep",
-      "label": "deep.py",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "code",
-      "norm_label": "deep.py",
-      "source_file": "fnd/deep.py",
       "source_location": "L1"
     },
     {
@@ -2122,58 +2119,14 @@
       "source_location": "L106"
     },
     {
-      "id": "fnd_adapters_deep_keras_rationale_103",
-      "label": "Fit the deep model with EarlyStopping to prevent flat-epoch overfitting.",
+      "id": "fnd_adapters_mock_model",
+      "label": "mock_model.py",
       "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "rationale",
-      "norm_label": "fit the deep model with earlystopping to prevent flat-epoch overfitting.",
-      "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L103"
-    },
-    {
-      "id": "fnd_adapters_deep_keras_rationale_34",
-      "label": "Download and extract `glove.6B.50d.txt` over HTTPS if absent (~820 MB zip).",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "rationale",
-      "norm_label": "download and extract `glove.6b.50d.txt` over https if absent (~820 mb zip).",
-      "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L34"
-    },
-    {
-      "id": "fnd_adapters_deep_keras_rationale_54",
-      "label": "Build an embedding matrix; words absent from GloVe remain zero-initialized.",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "rationale",
-      "norm_label": "build an embedding matrix; words absent from glove remain zero-initialized.",
-      "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L54"
-    },
-    {
-      "id": "fnd_adapters_deep_keras_rationale_66",
-      "label": "Embedding (frozen) -> Dropout -> Conv1D -> MaxPool -> LSTM -> sigmoid.",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "rationale",
-      "norm_label": "embedding (frozen) -> dropout -> conv1d -> maxpool -> lstm -> sigmoid.",
-      "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L66"
-    },
-    {
-      "id": "fnd_deep_rationale_1",
-      "label": "Backward-compatible facade over `fnd.adapters.deep_keras`.",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Fake News Detection",
-      "file_type": "rationale",
-      "norm_label": "backward-compatible facade over `fnd.adapters.deep_keras`.",
-      "source_file": "fnd/deep.py",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "mock_model.py",
+      "source_file": "fnd/adapters/mock_model.py",
       "source_location": "L1"
     },
     {
@@ -2181,18 +2134,73 @@
       "label": "ndarray",
       "_origin": "ast",
       "community": 10,
-      "community_name": "MockFakeNewsPipeline",
+      "community_name": "eval.py",
       "file_type": "code",
       "norm_label": "ndarray",
       "source_file": "",
       "source_location": ""
     },
     {
+      "id": "fnd_core_validation_py_dataframe",
+      "label": "DataFrame",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "dataframe",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "fnd_eval",
+      "label": "eval.py",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "eval.py",
+      "source_file": "fnd/eval.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "fnd_eval_py_dataframe",
+      "label": "DataFrame",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "dataframe",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "series",
+      "label": "Series",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "code",
+      "norm_label": "series",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "fnd_adapters_mock_model_rationale_1",
+      "label": "Deterministic offline mock classifier (`FND_MOCK=1`) requiring zero trained\u2026",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "deterministic offline mock classifier (`fnd_mock=1`) requiring zero trained...",
+      "source_file": "fnd/adapters/mock_model.py",
+      "source_location": "L1"
+    },
+    {
       "id": "fnd_adapters_mock_model_rationale_50",
       "label": "Deterministic zero-artifact lexical classifier for offline demos, CI, and tests.",
       "_origin": "ast",
       "community": 10,
-      "community_name": "MockFakeNewsPipeline",
+      "community_name": "eval.py",
       "file_type": "rationale",
       "norm_label": "deterministic zero-artifact lexical classifier for offline demos, ci, and tests.",
       "source_file": "fnd/adapters/mock_model.py",
@@ -2203,7 +2211,7 @@
       "label": "Return calibrated-like probabilities shaped `(n_samples, 2)` for `[FAKE, REAL]`.",
       "_origin": "ast",
       "community": 10,
-      "community_name": "MockFakeNewsPipeline",
+      "community_name": "eval.py",
       "file_type": "rationale",
       "norm_label": "return calibrated-like probabilities shaped `(n_samples, 2)` for `[fake, real]`.",
       "source_file": "fnd/adapters/mock_model.py",
@@ -2214,7 +2222,7 @@
       "label": "Return predicted class labels (`FAKE` or `REAL`).",
       "_origin": "ast",
       "community": 10,
-      "community_name": "MockFakeNewsPipeline",
+      "community_name": "eval.py",
       "file_type": "rationale",
       "norm_label": "return predicted class labels (`fake` or `real`).",
       "source_file": "fnd/adapters/mock_model.py",
@@ -2225,11 +2233,132 @@
       "label": "Return deduplicated lexical contributions matching `explain_document` sign\u2026",
       "_origin": "ast",
       "community": 10,
-      "community_name": "MockFakeNewsPipeline",
+      "community_name": "eval.py",
       "file_type": "rationale",
       "norm_label": "return deduplicated lexical contributions matching `explain_document` sign...",
       "source_file": "fnd/adapters/mock_model.py",
       "source_location": "L75"
+    },
+    {
+      "id": "fnd_contracts_rationale_100",
+      "label": "Immutable offline benchmark and guardrail scorecard.",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "immutable offline benchmark and guardrail scorecard.",
+      "source_file": "fnd/contracts.py",
+      "source_location": "L100"
+    },
+    {
+      "id": "fnd_core_classifier_rationale_222",
+      "label": "Compute deterministic (p50, p95) latency in milliseconds.",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "compute deterministic (p50, p95) latency in milliseconds.",
+      "source_file": "fnd/core/classifier.py",
+      "source_location": "L222"
+    },
+    {
+      "id": "fnd_core_validation_rationale_129",
+      "label": "Join title and body into one document per article.",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "join title and body into one document per article.",
+      "source_file": "fnd/core/validation.py",
+      "source_location": "L129"
+    },
+    {
+      "id": "fnd_core_validation_rationale_134",
+      "label": "Stratified train/test split over joined documents.",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "stratified train/test split over joined documents.",
+      "source_file": "fnd/core/validation.py",
+      "source_location": "L134"
+    },
+    {
+      "id": "fnd_core_validation_rationale_47",
+      "label": "Sanitize untrusted text and wrap it inside passive `<untrusted_context>`\u2026",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "sanitize untrusted text and wrap it inside passive `<untrusted_context>`...",
+      "source_file": "fnd/core/validation.py",
+      "source_location": "L47"
+    },
+    {
+      "id": "fnd_eval_rationale_1",
+      "label": "Deterministic offline evaluation, guardrail verification, and latency benchmark\u2026",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "deterministic offline evaluation, guardrail verification, and latency benchmark...",
+      "source_file": "fnd/eval.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "fnd_eval_rationale_125",
+      "label": "Run deterministic offline classification, guardrail, and latency benchmarks.",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "run deterministic offline classification, guardrail, and latency benchmarks.",
+      "source_file": "fnd/eval.py",
+      "source_location": "L125"
+    },
+    {
+      "id": "fnd_eval_rationale_162",
+      "label": "Format an EvalScorecard as a clean terminal summary table.",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "format an evalscorecard as a clean terminal summary table.",
+      "source_file": "fnd/eval.py",
+      "source_location": "L162"
+    },
+    {
+      "id": "fnd_eval_rationale_179",
+      "label": "CLI entrypoint for `python -m fnd.eval`.",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "cli entrypoint for `python -m fnd.eval`.",
+      "source_file": "fnd/eval.py",
+      "source_location": "L179"
+    },
+    {
+      "id": "fnd_eval_rationale_38",
+      "label": "Generate a reproducible offline labelled corpus for deterministic benchmarking.",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "generate a reproducible offline labelled corpus for deterministic benchmarking.",
+      "source_file": "fnd/eval.py",
+      "source_location": "L38"
+    },
+    {
+      "id": "fnd_eval_rationale_59",
+      "label": "Verify API and core defense-in-depth guardrails offline without sleeping.",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "eval.py",
+      "file_type": "rationale",
+      "norm_label": "verify api and core defense-in-depth guardrails offline without sleeping.",
+      "source_file": "fnd/eval.py",
+      "source_location": "L59"
     },
     {
       "id": "tests_test_invariants",
@@ -2589,6 +2718,39 @@
       "source_location": "L1"
     },
     {
+      "id": "fnd_adapters_deep_keras_py_any",
+      "label": "Any",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "code",
+      "norm_label": "any",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "fnd_adapters_deep_keras_py_ndarray",
+      "label": "ndarray",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "code",
+      "norm_label": "ndarray",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "fnd_adapters_deep_keras_py_path",
+      "label": "Path",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "code",
+      "norm_label": "path",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "fnd_adapters_downloader",
       "label": "downloader.py",
       "_origin": "ast",
@@ -2633,17 +2795,6 @@
       "source_location": "L1"
     },
     {
-      "id": "fnd_adapters_mock_model",
-      "label": "mock_model.py",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "contracts.py",
-      "file_type": "code",
-      "norm_label": "mock_model.py",
-      "source_file": "fnd/adapters/mock_model.py",
-      "source_location": "L1"
-    },
-    {
       "id": "fnd_adapters_storage",
       "label": "storage.py",
       "_origin": "ast",
@@ -2677,17 +2828,6 @@
       "source_location": "L1"
     },
     {
-      "id": "fnd_core_validation_py_dataframe",
-      "label": "DataFrame",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "contracts.py",
-      "file_type": "code",
-      "norm_label": "dataframe",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
       "id": "fnd_data",
       "label": "data.py",
       "_origin": "ast",
@@ -2699,14 +2839,14 @@
       "source_location": "L1"
     },
     {
-      "id": "fnd_eval",
-      "label": "eval.py",
+      "id": "fnd_deep",
+      "label": "deep.py",
       "_origin": "ast",
       "community": 2,
       "community_name": "contracts.py",
       "file_type": "code",
-      "norm_label": "eval.py",
-      "source_file": "fnd/eval.py",
+      "norm_label": "deep.py",
+      "source_file": "fnd/deep.py",
       "source_location": "L1"
     },
     {
@@ -2721,15 +2861,15 @@
       "source_location": "L1"
     },
     {
-      "id": "series",
-      "label": "Series",
+      "id": "scripts_crossdomain_eval",
+      "label": "crossdomain_eval.py",
       "_origin": "ast",
       "community": 2,
       "community_name": "contracts.py",
       "file_type": "code",
-      "norm_label": "series",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": "crossdomain_eval.py",
+      "source_file": "scripts/crossdomain_eval.py",
+      "source_location": "L1"
     },
     {
       "id": "tests_test_adapters",
@@ -2752,6 +2892,50 @@
       "norm_label": "optional glove + conv1d + lstm adapter mirroring the tensorflow walkthrough....",
       "source_file": "fnd/adapters/deep_keras.py",
       "source_location": "L1"
+    },
+    {
+      "id": "fnd_adapters_deep_keras_rationale_106",
+      "label": "Fit the deep model with EarlyStopping to prevent flat-epoch overfitting.",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "rationale",
+      "norm_label": "fit the deep model with earlystopping to prevent flat-epoch overfitting.",
+      "source_file": "fnd/adapters/deep_keras.py",
+      "source_location": "L106"
+    },
+    {
+      "id": "fnd_adapters_deep_keras_rationale_34",
+      "label": "Download and extract `glove.6B.50d.txt` over HTTPS if absent (~820 MB zip).",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "rationale",
+      "norm_label": "download and extract `glove.6b.50d.txt` over https if absent (~820 mb zip).",
+      "source_file": "fnd/adapters/deep_keras.py",
+      "source_location": "L34"
+    },
+    {
+      "id": "fnd_adapters_deep_keras_rationale_57",
+      "label": "Build an embedding matrix; words absent from GloVe remain zero-initialized.",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "rationale",
+      "norm_label": "build an embedding matrix; words absent from glove remain zero-initialized.",
+      "source_file": "fnd/adapters/deep_keras.py",
+      "source_location": "L57"
+    },
+    {
+      "id": "fnd_adapters_deep_keras_rationale_69",
+      "label": "Embedding (frozen) -> Dropout -> Conv1D -> MaxPool -> LSTM -> sigmoid.",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "rationale",
+      "norm_label": "embedding (frozen) -> dropout -> conv1d -> maxpool -> lstm -> sigmoid.",
+      "source_file": "fnd/adapters/deep_keras.py",
+      "source_location": "L69"
     },
     {
       "id": "fnd_adapters_downloader_rationale_1",
@@ -2795,17 +2979,6 @@
       "file_type": "rationale",
       "norm_label": "isolated i/o, storage, downloader, offline mock, and optional deep-learning...",
       "source_file": "fnd/adapters/__init__.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "fnd_adapters_mock_model_rationale_1",
-      "label": "Deterministic offline mock classifier (`FND_MOCK=1`) requiring zero trained\u2026",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "contracts.py",
-      "file_type": "rationale",
-      "norm_label": "deterministic offline mock classifier (`fnd_mock=1`) requiring zero trained...",
-      "source_file": "fnd/adapters/mock_model.py",
       "source_location": "L1"
     },
     {
@@ -2864,28 +3037,6 @@
       "source_location": "L103"
     },
     {
-      "id": "fnd_core_validation_rationale_129",
-      "label": "Join title and body into one document per article.",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "contracts.py",
-      "file_type": "rationale",
-      "norm_label": "join title and body into one document per article.",
-      "source_file": "fnd/core/validation.py",
-      "source_location": "L129"
-    },
-    {
-      "id": "fnd_core_validation_rationale_134",
-      "label": "Stratified train/test split over joined documents.",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "contracts.py",
-      "file_type": "rationale",
-      "norm_label": "stratified train/test split over joined documents.",
-      "source_file": "fnd/core/validation.py",
-      "source_location": "L134"
-    },
-    {
       "id": "fnd_core_validation_rationale_29",
       "label": "Immutable train/test partition of the corpus.",
       "_origin": "ast",
@@ -2906,17 +3057,6 @@
       "norm_label": "strip nul and non-printable control characters while preserving tabs/newlines.",
       "source_file": "fnd/core/validation.py",
       "source_location": "L42"
-    },
-    {
-      "id": "fnd_core_validation_rationale_47",
-      "label": "Sanitize untrusted text and wrap it inside passive `<untrusted_context>`\u2026",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "contracts.py",
-      "file_type": "rationale",
-      "norm_label": "sanitize untrusted text and wrap it inside passive `<untrusted_context>`...",
-      "source_file": "fnd/core/validation.py",
-      "source_location": "L47"
     },
     {
       "id": "fnd_core_validation_rationale_75",
@@ -2941,26 +3081,15 @@
       "source_location": "L1"
     },
     {
-      "id": "fnd_eval_rationale_1",
-      "label": "Deterministic offline evaluation, guardrail verification, and latency benchmark\u2026",
+      "id": "fnd_deep_rationale_1",
+      "label": "Backward-compatible facade over `fnd.adapters.deep_keras`.",
       "_origin": "ast",
       "community": 2,
       "community_name": "contracts.py",
       "file_type": "rationale",
-      "norm_label": "deterministic offline evaluation, guardrail verification, and latency benchmark...",
-      "source_file": "fnd/eval.py",
+      "norm_label": "backward-compatible facade over `fnd.adapters.deep_keras`.",
+      "source_file": "fnd/deep.py",
       "source_location": "L1"
-    },
-    {
-      "id": "fnd_eval_rationale_59",
-      "label": "Verify API and core defense-in-depth guardrails offline without sleeping.",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "contracts.py",
-      "file_type": "rationale",
-      "norm_label": "verify api and core defense-in-depth guardrails offline without sleeping.",
-      "source_file": "fnd/eval.py",
-      "source_location": "L59"
     },
     {
       "id": "fnd_init_rationale_1",
@@ -2974,6 +3103,39 @@
       "source_location": "L1"
     },
     {
+      "id": "scripts_crossdomain_eval_rationale_1",
+      "label": "Cross-domain honesty check: score the baseline on the LIAR dataset. The model\u2026",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "rationale",
+      "norm_label": "cross-domain honesty check: score the baseline on the liar dataset. the model...",
+      "source_file": "scripts/crossdomain_eval.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "scripts_crossdomain_eval_rationale_41",
+      "label": "Load cached LIAR test statements or download them once over HTTPS.",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "rationale",
+      "norm_label": "load cached liar test statements or download them once over https.",
+      "source_file": "scripts/crossdomain_eval.py",
+      "source_location": "L41"
+    },
+    {
+      "id": "scripts_crossdomain_eval_rationale_65",
+      "label": "Evaluate the saved baseline pipeline on LIAR and print the domain-shift drop.",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "contracts.py",
+      "file_type": "rationale",
+      "norm_label": "evaluate the saved baseline pipeline on liar and print the domain-shift drop.",
+      "source_file": "scripts/crossdomain_eval.py",
+      "source_location": "L65"
+    },
+    {
       "id": "tests_test_adapters_rationale_1",
       "label": "Unit & integration tests for isolated I/O adapters (storage, downloader, mock,\u2026",
       "_origin": "ast",
@@ -2982,6 +3144,114 @@
       "file_type": "rationale",
       "norm_label": "unit & integration tests for isolated i/o adapters (storage, downloader, mock,...",
       "source_file": "tests/test_adapters.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "task_plan",
+      "label": "task_plan.md",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Task Plan \u2014 Repository Standardization & Refactoring (`fake-news-detection`)",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "task_plan.md",
+      "source_file": "task_plan.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "task_plan_audit_findings",
+      "label": "Audit Findings",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Task Plan \u2014 Repository Standardization & Refactoring (`fake-news-detection`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "audit findings",
+      "source_file": "task_plan.md",
+      "source_location": "L6"
+    },
+    {
+      "id": "task_plan_critical",
+      "label": "Critical",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Task Plan \u2014 Repository Standardization & Refactoring (`fake-news-detection`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "critical",
+      "source_file": "task_plan.md",
+      "source_location": "L8"
+    },
+    {
+      "id": "task_plan_decisions",
+      "label": "Decisions",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Task Plan \u2014 Repository Standardization & Refactoring (`fake-news-detection`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "decisions",
+      "source_file": "task_plan.md",
+      "source_location": "L43"
+    },
+    {
+      "id": "task_plan_file_by_file_refactoring_plan_tdd_order",
+      "label": "File-by-File Refactoring Plan (TDD Order)",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Task Plan \u2014 Repository Standardization & Refactoring (`fake-news-detection`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "file-by-file refactoring plan (tdd order)",
+      "source_file": "task_plan.md",
+      "source_location": "L24"
+    },
+    {
+      "id": "task_plan_goal",
+      "label": "Goal",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Task Plan \u2014 Repository Standardization & Refactoring (`fake-news-detection`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "goal",
+      "source_file": "task_plan.md",
+      "source_location": "L3"
+    },
+    {
+      "id": "task_plan_high",
+      "label": "High",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Task Plan \u2014 Repository Standardization & Refactoring (`fake-news-detection`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "high",
+      "source_file": "task_plan.md",
+      "source_location": "L12"
+    },
+    {
+      "id": "task_plan_medium_low",
+      "label": "Medium / Low",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Task Plan \u2014 Repository Standardization & Refactoring (`fake-news-detection`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "medium / low",
+      "source_file": "task_plan.md",
+      "source_location": "L19"
+    },
+    {
+      "id": "task_plan_task_plan_repository_standardization_refactoring_fake_news_detection",
+      "label": "Task Plan \u2014 Repository Standardization & Refactoring (`fake-news-detection`)",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Task Plan \u2014 Repository Standardization & Refactoring (`fake-news-detection`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "task plan \u2014 repository standardization & refactoring (`fake-news-detection`)",
+      "source_file": "task_plan.md",
       "source_location": "L1"
     },
     {
@@ -3084,51 +3354,7 @@
       "source_location": "L1"
     },
     {
-      "id": "fnd_core_security_rationale_31",
-      "label": "Constant-time token comparison that always fails closed on empty values.",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "test_core.py",
-      "file_type": "rationale",
-      "norm_label": "constant-time token comparison that always fails closed on empty values.",
-      "source_file": "fnd/core/security.py",
-      "source_location": "L31"
-    },
-    {
-      "id": "fnd_core_security_rationale_40",
-      "label": "Extract token from `X-API-Key` or `Authorization: Bearer <token>`.",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "test_core.py",
-      "file_type": "rationale",
-      "norm_label": "extract token from `x-api-key` or `authorization: bearer <token>`.",
-      "source_file": "fnd/core/security.py",
-      "source_location": "L40"
-    },
-    {
-      "id": "fnd_core_security_rationale_52",
-      "label": "Return True if the Content-Type media type is `application/json`.",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "test_core.py",
-      "file_type": "rationale",
-      "norm_label": "return true if the content-type media type is `application/json`.",
-      "source_file": "fnd/core/security.py",
-      "source_location": "L52"
-    },
-    {
-      "id": "fnd_core_security_rationale_60",
-      "label": "In-memory per-client sliding-window rate limiter with injectable clock.",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "test_core.py",
-      "file_type": "rationale",
-      "norm_label": "in-memory per-client sliding-window rate limiter with injectable clock.",
-      "source_file": "fnd/core/security.py",
-      "source_location": "L60"
-    },
-    {
-      "id": "fnd_core_security_rationale_78",
+      "id": "fnd_core_security_rationale_104",
       "label": "Record a hit if under quota within the sliding window; otherwise reject.",
       "_origin": "ast",
       "community": 3,
@@ -3136,7 +3362,62 @@
       "file_type": "rationale",
       "norm_label": "record a hit if under quota within the sliding window; otherwise reject.",
       "source_file": "fnd/core/security.py",
-      "source_location": "L78"
+      "source_location": "L104"
+    },
+    {
+      "id": "fnd_core_security_rationale_34",
+      "label": "Constant-time token comparison that always fails closed on empty values.",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "test_core.py",
+      "file_type": "rationale",
+      "norm_label": "constant-time token comparison that always fails closed on empty values.",
+      "source_file": "fnd/core/security.py",
+      "source_location": "L34"
+    },
+    {
+      "id": "fnd_core_security_rationale_43",
+      "label": "Extract token from `X-API-Key` or `Authorization: Bearer <token>`.",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "test_core.py",
+      "file_type": "rationale",
+      "norm_label": "extract token from `x-api-key` or `authorization: bearer <token>`.",
+      "source_file": "fnd/core/security.py",
+      "source_location": "L43"
+    },
+    {
+      "id": "fnd_core_security_rationale_55",
+      "label": "Return True if the Content-Type media type is `application/json`.",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "test_core.py",
+      "file_type": "rationale",
+      "norm_label": "return true if the content-type media type is `application/json`.",
+      "source_file": "fnd/core/security.py",
+      "source_location": "L55"
+    },
+    {
+      "id": "fnd_core_security_rationale_63",
+      "label": "Return a safe caller-supplied request ID or None if missing/malformed.",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "test_core.py",
+      "file_type": "rationale",
+      "norm_label": "return a safe caller-supplied request id or none if missing/malformed.",
+      "source_file": "fnd/core/security.py",
+      "source_location": "L63"
+    },
+    {
+      "id": "fnd_core_security_rationale_73",
+      "label": "In-memory per-client sliding-window rate limiter with injectable clock. #\u2026",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "test_core.py",
+      "file_type": "rationale",
+      "norm_label": "in-memory per-client sliding-window rate limiter with injectable clock. #...",
+      "source_file": "fnd/core/security.py",
+      "source_location": "L73"
     },
     {
       "id": "tests_test_core_rationale_1",
@@ -3227,26 +3508,15 @@
       "source_location": "L118"
     },
     {
-      "id": "fnd_eval_rationale_162",
-      "label": "Format an EvalScorecard as a clean terminal summary table.",
+      "id": "fnd_cli_rationale_169",
+      "label": "CLI entrypoint returning process exit status.",
       "_origin": "ast",
       "community": 4,
       "community_name": "cli.py",
       "file_type": "rationale",
-      "norm_label": "format an evalscorecard as a clean terminal summary table.",
-      "source_file": "fnd/eval.py",
-      "source_location": "L162"
-    },
-    {
-      "id": "fnd_eval_rationale_179",
-      "label": "CLI entrypoint for `python -m fnd.eval`.",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "cli.py",
-      "file_type": "rationale",
-      "norm_label": "cli entrypoint for `python -m fnd.eval`.",
-      "source_file": "fnd/eval.py",
-      "source_location": "L179"
+      "norm_label": "cli entrypoint returning process exit status.",
+      "source_file": "fnd/cli.py",
+      "source_location": "L169"
     },
     {
       "id": "fastapi",
@@ -3348,7 +3618,7 @@
       "source_location": ""
     },
     {
-      "id": "fnd_adapters_storage_rationale_30",
+      "id": "fnd_adapters_storage_rationale_34",
       "label": "Load a persisted classifier and verify it exposes `predict_proba`.",
       "_origin": "ast",
       "community": 5,
@@ -3356,7 +3626,7 @@
       "file_type": "rationale",
       "norm_label": "load a persisted classifier and verify it exposes `predict_proba`.",
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L30"
+      "source_location": "L34"
     },
     {
       "id": "fnd_api_rationale_1",
@@ -3370,7 +3640,7 @@
       "source_location": "L1"
     },
     {
-      "id": "fnd_api_rationale_86",
+      "id": "fnd_api_rationale_87",
       "label": "Create a configured, hardened FastAPI application instance.",
       "_origin": "ast",
       "community": 5,
@@ -3378,7 +3648,7 @@
       "file_type": "rationale",
       "norm_label": "create a configured, hardened fastapi application instance.",
       "source_file": "fnd/api.py",
-      "source_location": "L86"
+      "source_location": "L87"
     },
     {
       "id": "fnd_contracts_rationale_23",
@@ -3502,15 +3772,15 @@
       "source_location": "L20"
     },
     {
-      "id": "fnd_adapters_storage_rationale_41",
-      "label": "Compute SHA-256 hex digest of a file for reproducibility metadata.",
+      "id": "fnd_adapters_storage_rationale_45",
+      "label": "Compute SHA-256 hex digest of a file in constant memory.",
       "_origin": "ast",
       "community": 6,
       "community_name": "test_deep_keras_adapter_offline_with_mocked_tensorflow",
       "file_type": "rationale",
-      "norm_label": "compute sha-256 hex digest of a file for reproducibility metadata.",
+      "norm_label": "compute sha-256 hex digest of a file in constant memory.",
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L41"
+      "source_location": "L45"
     },
     {
       "id": "fnd_data_rationale_26",
@@ -3522,78 +3792,6 @@
       "norm_label": "sha-256 of the corpus file, for reproducibility notes.",
       "source_file": "fnd/data.py",
       "source_location": "L26"
-    },
-    {
-      "id": "agents",
-      "label": "AGENTS.md",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
-      "file_type": "document",
-      "node_kind": "page",
-      "norm_label": "agents.md",
-      "source_file": "AGENTS.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_agents_md_fake_news_detection_fnd",
-      "label": "AGENTS.md \u2014 Fake News Detection (`fnd`)",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "agents.md \u2014 fake news detection (`fnd`)",
-      "source_file": "AGENTS.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_governance_repo_specific_invariants",
-      "label": "Governance & Repo-Specific Invariants",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "governance & repo-specific invariants",
-      "source_file": "AGENTS.md",
-      "source_location": "L36"
-    },
-    {
-      "id": "agents_module_layout",
-      "label": "Module Layout",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "module layout",
-      "source_file": "AGENTS.md",
-      "source_location": "L21"
-    },
-    {
-      "id": "agents_verified_commands",
-      "label": "Verified Commands",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "verified commands",
-      "source_file": "AGENTS.md",
-      "source_location": "L8"
-    },
-    {
-      "id": "agents_what_this_project_is",
-      "label": "What This Project Is",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "what this project is",
-      "source_file": "AGENTS.md",
-      "source_location": "L5"
     },
     {
       "id": "architecture",
@@ -3680,18 +3878,6 @@
       "source_location": "L1"
     },
     {
-      "id": "claude_claude_md_fake_news_detection_fnd",
-      "label": "CLAUDE.md \u2014 Fake News Detection (`fnd`)",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "claude.md \u2014 fake news detection (`fnd`)",
-      "source_file": "CLAUDE.md",
-      "source_location": "L1"
-    },
-    {
       "id": "gemini",
       "label": "GEMINI.md",
       "_origin": "ast",
@@ -3704,16 +3890,76 @@
       "source_location": "L1"
     },
     {
-      "id": "gemini_gemini_md_fake_news_detection_fnd",
-      "label": "GEMINI.md \u2014 Fake News Detection (`fnd`)",
+      "id": "gemini_agents_md_fake_news_detection_fnd",
+      "label": "AGENTS.md \u2014 Fake News Detection (`fnd`)",
       "_origin": "ast",
       "community": 7,
       "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "gemini.md \u2014 fake news detection (`fnd`)",
+      "norm_label": "agents.md \u2014 fake news detection (`fnd`)",
       "source_file": "GEMINI.md",
       "source_location": "L1"
+    },
+    {
+      "id": "gemini_inherited_standards_global_repo",
+      "label": "Inherited Standards (Global + Repo)",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "inherited standards (global + repo)",
+      "source_file": "GEMINI.md",
+      "source_location": "L41"
+    },
+    {
+      "id": "gemini_module_layout",
+      "label": "Module Layout",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "module layout",
+      "source_file": "GEMINI.md",
+      "source_location": "L26"
+    },
+    {
+      "id": "gemini_source_of_truth_scoped_customizations",
+      "label": "Source of Truth & Scoped Customizations",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "source of truth & scoped customizations",
+      "source_file": "GEMINI.md",
+      "source_location": "L5"
+    },
+    {
+      "id": "gemini_verified_commands",
+      "label": "Verified Commands",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "verified commands",
+      "source_file": "GEMINI.md",
+      "source_location": "L13"
+    },
+    {
+      "id": "gemini_what_this_project_is",
+      "label": "What This Project Is",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "what this project is",
+      "source_file": "GEMINI.md",
+      "source_location": "L10"
     },
     {
       "id": "model_card",
@@ -3907,6 +4153,78 @@
       "source_location": "L3"
     },
     {
+      "id": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_agents_md_fake_news_detection_fnd",
+      "label": "AGENTS.md \u2014 Fake News Detection (`fnd`)",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "agents.md \u2014 fake news detection (`fnd`)",
+      "source_file": "CLAUDE.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_inherited_standards_global_repo",
+      "label": "Inherited Standards (Global + Repo)",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "inherited standards (global + repo)",
+      "source_file": "CLAUDE.md",
+      "source_location": "L41"
+    },
+    {
+      "id": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_module_layout",
+      "label": "Module Layout",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "module layout",
+      "source_file": "CLAUDE.md",
+      "source_location": "L26"
+    },
+    {
+      "id": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_source_of_truth_scoped_customizations",
+      "label": "Source of Truth & Scoped Customizations",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "source of truth & scoped customizations",
+      "source_file": "CLAUDE.md",
+      "source_location": "L5"
+    },
+    {
+      "id": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_verified_commands",
+      "label": "Verified Commands",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "verified commands",
+      "source_file": "CLAUDE.md",
+      "source_location": "L13"
+    },
+    {
+      "id": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_what_this_project_is",
+      "label": "What This Project Is",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "PLANNING.md \u2014 Fake News Detection (`fnd`)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "what this project is",
+      "source_file": "CLAUDE.md",
+      "source_location": "L10"
+    },
+    {
       "id": "capturefixture",
       "label": "CaptureFixture",
       "_origin": "ast",
@@ -3927,17 +4245,6 @@
       "norm_label": "fixture",
       "source_file": "",
       "source_location": ""
-    },
-    {
-      "id": "scripts_crossdomain_eval",
-      "label": "crossdomain_eval.py",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "test_cli_and_eval.py",
-      "file_type": "code",
-      "norm_label": "crossdomain_eval.py",
-      "source_file": "scripts/crossdomain_eval.py",
-      "source_location": "L1"
     },
     {
       "id": "tests_conftest",
@@ -4015,50 +4322,6 @@
       "norm_label": "path",
       "source_file": "",
       "source_location": ""
-    },
-    {
-      "id": "fnd_cli_rationale_169",
-      "label": "CLI entrypoint returning process exit status.",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "test_cli_and_eval.py",
-      "file_type": "rationale",
-      "norm_label": "cli entrypoint returning process exit status.",
-      "source_file": "fnd/cli.py",
-      "source_location": "L169"
-    },
-    {
-      "id": "scripts_crossdomain_eval_rationale_1",
-      "label": "Cross-domain honesty check: score the baseline on the LIAR dataset. The model\u2026",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "test_cli_and_eval.py",
-      "file_type": "rationale",
-      "norm_label": "cross-domain honesty check: score the baseline on the liar dataset. the model...",
-      "source_file": "scripts/crossdomain_eval.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "scripts_crossdomain_eval_rationale_41",
-      "label": "Load cached LIAR test statements or download them once over HTTPS.",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "test_cli_and_eval.py",
-      "file_type": "rationale",
-      "norm_label": "load cached liar test statements or download them once over https.",
-      "source_file": "scripts/crossdomain_eval.py",
-      "source_location": "L41"
-    },
-    {
-      "id": "scripts_crossdomain_eval_rationale_65",
-      "label": "Evaluate the saved baseline pipeline on LIAR and print the domain-shift drop.",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "test_cli_and_eval.py",
-      "file_type": "rationale",
-      "norm_label": "evaluate the saved baseline pipeline on liar and print the domain-shift drop.",
-      "source_file": "scripts/crossdomain_eval.py",
-      "source_location": "L65"
     },
     {
       "id": "tests_conftest_rationale_1",
@@ -4358,7 +4621,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L46",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -4370,7 +4633,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L110",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -4382,7 +4645,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L129",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -4394,7 +4657,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L129",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -4514,7 +4777,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L42",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -4526,7 +4789,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L31",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -4538,7 +4801,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L33",
+      "source_location": "L37",
       "weight": 1.0
     },
     {
@@ -4562,7 +4825,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L105",
+      "source_location": "L106",
       "weight": 1.0
     },
     {
@@ -4574,7 +4837,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L114",
+      "source_location": "L115",
       "weight": 1.0
     },
     {
@@ -4586,7 +4849,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L115",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
@@ -4598,7 +4861,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L117",
+      "source_location": "L118",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_api_create_app",
+      "target": "fnd_core_security_sanitize_request_id",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "fnd/api.py",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -4610,7 +4885,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L134",
+      "source_location": "L135",
       "weight": 1.0
     },
     {
@@ -4622,7 +4897,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L138",
+      "source_location": "L139",
       "weight": 1.0
     },
     {
@@ -4634,7 +4909,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L143",
+      "source_location": "L144",
       "weight": 1.0
     },
     {
@@ -4646,7 +4921,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L192",
+      "source_location": "L196",
       "weight": 1.0
     },
     {
@@ -4658,7 +4933,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L218",
+      "source_location": "L223",
       "weight": 1.0
     },
     {
@@ -4670,7 +4945,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L225",
+      "source_location": "L231",
       "weight": 1.0
     },
     {
@@ -4682,7 +4957,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L87",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -4694,7 +4969,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L89",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -4706,19 +4981,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L97",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
       "source": "fnd_api_create_app_explain",
-      "target": "fnd_api_create_app_get_pipeline",
+      "target": "fnd_api_create_app_require_pipeline",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L225",
+      "source_location": "L229",
       "weight": 1.0
     },
     {
@@ -4730,7 +5005,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L225",
+      "source_location": "L231",
       "weight": 1.0
     },
     {
@@ -4742,7 +5017,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L114",
+      "source_location": "L115",
       "weight": 1.0
     },
     {
@@ -4754,7 +5029,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L115",
+      "source_location": "L116",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_api_create_app_guardrails_middleware",
+      "target": "fnd_core_security_sanitize_request_id",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "fnd/api.py",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -4766,7 +5053,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L134",
+      "source_location": "L135",
       "weight": 1.0
     },
     {
@@ -4778,7 +5065,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L138",
+      "source_location": "L139",
       "weight": 1.0
     },
     {
@@ -4790,7 +5077,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L143",
+      "source_location": "L144",
       "weight": 1.0
     },
     {
@@ -4802,7 +5089,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L130",
+      "source_location": "L131",
       "weight": 1.0
     },
     {
@@ -4814,7 +5101,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L213",
+      "source_location": "L217",
       "weight": 1.0
     },
     {
@@ -4826,7 +5113,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L202",
+      "source_location": "L206",
       "weight": 1.0
     },
     {
@@ -4838,19 +5125,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L203",
+      "source_location": "L207",
       "weight": 1.0
     },
     {
       "source": "fnd_api_create_app_predict",
-      "target": "fnd_api_create_app_get_pipeline",
+      "target": "fnd_api_create_app_require_pipeline",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L218",
+      "source_location": "L221",
       "weight": 1.0
     },
     {
@@ -4862,19 +5149,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L218",
+      "source_location": "L223",
       "weight": 1.0
     },
     {
       "source": "fnd_api_create_app_probe_ready",
-      "target": "fnd_api_create_app_get_pipeline",
+      "target": "fnd_api_create_app_require_pipeline",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L189",
+      "source_location": "L195",
       "weight": 1.0
     },
     {
@@ -4886,7 +5173,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L192",
+      "source_location": "L196",
       "weight": 1.0
     },
     {
@@ -4898,7 +5185,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L209",
+      "source_location": "L213",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_api_create_app_require_pipeline",
+      "target": "fnd_api_create_app_get_pipeline",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "fnd/api.py",
+      "source_location": "L189",
       "weight": 1.0
     },
     {
@@ -5199,6 +5498,18 @@
       "context": "call",
       "source_file": "fnd/core/classifier.py",
       "source_location": "L96",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_core_security_slidingwindowratelimiter_allow",
+      "target": "fnd_core_security_slidingwindowratelimiter_prune_expired",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "fnd/core/security.py",
+      "source_location": "L108",
       "weight": 1.0
     },
     {
@@ -5522,7 +5833,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L201",
+      "source_location": "L214",
       "weight": 1.0
     },
     {
@@ -5534,7 +5845,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L56",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -5546,7 +5857,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L58",
+      "source_location": "L71",
       "weight": 1.0
     },
     {
@@ -5558,7 +5869,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L113",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -5598,6 +5909,18 @@
       "weight": 1.0
     },
     {
+      "source": "tests_test_adapters_test_storage_save_load_checksum_and_errors_fail_dump",
+      "target": "tests_test_adapters_py_path",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_adapters.py",
+      "source_location": "L52",
+      "weight": 1.0
+    },
+    {
       "source": "tests_test_api_test_api_env_helpers_and_body_size_fallback",
       "target": "fnd_api_env_bool",
       "relation": "calls",
@@ -5606,7 +5929,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_api.py",
-      "source_location": "L176",
+      "source_location": "L192",
       "weight": 1.0
     },
     {
@@ -5618,7 +5941,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_api.py",
-      "source_location": "L178",
+      "source_location": "L194",
       "weight": 1.0
     },
     {
@@ -5630,7 +5953,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_api.py",
-      "source_location": "L183",
+      "source_location": "L199",
       "weight": 1.0
     },
     {
@@ -5642,7 +5965,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_api.py",
-      "source_location": "L145",
+      "source_location": "L152",
       "weight": 1.0
     },
     {
@@ -5654,7 +5977,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_api.py",
-      "source_location": "L157",
+      "source_location": "L173",
       "weight": 1.0
     },
     {
@@ -5666,7 +5989,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_api.py",
-      "source_location": "L170",
+      "source_location": "L186",
       "weight": 1.0
     },
     {
@@ -5690,7 +6013,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_api.py",
-      "source_location": "L65",
+      "source_location": "L72",
       "weight": 1.0
     },
     {
@@ -5786,7 +6109,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_core.py",
-      "source_location": "L180",
+      "source_location": "L196",
       "weight": 1.0
     },
     {
@@ -5814,7 +6137,7 @@
       "weight": 1.0
     },
     {
-      "source": "tests_test_core_test_mean_svm_coefficients_non_linear_error",
+      "source": "tests_test_core_test_mean_svm_coefficients_orientation_and_non_linear_error",
       "target": "fnd_core_classifier_mean_svm_coefficients",
       "relation": "calls",
       "_origin": "ast",
@@ -5822,7 +6145,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_core.py",
-      "source_location": "L175",
+      "source_location": "L178",
       "weight": 1.0
     },
     {
@@ -5858,7 +6181,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_core.py",
-      "source_location": "L188",
+      "source_location": "L204",
       "weight": 1.0
     },
     {
@@ -5870,7 +6193,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_core.py",
-      "source_location": "L193",
+      "source_location": "L209",
       "weight": 1.0
     },
     {
@@ -5882,7 +6205,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_core.py",
-      "source_location": "L198",
+      "source_location": "L214",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_core_test_security_helpers_and_rate_limiter",
+      "target": "fnd_core_security_sanitize_request_id",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_core.py",
+      "source_location": "L219",
       "weight": 1.0
     },
     {
@@ -5894,7 +6229,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_core.py",
-      "source_location": "L204",
+      "source_location": "L227",
       "weight": 1.0
     },
     {
@@ -5946,6 +6281,18 @@
       "weight": 1.0
     },
     {
+      "source": "tests_test_invariants_test_adapters_never_import_web_framework_modules",
+      "target": "tests_test_invariants_iter_imported_modules",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L88",
+      "weight": 1.0
+    },
+    {
       "source": "tests_test_invariants_test_contracts_and_core_never_import_framework_or_io_modules",
       "target": "tests_test_invariants_iter_imported_modules",
       "relation": "calls",
@@ -5954,7 +6301,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L61",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -5966,7 +6313,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L64",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -5978,7 +6325,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L115",
+      "source_location": "L118",
       "weight": 1.0
     },
     {
@@ -5990,7 +6337,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "fnd/api.py",
-      "source_location": "L128",
+      "source_location": "L129",
       "weight": 1.0
     },
     {
@@ -6014,7 +6361,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L140",
+      "source_location": "L153",
       "weight": 1.0
     },
     {
@@ -6026,7 +6373,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L49",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
@@ -6038,7 +6385,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L111",
+      "source_location": "L124",
       "weight": 1.0
     },
     {
@@ -6062,7 +6409,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_api.py",
-      "source_location": "L173",
+      "source_location": "L189",
       "weight": 1.0
     },
     {
@@ -6074,7 +6421,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_api.py",
-      "source_location": "L142",
+      "source_location": "L149",
       "weight": 1.0
     },
     {
@@ -6098,7 +6445,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_api.py",
-      "source_location": "L62",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -6170,7 +6517,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_core.py",
-      "source_location": "L178",
+      "source_location": "L194",
       "weight": 1.0
     },
     {
@@ -6186,7 +6533,7 @@
       "weight": 1.0
     },
     {
-      "source": "tests_test_core_test_mean_svm_coefficients_non_linear_error",
+      "source": "tests_test_core_test_mean_svm_coefficients_orientation_and_non_linear_error",
       "target": "tests_test_core_py_unit",
       "relation": "references",
       "_origin": "ast",
@@ -6218,7 +6565,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_core.py",
-      "source_location": "L186",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -6294,6 +6641,30 @@
       "weight": 1.0
     },
     {
+      "source": "tests_test_invariants_test_adapters_never_import_web_framework_modules",
+      "target": "tests_test_invariants_py_unit",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "decorator",
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L83",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_invariants_test_agent_instruction_and_skill_paths_are_normalized",
+      "target": "tests_test_invariants_py_unit",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "decorator",
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L106",
+      "weight": 1.0
+    },
+    {
       "source": "tests_test_invariants_test_all_contract_models_are_frozen",
       "target": "tests_test_invariants_py_unit",
       "relation": "references",
@@ -6302,7 +6673,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L67",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -6314,7 +6685,19 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L56",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_invariants_test_core_dataclasses_are_frozen",
+      "target": "tests_test_invariants_py_unit",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "decorator",
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L92",
       "weight": 1.0
     },
     {
@@ -6326,7 +6709,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L81",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -6350,7 +6733,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L97",
+      "source_location": "L100",
       "weight": 1.0
     },
     {
@@ -6620,6 +7003,18 @@
     {
       "source": "fnd_api",
       "target": "fnd_core_security_is_json_content_type",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "fnd/api.py",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_api",
+      "target": "fnd_core_security_sanitize_request_id",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7130,7 +7525,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "tests/test_api.py",
-      "source_location": "L155",
+      "source_location": "L171",
       "weight": 1.0
     },
     {
@@ -7514,7 +7909,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L65",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -7526,7 +7921,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L53",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -7754,7 +8149,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L141",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -7766,7 +8161,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L141",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -7778,7 +8173,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L141",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -7790,7 +8185,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L50",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -7802,7 +8197,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L50",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -7814,12 +8209,24 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L50",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
       "source": "tests_test_adapters_test_storage_save_load_checksum_and_errors",
       "target": "tests_test_adapters_py_dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "tests/test_adapters.py",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_adapters_test_storage_save_load_checksum_and_errors",
+      "target": "tests_test_adapters_py_monkeypatch",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7850,7 +8257,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "tests/test_api.py",
-      "source_location": "L174",
+      "source_location": "L190",
       "weight": 1.0
     },
     {
@@ -7862,7 +8269,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "tests/test_api.py",
-      "source_location": "L143",
+      "source_location": "L150",
       "weight": 1.0
     },
     {
@@ -8018,7 +8425,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L29",
+      "source_location": "L31",
       "weight": 1.0
     },
     {
@@ -8030,7 +8437,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L43",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -8042,7 +8449,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L65",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -8054,7 +8461,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L53",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -8102,7 +8509,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L29",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -8114,7 +8521,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "fnd/api.py",
-      "source_location": "L63",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -8738,7 +9145,19 @@
       "confidence_score": 1.0,
       "context": "submodule_import",
       "source_file": "tests/test_invariants.py",
-      "source_location": "L69",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_invariants",
+      "target": "fnd_core_validation",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "submodule_import",
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L94",
       "weight": 1.0
     },
     {
@@ -8763,61 +9182,6 @@
       "context": "submodule_import",
       "source_file": "tests/test_live.py",
       "source_location": "L7",
-      "weight": 1.0
-    },
-    {
-      "source": "agents",
-      "target": "agents_agents_md_fake_news_detection_fnd",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L1",
-      "weight": 1.0
-    },
-    {
-      "source": "agents_agents_md_fake_news_detection_fnd",
-      "target": "agents_module_layout",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L21",
-      "weight": 1.0
-    },
-    {
-      "source": "agents_agents_md_fake_news_detection_fnd",
-      "target": "agents_governance_repo_specific_invariants",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L36",
-      "weight": 1.0
-    },
-    {
-      "source": "agents_agents_md_fake_news_detection_fnd",
-      "target": "agents_what_this_project_is",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L5",
-      "weight": 1.0
-    },
-    {
-      "source": "agents_agents_md_fake_news_detection_fnd",
-      "target": "agents_verified_commands",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -8943,7 +9307,7 @@
     },
     {
       "source": "claude",
-      "target": "claude_claude_md_fake_news_detection_fnd",
+      "target": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_agents_md_fake_news_detection_fnd",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -9053,6 +9417,17 @@
     },
     {
       "source": "fnd_adapters_deep_keras",
+      "target": "fnd_adapters_deep_keras_train",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "fnd/adapters/deep_keras.py",
+      "source_location": "L100",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_adapters_deep_keras",
       "target": "fnd_adapters_deep_keras_ensure_glove",
       "relation": "contains",
       "_origin": "ast",
@@ -9070,7 +9445,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L53",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -9081,18 +9456,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L65",
-      "weight": 1.0
-    },
-    {
-      "source": "fnd_adapters_deep_keras",
-      "target": "fnd_adapters_deep_keras_train",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L97",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -9147,7 +9511,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L29",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -9158,7 +9522,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L40",
+      "source_location": "L44",
       "weight": 1.0
     },
     {
@@ -9169,7 +9533,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0
     },
     {
@@ -9180,7 +9544,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L53",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
@@ -9191,7 +9555,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L63",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -9202,7 +9566,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L77",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -9213,7 +9577,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L112",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -9224,7 +9588,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L120",
+      "source_location": "L121",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_api_create_app",
+      "target": "fnd_api_create_app_require_pipeline",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "fnd/api.py",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -9235,7 +9610,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L186",
+      "source_location": "L193",
       "weight": 1.0
     },
     {
@@ -9246,7 +9621,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L195",
+      "source_location": "L199",
       "weight": 1.0
     },
     {
@@ -9257,7 +9632,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L199",
+      "source_location": "L203",
       "weight": 1.0
     },
     {
@@ -9268,7 +9643,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L208",
+      "source_location": "L212",
       "weight": 1.0
     },
     {
@@ -9279,7 +9654,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L212",
+      "source_location": "L216",
       "weight": 1.0
     },
     {
@@ -9290,7 +9665,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L216",
+      "source_location": "L220",
       "weight": 1.0
     },
     {
@@ -9301,7 +9676,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L223",
+      "source_location": "L228",
       "weight": 1.0
     },
     {
@@ -9653,7 +10028,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/core/security.py",
-      "source_location": "L30",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -9664,7 +10039,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/core/security.py",
-      "source_location": "L37",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -9675,7 +10050,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/core/security.py",
-      "source_location": "L51",
+      "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_core_security",
+      "target": "fnd_core_security_sanitize_request_id",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "fnd/core/security.py",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
@@ -9686,7 +10072,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/core/security.py",
-      "source_location": "L59",
+      "source_location": "L72",
       "weight": 1.0
     },
     {
@@ -9845,13 +10231,68 @@
     },
     {
       "source": "gemini",
-      "target": "gemini_gemini_md_fake_news_detection_fnd",
+      "target": "gemini_agents_md_fake_news_detection_fnd",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GEMINI.md",
       "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "gemini_agents_md_fake_news_detection_fnd",
+      "target": "gemini_what_this_project_is",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "GEMINI.md",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "gemini_agents_md_fake_news_detection_fnd",
+      "target": "gemini_verified_commands",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "GEMINI.md",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "gemini_agents_md_fake_news_detection_fnd",
+      "target": "gemini_module_layout",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "GEMINI.md",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "gemini_agents_md_fake_news_detection_fnd",
+      "target": "gemini_inherited_standards_global_repo",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "GEMINI.md",
+      "source_location": "L41",
+      "weight": 1.0
+    },
+    {
+      "source": "gemini_agents_md_fake_news_detection_fnd",
+      "target": "gemini_source_of_truth_scoped_customizations",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "GEMINI.md",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -10240,6 +10681,94 @@
       "weight": 1.0
     },
     {
+      "source": "task_plan",
+      "target": "task_plan_task_plan_repository_standardization_refactoring_fake_news_detection",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "task_plan.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "task_plan_audit_findings",
+      "target": "task_plan_high",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "task_plan.md",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "task_plan_audit_findings",
+      "target": "task_plan_medium_low",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "task_plan.md",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "task_plan_audit_findings",
+      "target": "task_plan_critical",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "task_plan.md",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "task_plan_task_plan_repository_standardization_refactoring_fake_news_detection",
+      "target": "task_plan_file_by_file_refactoring_plan_tdd_order",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "task_plan.md",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "task_plan_task_plan_repository_standardization_refactoring_fake_news_detection",
+      "target": "task_plan_goal",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "task_plan.md",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "task_plan_task_plan_repository_standardization_refactoring_fake_news_detection",
+      "target": "task_plan_decisions",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "task_plan.md",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "task_plan_task_plan_repository_standardization_refactoring_fake_news_detection",
+      "target": "task_plan_audit_findings",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "task_plan.md",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
       "source": "tests_conftest",
       "target": "tests_conftest_make_synthetic_frame",
       "relation": "contains",
@@ -10269,7 +10798,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L112",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -10280,7 +10809,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L141",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -10302,7 +10831,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L50",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -10313,7 +10842,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L155",
+      "source_location": "L168",
       "weight": 1.0
     },
     {
@@ -10324,7 +10853,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L158",
+      "source_location": "L171",
       "weight": 1.0
     },
     {
@@ -10335,7 +10864,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L161",
+      "source_location": "L174",
       "weight": 1.0
     },
     {
@@ -10346,7 +10875,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L191",
+      "source_location": "L204",
       "weight": 1.0
     },
     {
@@ -10357,7 +10886,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L194",
+      "source_location": "L207",
       "weight": 1.0
     },
     {
@@ -10368,7 +10897,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L197",
+      "source_location": "L210",
       "weight": 1.0
     },
     {
@@ -10379,7 +10908,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L200",
+      "source_location": "L213",
       "weight": 1.0
     },
     {
@@ -10390,7 +10919,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L204",
+      "source_location": "L217",
       "weight": 1.0
     },
     {
@@ -10401,7 +10930,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L208",
+      "source_location": "L221",
       "weight": 1.0
     },
     {
@@ -10412,7 +10941,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L211",
+      "source_location": "L224",
       "weight": 1.0
     },
     {
@@ -10423,7 +10952,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L75",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -10434,7 +10963,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L78",
+      "source_location": "L91",
       "weight": 1.0
     },
     {
@@ -10445,7 +10974,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L81",
+      "source_location": "L94",
       "weight": 1.0
     },
     {
@@ -10456,7 +10985,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_adapters.py",
-      "source_location": "L84",
+      "source_location": "L97",
       "weight": 1.0
     },
     {
@@ -10478,7 +11007,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_api.py",
-      "source_location": "L143",
+      "source_location": "L150",
       "weight": 1.0
     },
     {
@@ -10489,7 +11018,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_api.py",
-      "source_location": "L174",
+      "source_location": "L190",
       "weight": 1.0
     },
     {
@@ -10500,7 +11029,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_api.py",
-      "source_location": "L63",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -10593,7 +11122,7 @@
     },
     {
       "source": "tests_test_core",
-      "target": "tests_test_core_test_mean_svm_coefficients_non_linear_error",
+      "target": "tests_test_core_test_mean_svm_coefficients_orientation_and_non_linear_error",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10610,7 +11139,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_core.py",
-      "source_location": "L179",
+      "source_location": "L195",
       "weight": 1.0
     },
     {
@@ -10621,7 +11150,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_core.py",
-      "source_location": "L187",
+      "source_location": "L203",
       "weight": 1.0
     },
     {
@@ -10680,47 +11209,25 @@
       "weight": 1.0
     },
     {
-      "source": "tests_test_invariants",
-      "target": "tests_test_invariants_iter_imported_modules",
+      "source": "tests_test_core_test_mean_svm_coefficients_orientation_and_non_linear_error",
+      "target": "tests_test_core_test_mean_svm_coefficients_orientation_and_non_linear_error_init",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "tests/test_invariants.py",
-      "source_location": "L29",
+      "source_file": "tests/test_core.py",
+      "source_location": "L173",
       "weight": 1.0
     },
     {
       "source": "tests_test_invariants",
-      "target": "tests_test_invariants_uses_os_environ",
+      "target": "tests_test_invariants_test_agent_instruction_and_skill_paths_are_normalized",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_invariants.py",
-      "source_location": "L43",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_invariants",
-      "target": "tests_test_invariants_test_contracts_and_core_never_import_framework_or_io_modules",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_invariants.py",
-      "source_location": "L57",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_invariants",
-      "target": "tests_test_invariants_test_all_contract_models_are_frozen",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_invariants.py",
-      "source_location": "L68",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -10731,7 +11238,73 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_invariants.py",
-      "source_location": "L82",
+      "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_invariants",
+      "target": "tests_test_invariants_iter_imported_modules",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_invariants",
+      "target": "tests_test_invariants_uses_os_environ",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_invariants",
+      "target": "tests_test_invariants_test_contracts_and_core_never_import_framework_or_io_modules",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_invariants",
+      "target": "tests_test_invariants_test_all_contract_models_are_frozen",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_invariants",
+      "target": "tests_test_invariants_test_adapters_never_import_web_framework_modules",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L84",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_invariants",
+      "target": "tests_test_invariants_test_core_dataclasses_are_frozen",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_invariants.py",
+      "source_location": "L93",
       "weight": 1.0
     },
     {
@@ -10743,6 +11316,61 @@
       "confidence_score": 1.0,
       "source_file": "tests/test_live.py",
       "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_agents_md_fake_news_detection_fnd",
+      "target": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_what_this_project_is",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_agents_md_fake_news_detection_fnd",
+      "target": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_verified_commands",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_agents_md_fake_news_detection_fnd",
+      "target": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_module_layout",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_agents_md_fake_news_detection_fnd",
+      "target": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_inherited_standards_global_repo",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": "L41",
+      "weight": 1.0
+    },
+    {
+      "source": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_agents_md_fake_news_detection_fnd",
+      "target": "users_ashraf_macbookair_repos_projects_fake_news_detection_claude_source_of_truth_scoped_customizations",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -10967,24 +11595,35 @@
     },
     {
       "source": "fnd_core_security_slidingwindowratelimiter",
-      "target": "fnd_core_security_slidingwindowratelimiter_init",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "fnd/core/security.py",
-      "source_location": "L62",
-      "weight": 1.0
-    },
-    {
-      "source": "fnd_core_security_slidingwindowratelimiter",
       "target": "fnd_core_security_slidingwindowratelimiter_allow",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/core/security.py",
-      "source_location": "L77",
+      "source_location": "L103",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_core_security_slidingwindowratelimiter",
+      "target": "fnd_core_security_slidingwindowratelimiter_init",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "fnd/core/security.py",
+      "source_location": "L79",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_core_security_slidingwindowratelimiter",
+      "target": "fnd_core_security_slidingwindowratelimiter_prune_expired",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "fnd/core/security.py",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
@@ -11010,14 +11649,14 @@
       "weight": 1.0
     },
     {
-      "source": "fnd_adapters_deep_keras_rationale_103",
+      "source": "fnd_adapters_deep_keras_rationale_106",
       "target": "fnd_adapters_deep_keras_train",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L103",
+      "source_location": "L106",
       "weight": 1.0
     },
     {
@@ -11032,25 +11671,25 @@
       "weight": 1.0
     },
     {
-      "source": "fnd_adapters_deep_keras_rationale_54",
+      "source": "fnd_adapters_deep_keras_rationale_57",
       "target": "fnd_adapters_deep_keras_load_embeddings",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L54",
+      "source_location": "L57",
       "weight": 1.0
     },
     {
-      "source": "fnd_adapters_deep_keras_rationale_66",
+      "source": "fnd_adapters_deep_keras_rationale_69",
       "target": "fnd_adapters_deep_keras_build_model",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L66",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -11175,25 +11814,25 @@
       "weight": 1.0
     },
     {
-      "source": "fnd_adapters_storage_rationale_30",
+      "source": "fnd_adapters_storage_rationale_34",
       "target": "fnd_adapters_storage_load_pipeline",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L30",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
-      "source": "fnd_adapters_storage_rationale_41",
+      "source": "fnd_adapters_storage_rationale_45",
       "target": "fnd_adapters_storage_file_checksum",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/adapters/storage.py",
-      "source_location": "L41",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -11208,14 +11847,14 @@
       "weight": 1.0
     },
     {
-      "source": "fnd_api_rationale_86",
+      "source": "fnd_api_rationale_87",
       "target": "fnd_api_create_app",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/api.py",
-      "source_location": "L86",
+      "source_location": "L87",
       "weight": 1.0
     },
     {
@@ -11516,58 +12155,69 @@
       "weight": 1.0
     },
     {
-      "source": "fnd_core_security_rationale_31",
-      "target": "fnd_core_security_verify_token",
-      "relation": "rationale_for",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "fnd/core/security.py",
-      "source_location": "L31",
-      "weight": 1.0
-    },
-    {
-      "source": "fnd_core_security_rationale_40",
-      "target": "fnd_core_security_extract_presented_token",
-      "relation": "rationale_for",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "fnd/core/security.py",
-      "source_location": "L40",
-      "weight": 1.0
-    },
-    {
-      "source": "fnd_core_security_rationale_52",
-      "target": "fnd_core_security_is_json_content_type",
-      "relation": "rationale_for",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "fnd/core/security.py",
-      "source_location": "L52",
-      "weight": 1.0
-    },
-    {
-      "source": "fnd_core_security_rationale_60",
-      "target": "fnd_core_security_slidingwindowratelimiter",
-      "relation": "rationale_for",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "fnd/core/security.py",
-      "source_location": "L60",
-      "weight": 1.0
-    },
-    {
-      "source": "fnd_core_security_rationale_78",
+      "source": "fnd_core_security_rationale_104",
       "target": "fnd_core_security_slidingwindowratelimiter_allow",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "fnd/core/security.py",
-      "source_location": "L78",
+      "source_location": "L104",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_core_security_rationale_34",
+      "target": "fnd_core_security_verify_token",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "fnd/core/security.py",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_core_security_rationale_43",
+      "target": "fnd_core_security_extract_presented_token",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "fnd/core/security.py",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_core_security_rationale_55",
+      "target": "fnd_core_security_is_json_content_type",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "fnd/core/security.py",
+      "source_location": "L55",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_core_security_rationale_63",
+      "target": "fnd_core_security_sanitize_request_id",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "fnd/core/security.py",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
+      "source": "fnd_core_security_rationale_73",
+      "target": "fnd_core_security_slidingwindowratelimiter",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "fnd/core/security.py",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -11934,80 +12584,91 @@
       "weight": 1.0
     },
     {
-      "source": "agents",
+      "source": "claude",
       "target": "architecture",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L37",
+      "source_file": "CLAUDE.md",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
-      "source": "agents",
+      "source": "claude",
       "target": "model_card",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L37",
+      "source_file": "CLAUDE.md",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
-      "source": "agents",
+      "source": "claude",
       "target": "planning",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L37",
+      "source_file": "CLAUDE.md",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
-      "source": "agents",
+      "source": "claude",
       "target": "security",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L37",
-      "weight": 1.0
-    },
-    {
-      "source": "claude",
-      "target": "agents",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "CLAUDE.md",
-      "source_location": "L3",
-      "weight": 1.0
-    },
-    {
-      "source": "claude",
-      "target": "planning",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "CLAUDE.md",
-      "source_location": "L3",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
       "source": "gemini",
-      "target": "agents",
+      "target": "architecture",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GEMINI.md",
-      "source_location": "L5",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "gemini",
+      "target": "model_card",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "GEMINI.md",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "gemini",
+      "target": "planning",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "GEMINI.md",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "gemini",
+      "target": "security",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "GEMINI.md",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -12181,7 +12842,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L175",
+      "source_location": "L188",
       "weight": 1.0
     },
     {
@@ -12193,7 +12854,19 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "tests/test_adapters.py",
-      "source_location": "L106",
+      "source_location": "L119",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_adapters_test_storage_save_load_checksum_and_errors",
+      "target": "tests_test_adapters_test_storage_save_load_checksum_and_errors_fail_dump",
+      "relation": "indirect_call",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "argument",
+      "source_file": "tests/test_adapters.py",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -12301,7 +12974,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "fnd/adapters/deep_keras.py",
-      "source_location": "L98",
+      "source_location": "L101",
       "weight": 0.8
     },
     {
@@ -12347,7 +13020,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "fnd/api.py",
-      "source_location": "L215",
+      "source_location": "L219",
       "weight": 0.8
     },
     {
@@ -12358,7 +13031,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "fnd/api.py",
-      "source_location": "L216",
+      "source_location": "L220",
       "weight": 0.8
     },
     {
@@ -12369,7 +13042,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "fnd/api.py",
-      "source_location": "L222",
+      "source_location": "L227",
       "weight": 0.8
     },
     {
@@ -12550,5 +13223,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c2579866e8c3c3b4eae11c51c5a8fb91dfe15256"
+  "built_at_commit": "88211c76acdb858945dcd37c39a43c9fc88246d1"
 }

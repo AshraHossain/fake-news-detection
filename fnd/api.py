@@ -35,6 +35,7 @@ from fnd.core.security import (
     SlidingWindowRateLimiter,
     extract_presented_token,
     is_json_content_type,
+    sanitize_request_id,
     verify_token,
 )
 
@@ -121,7 +122,7 @@ def create_app(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
         started = time.perf_counter()
-        request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+        request_id = sanitize_request_id(request.headers.get("X-Request-ID")) or str(uuid.uuid4())
         path = request.url.path
         is_html = path == "/"
 
@@ -183,12 +184,15 @@ def create_app(
         response = await call_next(request)
         return finalize(response)
 
+    def _require_pipeline() -> Any:
+        try:
+            return get_pipeline()
+        except ModelError as exc:
+            raise HTTPException(status_code=503, detail="model artifact unavailable") from exc
+
     def _probe_ready() -> HealthStatus:
         mode: Literal["live", "mock"] = "mock" if resolved_mock else "live"
-        try:
-            get_pipeline()
-        except ModelError as exc:
-            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        _require_pipeline()
         return HealthStatus(status="ok", mode=mode, model_loaded=True)
 
     @application.get("/", response_class=HTMLResponse)
@@ -214,15 +218,17 @@ def create_app(
 
     @application.post("/predict", response_model=PredictionResult)
     def predict(article: ArticleRequest) -> PredictionResult:
+        pipeline = _require_pipeline()
         try:
-            return predict_documents(get_pipeline(), [article.text])[0]
+            return predict_documents(pipeline, [article.text])[0]
         except ModelError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     @application.post("/explain", response_model=ExplanationResult)
     def explain(article: ArticleRequest) -> ExplanationResult:
+        pipeline = _require_pipeline()
         try:
-            return explain_document(get_pipeline(), article.text)
+            return explain_document(pipeline, article.text)
         except ModelError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 

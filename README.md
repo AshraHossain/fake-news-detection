@@ -167,11 +167,11 @@ uv run python -m fnd.cli deep-train
 ```bash
 # Default target: batch CLI image (trains baseline during build)
 make docker-build
-docker run --rm fnd:latest predict --text "SHOCKING: secret documents prove everything you know is a lie."
+docker run --rm fnd:0.2.0 predict --text "SHOCKING: secret documents prove everything you know is a lie."
 
 # HTTP API target (non-root UID 10001 + /readyz healthcheck)
 make docker-build-api
-docker run --rm -p 8000:8000 fnd-api:latest
+docker run --rm -p 8000:8000 fnd-api:0.2.0
 
 # Or via Docker Compose
 docker compose up --build
