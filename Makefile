@@ -27,7 +27,7 @@ eval:
 
 check: lint typecheck test eval
 
-IMAGE_TAG ?= 0.2.0
+IMAGE_TAG ?= 0.2.1
 
 docker-build:
 	docker build -t fnd:$(IMAGE_TAG) .

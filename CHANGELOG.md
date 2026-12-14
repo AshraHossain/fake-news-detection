@@ -2,6 +2,14 @@
 
 All notable changes to `fake-news-detection` are documented in this file.
 
+## [0.2.1] - 2026-12-13
+
+### Changed
+- Standardized Antigravity / Claude / Codex harness instructions: consolidated unique rules into `AGENTS.md`, symlinked `GEMINI.md` and `CLAUDE.md` to `AGENTS.md`, and replaced symlinked `.agents/rules` and `.agents/skills` directories with real canonical directories and per-file relative symlinks in `.claude/`.
+- Hardened FastAPI error & telemetry boundaries: validated `X-Request-ID` headers (`sanitize_request_id()`), returned sanitized `HTTP 503` without local filesystem path disclosure when model artifacts are missing on `/readyz`, `/health`, `/predict`, and `/explain`, and added expired-bucket pruning (`max_clients=10_000`) to `SlidingWindowRateLimiter`.
+- Hardened adapters & containers: cleaned up `.partial` files on failed atomic saves in `save_pipeline()`, switched `file_checksum()` to streaming `hashlib.file_digest()`, wrapped `ZipFile` in a context manager in `ensure_glove()`, pinned Docker tags (`0.2.1`), added `cap_drop: [ALL]` and `timeout=2` healthchecks, excluded `.env`/`.env.*`/`*.bak` from `.gitignore` and `.dockerignore`, and set `permissions: contents: read` in CI.
+- Expanded invariant & unit test coverage to `100.00%` (statements and branches), adding adapter AST boundary checks, frozen core dataclass assertions, harness path invariants, and both `classes_` sign orientations in `mean_svm_coefficients()`.
+
 ## [0.2.0] - 2026-11-26
 
 ### Added

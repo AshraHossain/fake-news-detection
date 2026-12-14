@@ -1,8 +1,8 @@
 {
   "fnd/__init__.py": {
-    "mtime": 1795742657.3311327,
-    "seen": 1795742754.49148,
-    "ast_hash": "7eca8084d00e9717aab226cc37b32be4",
+    "mtime": 1797197873.987468,
+    "seen": 1797197906.977062,
+    "ast_hash": "b8e39b1b23faed2634ec6d492710a89a",
     "semantic_hash": ""
   },
   "fnd/cli.py": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797187515.7605808,
-    "seen": 1797187540.3904572,
-    "ast_hash": "67abe41ffeff1ff9e0b422780b33b8a8",
+    "mtime": 1797197883.6864882,
+    "seen": 1797197906.977087,
+    "ast_hash": "889db2a1fa4d1478d07227eb3b0d82ae",
     "semantic_hash": ""
   },
   "fnd/adapters/__init__.py": {
@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "pyproject.toml": {
-    "mtime": 1795742657.3363056,
-    "seen": 1795742754.491489,
-    "ast_hash": "c10d2fd9d2b476fe2fd5580c99a2958f",
+    "mtime": 1797197873.970556,
+    "seen": 1797197906.9770749,
+    "ast_hash": "d1a76ea77a81c1b7c21e5c9b78cdac44",
     "semantic_hash": ""
   },
   "scripts/crossdomain_eval.py": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795742657.3292186,
-    "seen": 1795742754.491495,
-    "ast_hash": "91632c2f5223d1829f678598607d79ab",
+    "mtime": 1797197873.9585319,
+    "seen": 1797197906.9770849,
+    "ast_hash": "d833707daa19996774d2628d36adaba9",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -222,15 +222,15 @@
     "semantic_hash": ""
   },
   "MODEL_CARD.md": {
-    "mtime": 1795742657.3300526,
-    "seen": 1795742754.491497,
-    "ast_hash": "048711f3ba1e78659b5a23ccf1709a43",
+    "mtime": 1797197874.0233014,
+    "seen": 1797197906.977086,
+    "ast_hash": "64090dc4c8bcb7a683c2c67c1948f2d8",
     "semantic_hash": ""
   },
   "PLANNING.md": {
-    "mtime": 1795742657.330391,
-    "seen": 1795742754.491497,
-    "ast_hash": "23fbb07edf6e6d0d41c347f69068c3c0",
+    "mtime": 1797197874.0363216,
+    "seen": 1797197906.977086,
+    "ast_hash": "0966161e18179052043648845ab9affd",
     "semantic_hash": ""
   },
   "SECURITY.md": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "docker-compose.yml": {
-    "mtime": 1797187515.6901114,
-    "seen": 1797187540.390458,
-    "ast_hash": "ba1675368322466ee78adb3a96e99e5c",
+    "mtime": 1797197874.006242,
+    "seen": 1797197906.977088,
+    "ast_hash": "9c5181d936aafd60cd49b06f64a73284",
     "semantic_hash": ""
   },
   "fnd/static/index.html": {
@@ -273,12 +273,6 @@
     "mtime": 1795742657.324372,
     "seen": 1797187540.390451,
     "ast_hash": "1e98fc4234f8d229aa4ae8c8cdbff491",
-    "semantic_hash": ""
-  },
-  "task_plan.md": {
-    "mtime": 1797187515.77894,
-    "seen": 1797187540.3904588,
-    "ast_hash": "2f31839fd4e2afda3120d70e0b7933c1",
     "semantic_hash": ""
   }
 }

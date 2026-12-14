@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/AshraHossain/fake-news-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/AshraHossain/fake-news-detection/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Coverage 99%](https://img.shields.io/badge/coverage-99%25-2ea44f)
+![Coverage 100%](https://img.shields.io/badge/coverage-100%25-2ea44f)
 ![Ruff](https://img.shields.io/badge/lint-ruff-261230?logo=ruff)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
@@ -167,11 +167,11 @@ uv run python -m fnd.cli deep-train
 ```bash
 # Default target: batch CLI image (trains baseline during build)
 make docker-build
-docker run --rm fnd:0.2.0 predict --text "SHOCKING: secret documents prove everything you know is a lie."
+docker run --rm fnd:0.2.1 predict --text "SHOCKING: secret documents prove everything you know is a lie."
 
 # HTTP API target (non-root UID 10001 + /readyz healthcheck)
 make docker-build-api
-docker run --rm -p 8000:8000 fnd-api:0.2.0
+docker run --rm -p 8000:8000 fnd-api:0.2.1
 
 # Or via Docker Compose
 docker compose up --build

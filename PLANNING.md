@@ -89,7 +89,8 @@ sequenceDiagram
 
 ## Milestones
 - **v0.1.0 (Complete)**: TF-IDF + calibrated `LinearSVC`, word-level explainability, initial FastAPI + UI, LIAR cross-domain benchmark, `MODEL_CARD.md`, and multi-stage Dockerfile.
-- **v0.2.0 (Current)**: Layered architecture (`contracts`, `core`, `adapters`), `uv` packaging, OWASP API hardening, XSS-safe UI, offline `MockFakeNewsPipeline`, CLI flag fix, `fnd.eval` scorecard, 99%+ branch coverage, and enterprise governance docs.
+- **v0.2.0 (Complete)**: Layered architecture (`contracts`, `core`, `adapters`), `uv` packaging, OWASP API hardening, XSS-safe UI, offline `MockFakeNewsPipeline`, CLI flag fix, `fnd.eval` scorecard, 99%+ branch coverage, and enterprise governance docs.
+- **v0.2.1 (Current)**: Normalized Antigravity/Claude/Codex harness paths (zero symlinked skill dirs), sanitized `X-Request-ID` and `503` error boundaries, bounded rate-limiter client map, container `cap_drop: [ALL]` + pinned image tags, `100.00%` branch coverage with adapter/harness AST invariants.
 
 ## Known Gaps & Limits
 - In-domain accuracy (`0.9492` on 2016 US-election `news.csv`) drops to `0.4738` on short political claims (LIAR) due to domain/publisher style shift; see [MODEL_CARD.md](MODEL_CARD.md).

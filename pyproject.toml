@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fake-news-detection"
-version = "0.2.0"
+version = "0.2.1"
 description = "Calibrated TF-IDF + LinearSVC fake-news stylometry classifier with explainability, OWASP-hardened FastAPI, and reproducible evaluation."
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
