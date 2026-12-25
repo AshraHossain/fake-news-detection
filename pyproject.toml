@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fake-news-detection"
-version = "0.2.1"
+version = "0.2.2"
 description = "Calibrated TF-IDF + LinearSVC fake-news stylometry classifier with explainability, OWASP-hardened FastAPI, and reproducible evaluation."
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
@@ -55,7 +55,7 @@ source = ["fnd"]
 
 [tool.coverage.report]
 show_missing = true
-fail_under = 80
+fail_under = 90
 
 [tool.ruff]
 line-length = 100
@@ -68,7 +68,7 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
 "tests/**" = ["S101", "S105", "S106"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.12"  # matches CI/venv Python 3.12 numpy 2.5 stubs
 strict = true
 ignore_missing_imports = true
 exclude = ["tests/"]

@@ -90,7 +90,8 @@ sequenceDiagram
 ## Milestones
 - **v0.1.0 (Complete)**: TF-IDF + calibrated `LinearSVC`, word-level explainability, initial FastAPI + UI, LIAR cross-domain benchmark, `MODEL_CARD.md`, and multi-stage Dockerfile.
 - **v0.2.0 (Complete)**: Layered architecture (`contracts`, `core`, `adapters`), `uv` packaging, OWASP API hardening, XSS-safe UI, offline `MockFakeNewsPipeline`, CLI flag fix, `fnd.eval` scorecard, 99%+ branch coverage, and enterprise governance docs.
-- **v0.2.1 (Current)**: Normalized Antigravity/Claude/Codex harness paths (zero symlinked skill dirs), sanitized `X-Request-ID` and `503` error boundaries, bounded rate-limiter client map, container `cap_drop: [ALL]` + pinned image tags, `100.00%` branch coverage with adapter/harness AST invariants.
+- **v0.2.1 (Complete)**: Normalized Antigravity/Claude/Codex harness paths (zero symlinked skill dirs), sanitized `X-Request-ID` and `503` error boundaries, bounded rate-limiter client map, container `cap_drop: [ALL]` + pinned image tags, `100.00%` branch coverage with adapter/harness AST invariants.
+- **v0.2.2 (Current)**: Hardened rate limiter to fail closed at `max_clients`, added redirect-validated HTTPS downloads with streaming byte caps, 3-attempt retry kill switch, and guaranteed `.partial` cleanup across all downloaders (`fetch_https_bytes` + `atomic_write_bytes`), expanded offline eval guardrails to `11/11`, raised coverage gate to `>= 90%`, wired `pip-audit` into `Makefile`/CI, and ignored local harness state dirs.
 
 ## Known Gaps & Limits
 - In-domain accuracy (`0.9492` on 2016 US-election `news.csv`) drops to `0.4738` on short political claims (LIAR) due to domain/publisher style shift; see [MODEL_CARD.md](MODEL_CARD.md).
@@ -98,6 +99,6 @@ sequenceDiagram
 - `fnd/adapters/deep_keras.py` requires the optional `deep` extra (`tensorflow`) and is verified offline via unit mocks in default CI.
 
 ## Definition of Done
-- `make check` (`ruff check`, `ruff format --check`, `mypy fnd scripts`, `pytest --cov=fnd`, `python -m fnd.eval`) exits `0` with zero warnings and `>= 80%` branch coverage (target `>= 95%`).
+- `make check` (`ruff check`, `ruff format --check`, `mypy fnd scripts`, `pytest --cov=fnd`, `python -m fnd.eval`) exits `0` with zero warnings and `>= 90%` branch coverage (target `>= 95%`).
 - Every documented command in [README.md](README.md) and [AGENTS.md](AGENTS.md) is verified against live command output.
-- [SECURITY.md](SECURITY.md), [ARCHITECTURE.md](ARCHITECTURE.md), [MODEL_CARD.md](MODEL_CARD.md), and `graphify-out/` are synchronized with the codebase.
+- [SECURITY.md](SECURITY.md), [ARCHITECTURE.md](ARCHITECTURE.md), [MODEL_CARD.md](MODEL_CARD.md), and [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) are synchronized with the codebase.

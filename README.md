@@ -41,8 +41,8 @@ Executed offline with zero network calls or external artifacts (`uv run python -
 |---|---|
 | Synthetic Benchmark Samples | `40` held-out articles (stratified 25% split) |
 | Accuracy / F1 (FAKE) / ROC-AUC | `1.0000` / `1.0000` / `1.0000` |
-| Security Guardrail Pass Rate (`401`, `415`, `413`, `422`, `200`+OWASP, `429`, `<untrusted_context>`, SSRF) | **8 / 8 (100.0%)** |
-| Inference Latency (p50 / p95) | `1.26 ms` / `1.50 ms` |
+| Security Guardrail Pass Rate (`401`, `415`, `413`, `422`, `200`+OWASP, `429`, `<untrusted_context>`, SSRF URL, `X-Request-ID`, sanitized `503`, SSRF redirect) | **11 / 11 (100.0%)** |
+| Inference Latency (p50 / p95) | `1.29 ms` / `1.51 ms` |
 
 ---
 
@@ -127,7 +127,8 @@ sequenceDiagram
 
 ```bash
 make setup    # uv sync --group dev
-make check    # ruff lint/format + mypy strict + pytest (branch cov) + offline eval scorecard
+make check    # ruff lint/format + mypy strict + pytest (>=90% branch cov) + offline eval scorecard
+make audit    # online pip-audit vulnerability check against uv.lock
 ```
 
 ### 2. Offline Mock Mode (Zero Artifacts Required)
@@ -167,11 +168,11 @@ uv run python -m fnd.cli deep-train
 ```bash
 # Default target: batch CLI image (trains baseline during build)
 make docker-build
-docker run --rm fnd:0.2.1 predict --text "SHOCKING: secret documents prove everything you know is a lie."
+docker run --rm fnd:0.2.2 predict --text "SHOCKING: secret documents prove everything you know is a lie."
 
 # HTTP API target (non-root UID 10001 + /readyz healthcheck)
 make docker-build-api
-docker run --rm -p 8000:8000 fnd-api:0.2.1
+docker run --rm -p 8000:8000 fnd-api:0.2.2
 
 # Or via Docker Compose
 docker compose up --build
@@ -184,9 +185,9 @@ docker compose up --build
 Full threat model in [SECURITY.md](SECURITY.md):
 
 - **Timing-Safe Auth (`401`)**: Optional `API_AUTH_TOKEN` verified with `hmac.compare_digest` via `X-API-Key` or `Authorization: Bearer <token>`; probes (`/health`, `/healthz`, `/readyz`) remain unauthenticated.
-- **Abuse & Boundary Controls**: Sliding-window rate limiting (`RATE_LIMIT_PER_MINUTE`, `429` + `Retry-After: 60`), byte cap (`MAX_PAYLOAD_BYTES`, `413`), strict JSON `Content-Type` (`415`), and minimum/maximum document length validation (`422`).
-- **OWASP Headers & XSS-Safe UI**: `X-Request-ID`, `X-Process-Time-Ms`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`, strict `Content-Security-Policy`, and zero `.innerHTML` in `fnd/static/index.html`.
-- **SSRF & Prompt-Injection Hygiene**: Outbound downloads enforce `https://` + host allowlists via `validate_https_url()`; untrusted text can be safely framed with `frame_untrusted_text()` (`<untrusted_context>`).
+- **Abuse & Boundary Controls**: Fail-closed bounded sliding-window rate limiting (`RATE_LIMIT_PER_MINUTE`, `max_clients=10_000`, `429` + `Retry-After: 60`), byte cap (`MAX_PAYLOAD_BYTES`, `413`), strict JSON `Content-Type` (`415`), and minimum/maximum document length validation (`422`).
+- **OWASP Headers & XSS-Safe UI**: Sanitized `X-Request-ID`, `X-Process-Time-Ms`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`, strict `Content-Security-Policy`, sanitized `503` errors, and zero `.innerHTML` in `fnd/static/index.html`.
+- **SSRF, Download & Prompt-Injection Hygiene**: Outbound downloads use `fetch_https_bytes()` (`https://` + host allowlists on initial and redirected hops, streaming byte caps, 3-attempt bounded retries) and `atomic_write_bytes()` (`.partial` cleanup on failure); untrusted text can be safely framed with `frame_untrusted_text()` (`<untrusted_context>`).
 
 ---
 

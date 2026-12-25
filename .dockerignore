@@ -6,6 +6,9 @@ tests/
 .github/
 .agents/
 .claude/
+.claude-flow/
+.serena/
+.swarm/
 .venv/
 .pytest_cache/
 .ruff_cache/

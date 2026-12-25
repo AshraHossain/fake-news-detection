@@ -2,6 +2,14 @@
 
 All notable changes to `fake-news-detection` are documented in this file.
 
+## [0.2.2] - 2026-12-25
+
+### Changed
+- Hardened `SlidingWindowRateLimiter` in `fnd/core/security.py` to fail closed when `max_clients` active buckets are full after pruning, preventing unbounded memory growth under unique-IP floods.
+- Added shared `fetch_https_bytes()` and `atomic_write_bytes()` helpers in `fnd/adapters/downloader.py` (reused by `download_corpus()`, `ensure_glove()`, and `scripts/crossdomain_eval.py`) enforcing SSRF redirect-hop re-validation (`_SafeHTTPSRedirectHandler`), streaming max download byte caps, bounded 3-attempt retries with exponential backoff, and guaranteed `.partial` cleanup on failure.
+- Expanded `fnd.eval` offline guardrail scorecard from `8` to `11` checks (adding malformed `X-Request-ID` rejection, sanitized `503` missing-artifact responses, and SSRF redirect blocking).
+- Raised the enforced branch coverage floor from `80%` to `90%` (`pyproject.toml`, `Makefile`), added `make audit` (`pip-audit` against `uv.lock`) to `.github/workflows/ci.yml`, ignored local harness state (`.claude-flow/`, `.serena/`, `.swarm/`) in `.gitignore` and `.dockerignore`, and refreshed docs and `graphify-out/`.
+
 ## [0.2.1] - 2026-12-13
 
 ### Changed
