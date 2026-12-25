@@ -9,7 +9,7 @@ it fails. Read this before using it for anything that matters.
 - **Model:** TF-IDF features (word 1–2 grams + character 3–5 grams) into a
   probability-calibrated linear SVM (`LinearSVC` wrapped in
   `CalibratedClassifierCV`). No neural network in the default path.
-- **Version:** 0.2.2
+- **Version:** 0.3.0
 - **License / code:** see repository. Architecture inspired by the GeeksforGeeks
   TensorFlow walkthrough; all code written fresh.
 

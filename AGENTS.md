@@ -19,6 +19,7 @@ make typecheck                                          # uv run mypy fnd script
 make test                                               # uv run pytest --cov=fnd --cov-report=term-missing --cov-fail-under=90
 make eval                                               # uv run python -m fnd.eval
 make audit                                              # online pip-audit against uv.lock dependencies
+make smoke-wheel                                        # build clean wheel/sdist & verify isolated wheel install
 make dev-mock                                           # FND_MOCK=1 uv run uvicorn fnd.api:app --reload
 uv run python -m fnd.cli predict --mock --text "..."    # offline mock CLI classification
 uv run python -m fnd.cli explain --mock --text "..."    # offline mock CLI word-driver explanation
@@ -29,7 +30,8 @@ uv run python -m fnd.cli explain --mock --text "..."    # offline mock CLI word-
 fnd/
   contracts.py          # Frozen Pydantic DTOs (ArticleRequest, PredictionResult, ExplanationResult, EvalReport, HealthStatus, EvalScorecard) + domain errors
   core/                 # Pure deterministic Python: validation, <untrusted_context> framing, TF-IDF+LinearSVC pipeline, explainability, timing-safe security helpers
-  adapters/             # Isolated I/O: joblib storage, HTTPS corpus downloader, offline MockFakeNewsPipeline, optional TensorFlow/GloVe adapter
+  adapters/             # Isolated I/O: wheel-safe paths (FND_HOME/XDG), joblib storage, HTTPS downloader, offline mock, optional TensorFlow/GloVe
+  py.typed              # PEP 561 typing marker for downstream consumers
   data.py & model.py    # Backward-compatible public facades over core/ and adapters/
   deep.py               # Backward-compatible facade over adapters/deep_keras.py
   api.py                # Thin FastAPI app + OWASP/telemetry/auth/rate-limit middleware + /health, /healthz, /readyz, /predict, /explain, /

@@ -8,7 +8,7 @@
 |---|---|---|---|
 | **Contracts** | `fnd/contracts.py` | stdlib, `pydantic`, `numpy` | `fastapi`, `starlette`, `uvicorn`, `urllib.request`, `joblib`, `tensorflow`, `os.environ` |
 | **Pure Core** | `fnd/core/{validation,classifier,security}.py` | stdlib, `contracts`, `numpy`, `pandas`, `scikit-learn` | `fastapi`, `starlette`, `uvicorn`, `urllib.request`, `joblib`, `tensorflow`, `os.environ` |
-| **Adapters** | `fnd/adapters/{storage,downloader,mock_model,deep_keras}.py` | `contracts`, `core`, `joblib`, `urllib.request`, optional `tensorflow` | `fastapi`, `uvicorn` |
+| **Adapters** | `fnd/adapters/{paths,storage,downloader,mock_model,deep_keras}.py` | `contracts`, `core`, `joblib`, `urllib.request`, optional `tensorflow` | `fastapi`, `uvicorn` |
 | **Delivery & Eval** | `fnd/{api,cli,eval}.py`, `fnd/{data,model,deep}.py` | All internal layers + `fastapi`/`uvicorn` (API only) | N/A |
 
 Boundary rules are enforced automatically on every test run in `tests/test_invariants.py`.
