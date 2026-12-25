@@ -2,6 +2,14 @@
 
 All notable changes to `fake-news-detection` are documented in this file.
 
+## [0.3.0] - 2026-12-25
+
+### Added
+- Wheel-safe default path resolution (`fnd/adapters/paths.py`): respects `FND_HOME`, editable source/container roots, and `$XDG_DATA_HOME/fnd` (`~/.local/share/fnd`) so non-editable wheel installs never write into `site-packages/`.
+- PEP 561 `fnd/py.typed` typing marker, `fnd --version` CLI flag, `[eval]` optional extra (`httpx2`) with lazy import and actionable error when absent, and `importlib.resources` web UI loading in `fnd/api.py`.
+- Shippable packaging metadata in `pyproject.toml` (`[project.urls]`, `keywords`, `classifiers`, PEP 639 `license`/`license-files`, and explicit `[tool.hatch.build.targets.sdist]` allowlist excluding internal agent/graph files and symlinks).
+- Isolated wheel build & runtime smoke test (`make smoke-wheel` and CI `package` job) plus tag/OIDC `.github/workflows/release.yml` (GitHub Release artifacts on `v*` tags; opt-in PyPI Trusted Publishing via `workflow_dispatch`).
+
 ## [0.2.2] - 2026-12-25
 
 ### Changed

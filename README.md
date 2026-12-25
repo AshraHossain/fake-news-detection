@@ -42,7 +42,7 @@ Executed offline with zero network calls or external artifacts (`uv run python -
 | Synthetic Benchmark Samples | `40` held-out articles (stratified 25% split) |
 | Accuracy / F1 (FAKE) / ROC-AUC | `1.0000` / `1.0000` / `1.0000` |
 | Security Guardrail Pass Rate (`401`, `415`, `413`, `422`, `200`+OWASP, `429`, `<untrusted_context>`, SSRF URL, `X-Request-ID`, sanitized `503`, SSRF redirect) | **11 / 11 (100.0%)** |
-| Inference Latency (p50 / p95) | `1.29 ms` / `1.51 ms` |
+| Inference Latency (p50 / p95) | `1.28 ms` / `1.32 ms` |
 
 ---
 
@@ -123,12 +123,21 @@ sequenceDiagram
 
 ## Quickstart
 
-### 1. One-Command Setup & Verification
+### 1. One-Command Setup, Build & Verification
 
 ```bash
-make setup    # uv sync --group dev
-make check    # ruff lint/format + mypy strict + pytest (>=90% branch cov) + offline eval scorecard
-make audit    # online pip-audit vulnerability check against uv.lock
+make setup        # uv sync --group dev
+make check        # ruff lint/format + mypy strict + pytest (>=90% branch cov) + offline eval scorecard
+make audit        # online pip-audit vulnerability check against uv.lock
+make smoke-wheel  # build wheel & clean sdist, then smoke-test in an isolated environment
+```
+
+Installable as a standard Python package (override default data/artifact directory with `FND_HOME`; wheel installs default to `$XDG_DATA_HOME/fnd` or `~/.local/share/fnd`):
+
+```bash
+pip install fake-news-detection            # CLI (`fnd --version`) + FastAPI server + library
+pip install 'fake-news-detection[eval]'    # adds TestClient/httpx2 for `fnd eval`
+pip install 'fake-news-detection[deep]'    # adds optional TensorFlow/GloVe model
 ```
 
 ### 2. Offline Mock Mode (Zero Artifacts Required)
@@ -168,11 +177,11 @@ uv run python -m fnd.cli deep-train
 ```bash
 # Default target: batch CLI image (trains baseline during build)
 make docker-build
-docker run --rm fnd:0.2.2 predict --text "SHOCKING: secret documents prove everything you know is a lie."
+docker run --rm fnd:0.3.0 predict --text "SHOCKING: secret documents prove everything you know is a lie."
 
 # HTTP API target (non-root UID 10001 + /readyz healthcheck)
 make docker-build-api
-docker run --rm -p 8000:8000 fnd-api:0.2.2
+docker run --rm -p 8000:8000 fnd-api:0.3.0
 
 # Or via Docker Compose
 docker compose up --build

@@ -378,3 +378,37 @@ def test_deep_keras_adapter_offline_with_mocked_tensorflow(
     assert tok.word_index["shocking"] == 1
     assert metrics == {"val_loss": 0.35, "val_accuracy": 0.85}
     assert "val_accuracy" in history
+
+
+@pytest.mark.unit
+def test_resolve_state_dir_for_env_checkout_and_wheel_install(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from fnd.adapters import paths
+
+    # 1. Explicit FND_HOME overrides everything
+    custom_home = tmp_path / "custom-home"
+    monkeypatch.setenv("FND_HOME", str(custom_home))
+    assert paths.resolve_state_dir() == custom_home
+    assert paths.default_data_path() == custom_home / "data" / "news.csv"
+    assert paths.default_model_path() == custom_home / "artifacts" / "baseline.joblib"
+    assert paths.default_glove_path() == custom_home / "data" / "glove.6B.50d.txt"
+    assert paths.default_deep_model_path() == custom_home / "artifacts" / "deep.keras"
+
+    # 2. Source checkout / app root with pyproject.toml or artifacts/ resolves in-place
+    monkeypatch.delenv("FND_HOME", raising=False)
+    checkout_root = tmp_path / "checkout"
+    checkout_root.mkdir()
+    (checkout_root / "pyproject.toml").write_text("[project]\nname='fnd'\n", encoding="utf8")
+    assert paths.resolve_state_dir(checkout_root) == checkout_root
+
+    # 3. Wheel install in site-packages uses XDG_DATA_HOME when set
+    fake_site_packages = tmp_path / "site-packages"
+    fake_site_packages.mkdir()
+    xdg_dir = tmp_path / "xdg-data"
+    monkeypatch.setenv("XDG_DATA_HOME", str(xdg_dir))
+    assert paths.resolve_state_dir(fake_site_packages) == xdg_dir / "fnd"
+
+    # 4. Wheel install falls back to ~/.local/share/fnd when XDG_DATA_HOME is unset
+    monkeypatch.delenv("XDG_DATA_HOME", raising=False)
+    assert paths.resolve_state_dir(fake_site_packages) == Path.home() / ".local" / "share" / "fnd"

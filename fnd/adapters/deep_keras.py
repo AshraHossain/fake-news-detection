@@ -15,6 +15,7 @@ from typing import Any
 import numpy as np
 
 from fnd.adapters.downloader import atomic_write_bytes, fetch_https_bytes
+from fnd.adapters.paths import default_deep_model_path, default_glove_path
 from fnd.contracts import DataError
 from fnd.core.validation import Split
 
@@ -29,8 +30,8 @@ ALLOWED_GLOVE_HOSTS: frozenset[str] = frozenset(
 )
 MAX_GLOVE_BYTES: int = 1_200_000_000
 GLOVE_MEMBER = "glove.6B.50d.txt"
-GLOVE_PATH: Path = Path(__file__).resolve().parent.parent.parent / "data" / GLOVE_MEMBER
-DEEP_MODEL_PATH: Path = Path(__file__).resolve().parent.parent.parent / "artifacts" / "deep.keras"
+GLOVE_PATH: Path = default_glove_path()
+DEEP_MODEL_PATH: Path = default_deep_model_path()
 
 EMBED_DIM: int = 50
 MAX_LEN: int = 54  # walkthrough's sequence length

@@ -9,11 +9,10 @@ from typing import Any
 import joblib
 from sklearn.pipeline import Pipeline
 
+from fnd.adapters.paths import default_model_path
 from fnd.contracts import ModelError
 
-DEFAULT_MODEL_PATH: Path = (
-    Path(__file__).resolve().parent.parent.parent / "artifacts" / "baseline.joblib"
-)
+DEFAULT_MODEL_PATH: Path = default_model_path()
 
 
 def save_pipeline(pipeline: Pipeline, path: Path = DEFAULT_MODEL_PATH) -> Path:

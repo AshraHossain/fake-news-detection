@@ -82,6 +82,35 @@ def test_cli_full_offline_lifecycle_and_subparser_flags(
     assert cli.main(["predict", "--mock"]) == 1
     assert "nothing to classify" in capsys.readouterr().err
 
+    # 8. --version prints package version and exits 0
+    from fnd import __version__
+
+    with pytest.raises(SystemExit) as exc_info:
+        cli.main(["--version"])
+    assert exc_info.value.code == 0
+    assert __version__ in capsys.readouterr().out
+
+    # 9. FND_HOME controls dynamic CLI --data / --model defaults
+    custom_home = tmp_path / "fnd-home"
+    monkeypatch.setenv("FND_HOME", str(custom_home))
+    parsed = cli.build_parser().parse_args(["predict", "--mock"])
+    assert Path(parsed.data) == custom_home / "data" / "news.csv"
+    assert Path(parsed.model) == custom_home / "artifacts" / "baseline.joblib"
+
+    # 10. Missing [eval] extra raises actionable ModelError -> exit code 1
+    import builtins
+
+    real_import = builtins.__import__
+
+    def _missing_eval(name: str, *args: Any, **kwargs: Any) -> Any:
+        if name == "fnd.eval" or (name == "fnd" and args and args[2] and "eval" in args[2]):
+            raise RuntimeError("The starlette.testclient module requires the httpx package")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", _missing_eval)
+    assert cli.main(["eval", "--mock"]) == 1
+    assert "fake-news-detection[eval]" in capsys.readouterr().err
+
 
 @pytest.mark.integration
 def test_cli_deep_train_command_mocked(

@@ -240,7 +240,7 @@ wheels = [
 
 [[package]]
 name = "fake-news-detection"
-version = "0.2.2"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
@@ -257,6 +257,9 @@ dependencies = [
 deep = [
     { name = "tensorflow" },
 ]
+eval = [
+    { name = "httpx2" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -270,6 +273,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115,<1" },
+    { name = "httpx2", marker = "extra == 'eval'", specifier = ">=2.0,<3" },
     { name = "joblib", specifier = ">=1.4,<2" },
     { name = "numpy", specifier = ">=1.26,<3" },
     { name = "pandas", specifier = ">=2.2,<4" },
@@ -278,7 +282,7 @@ requires-dist = [
     { name = "tensorflow", marker = "extra == 'deep'", specifier = ">=2.16,<3" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.30,<1" },
 ]
-provides-extras = ["deep"]
+provides-extras = ["eval", "deep"]
 
 [package.metadata.requires-dev]
 dev = [

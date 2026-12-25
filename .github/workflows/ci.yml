@@ -24,6 +24,18 @@ jobs:
       - name: Audit pinned dependencies for known vulnerabilities
         run: make audit
 
+  package:
+    runs-on: ubuntu-latest
+    needs: [check]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Build wheel/sdist and verify isolated wheel install
+        run: make smoke-wheel
+
   docker:
     runs-on: ubuntu-latest
     needs: [check]
