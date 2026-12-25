@@ -6,12 +6,15 @@ import argparse
 import json
 import secrets
 import time
+import urllib.request
+from pathlib import Path
 from typing import Literal
 
 import pandas as pd
 from fastapi.testclient import TestClient
 
 from fnd import api
+from fnd.adapters.downloader import ALLOWED_DOWNLOAD_HOSTS, _SafeHTTPSRedirectHandler
 from fnd.adapters.mock_model import MockFakeNewsPipeline
 from fnd.contracts import DataError, EvalScorecard
 from fnd.core.classifier import (
@@ -117,6 +120,38 @@ def run_guardrail_checks() -> tuple[int, int]:
     except DataError:
         ssrf_blocked = True
     checks.append(ssrf_blocked)
+
+    # 9. Malformed X-Request-ID rejected (log/header injection guard)
+    bad_req = client.get("/healthz", headers={"X-Request-ID": "bad id with spaces"})
+    checks.append(
+        bad_req.status_code == 200
+        and bad_req.headers.get("x-request-id") != "bad id with spaces"
+        and len(bad_req.headers.get("x-request-id", "")) == 36
+    )
+
+    # 10. Missing live artifact returns sanitized 503 without path leak
+    missing_model = Path("/nonexistent/secret-dir/baseline.joblib")
+    missing_client = TestClient(api.create_app(mock_mode=False, model_path=missing_model))
+    unready = missing_client.get("/readyz")
+    checks.append(unready.status_code == 503 and "secret-dir" not in unready.text)
+
+    # 11. HTTP redirect to private metadata IP blocked (SSRF redirect guard)
+    redirect_blocked = False
+    handler = _SafeHTTPSRedirectHandler(ALLOWED_DOWNLOAD_HOSTS)
+    try:
+        handler.redirect_request(
+            urllib.request.Request(
+                "https://raw.githubusercontent.com/lutzhamel/fake-news/master/data/fake_or_real_news.csv"
+            ),
+            None,
+            302,
+            "Found",
+            {},
+            "http://169.254.169.254/latest/meta-data",
+        )
+    except DataError:
+        redirect_blocked = True
+    checks.append(redirect_blocked)
 
     return sum(checks), len(checks)
 

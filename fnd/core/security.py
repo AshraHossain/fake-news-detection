@@ -106,6 +106,8 @@ class SlidingWindowRateLimiter:
         cutoff = now - self._window_seconds
         if client_key not in self._events and len(self._events) >= self._max_clients:
             self._prune_expired(cutoff)
+            if len(self._events) >= self._max_clients:
+                return False
         bucket = self._events.setdefault(client_key, deque())
         while bucket and bucket[0] <= cutoff:
             bucket.popleft()

@@ -234,11 +234,13 @@ def test_security_helpers_and_rate_limiter() -> None:
     assert limiter.allow("client-1") is True  # pops expired timestamps from existing bucket
     assert limiter.allow("client-2") is True
     now[0] = 170.0
-    # client-1 and client-2 are still active -> prune keeps both
-    assert limiter.allow("client-3") is True
-    assert len(limiter._events) == 3
+    # client-1 and client-2 are still active -> prune keeps both, new unseen client fails closed
+    assert limiter.allow("client-3") is False
+    assert len(limiter._events) == 2
+    # existing active client-2 remains allowed up to its quota
+    assert limiter.allow("client-2") is True
     now[0] = 240.0
-    # all previous buckets expired -> prune removes stale clients
+    # all previous buckets expired -> prune removes stale clients, admitting new client
     assert limiter.allow("client-4") is True
     assert len(limiter._events) == 1
 

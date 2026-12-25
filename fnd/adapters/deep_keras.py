@@ -7,8 +7,6 @@ an ~820 MB GloVe download and scores below the calibrated TF-IDF baseline on `ne
 from __future__ import annotations
 
 import io
-import urllib.error
-import urllib.request
 import zipfile
 from collections.abc import Iterable
 from pathlib import Path
@@ -16,11 +14,20 @@ from typing import Any
 
 import numpy as np
 
+from fnd.adapters.downloader import atomic_write_bytes, fetch_https_bytes
 from fnd.contracts import DataError
-from fnd.core.validation import Split, validate_https_url
+from fnd.core.validation import Split
 
 GLOVE_URL = "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip"
-ALLOWED_GLOVE_HOSTS: frozenset[str] = frozenset({"huggingface.co"})
+ALLOWED_GLOVE_HOSTS: frozenset[str] = frozenset(
+    {
+        "huggingface.co",
+        "cdn-lfs.huggingface.co",
+        "cdn-lfs-us-1.huggingface.co",
+        "cas-bridge.xethub.hf.co",
+    }
+)
+MAX_GLOVE_BYTES: int = 1_200_000_000
 GLOVE_MEMBER = "glove.6B.50d.txt"
 GLOVE_PATH: Path = Path(__file__).resolve().parent.parent.parent / "data" / GLOVE_MEMBER
 DEEP_MODEL_PATH: Path = Path(__file__).resolve().parent.parent.parent / "artifacts" / "deep.keras"
@@ -36,21 +43,19 @@ def ensure_glove(path: Path = GLOVE_PATH, url: str = GLOVE_URL) -> Path:
     if target.exists():
         return target
 
-    validated_url = validate_https_url(url, allowed_hosts=ALLOWED_GLOVE_HOSTS)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    tmp = target.with_suffix(".partial")
     try:
-        with (
-            urllib.request.urlopen(validated_url, timeout=600) as response,  # noqa: S310
-            zipfile.ZipFile(io.BytesIO(response.read())) as archive,
-        ):
+        archive_bytes = fetch_https_bytes(
+            url,
+            allowed_hosts=ALLOWED_GLOVE_HOSTS,
+            timeout=600.0,
+            max_bytes=MAX_GLOVE_BYTES,
+        )
+        with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
             payload = archive.read(GLOVE_MEMBER)
-    except (urllib.error.URLError, TimeoutError, zipfile.BadZipFile, KeyError) as exc:
-        raise DataError(f"could not fetch GloVe archive from {validated_url}: {exc}") from exc
+    except (DataError, zipfile.BadZipFile, KeyError) as exc:
+        raise DataError(f"could not fetch GloVe archive from {url}: {exc}") from exc
 
-    tmp.write_bytes(payload)
-    tmp.replace(target)
-    return target
+    return atomic_write_bytes(target, payload)
 
 
 def load_embeddings(vocabulary: dict[str, int], glove_path: Path = GLOVE_PATH) -> np.ndarray:
