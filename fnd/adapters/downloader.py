@@ -11,11 +11,12 @@ from typing import Any
 
 import pandas as pd
 
+from fnd.adapters.paths import default_data_path
 from fnd.contracts import DataError
 from fnd.core.validation import clean_corpus_frame, validate_https_url
 
 DATA_URL = "https://raw.githubusercontent.com/lutzhamel/fake-news/master/data/fake_or_real_news.csv"
-DEFAULT_DATA_PATH: Path = Path(__file__).resolve().parent.parent.parent / "data" / "news.csv"
+DEFAULT_DATA_PATH: Path = default_data_path()
 ALLOWED_DOWNLOAD_HOSTS: frozenset[str] = frozenset({"raw.githubusercontent.com"})
 MIN_CORPUS_BYTES: int = 1_000_000
 MAX_CORPUS_BYTES: int = 100_000_000

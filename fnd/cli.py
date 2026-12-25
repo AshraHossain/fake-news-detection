@@ -9,9 +9,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from fnd import data, model
-from fnd import eval as fnd_eval
+from fnd import __version__, data, model
 from fnd.adapters.mock_model import MockFakeNewsPipeline
+from fnd.adapters.paths import default_data_path, default_model_path
 
 
 def _use_mock(args: argparse.Namespace) -> bool:
@@ -82,6 +82,13 @@ def cmd_explain(args: argparse.Namespace) -> int:
 
 
 def cmd_eval(args: argparse.Namespace) -> int:
+    try:
+        from fnd import eval as fnd_eval
+    except (ImportError, RuntimeError) as exc:
+        raise model.ModelError(
+            "fnd eval requires the 'eval' extra: pip install 'fake-news-detection[eval]'"
+        ) from exc
+
     eval_argv: list[str] = []
     if _use_mock(args):
         eval_argv.append("--mock")
@@ -117,8 +124,9 @@ def _shared_options_parser() -> argparse.ArgumentParser:
 def build_parser() -> argparse.ArgumentParser:
     """Build the `fnd` CLI parser accepting global flags before or after subcommands."""
     parser = argparse.ArgumentParser(prog="fnd", description="Fake news detection")
-    parser.add_argument("--data", default=str(data.DEFAULT_PATH), help="corpus CSV path")
-    parser.add_argument("--model", default=str(model.DEFAULT_MODEL_PATH), help="model artifact")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument("--data", default=str(default_data_path()), help="corpus CSV path")
+    parser.add_argument("--model", default=str(default_model_path()), help="model artifact")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--test-size", type=float, default=0.2)
     parser.add_argument("--mock", action="store_true", help="use deterministic offline mock model")

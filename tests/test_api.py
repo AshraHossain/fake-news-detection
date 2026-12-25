@@ -204,3 +204,4 @@ def test_api_env_helpers_and_body_size_fallback(monkeypatch: pytest.MonkeyPatch)
         headers={"Content-Type": "application/json", "Content-Length": "10"},
     )
     assert resp.status_code == 413
+    assert 'Is it <span class="em">fake</span>?' in api._load_ui_html()

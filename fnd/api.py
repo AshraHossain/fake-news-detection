@@ -11,6 +11,7 @@ import time
 import uuid
 from collections.abc import Awaitable, Callable
 from functools import lru_cache
+from importlib import resources
 from pathlib import Path
 from typing import Any, Literal
 
@@ -19,7 +20,8 @@ from fastapi.responses import HTMLResponse, JSONResponse
 
 from fnd import __version__
 from fnd.adapters.mock_model import MockFakeNewsPipeline
-from fnd.adapters.storage import DEFAULT_MODEL_PATH, load_pipeline
+from fnd.adapters.paths import default_model_path
+from fnd.adapters.storage import load_pipeline
 from fnd.contracts import (
     ArticleRequest,
     ExplanationResult,
@@ -39,9 +41,13 @@ from fnd.core.security import (
     verify_token,
 )
 
-_UI_PATH = Path(__file__).resolve().parent / "static" / "index.html"
 _PUBLIC_PATHS = frozenset({"/", "/health", "/healthz", "/readyz", "/docs", "/openapi.json"})
 _PROTECTED_POST_PATHS = frozenset({"/predict", "/explain"})
+
+
+def _load_ui_html() -> str:
+    """Load the self-contained web UI via `importlib.resources` (wheel-safe)."""
+    return resources.files("fnd").joinpath("static/index.html").read_text(encoding="utf8")
 
 
 def _env_bool(name: str, default: bool = False) -> bool:
@@ -87,7 +93,7 @@ def create_app(
     """Create a configured, hardened FastAPI application instance."""
     resolved_mock = _env_bool("FND_MOCK", False) if mock_mode is None else mock_mode
     resolved_model_path = (
-        Path(os.environ.get("FND_MODEL_PATH", str(DEFAULT_MODEL_PATH)))
+        Path(os.environ.get("FND_MODEL_PATH", str(default_model_path())))
         if model_path is None
         else Path(model_path)
     )
@@ -197,7 +203,7 @@ def create_app(
 
     @application.get("/", response_class=HTMLResponse)
     def index() -> str:
-        return _UI_PATH.read_text(encoding="utf8")
+        return _load_ui_html()
 
     @application.get("/healthz", response_model=HealthStatus)
     def healthz() -> HealthStatus:

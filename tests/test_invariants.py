@@ -126,3 +126,9 @@ def test_agent_instruction_and_skill_paths_are_normalized() -> None:
 def test_web_ui_does_not_use_innerhtml_interpolation() -> None:
     html = (FND_ROOT / "static" / "index.html").read_text(encoding="utf8")
     assert ".innerHTML" not in html, "index.html must use safe DOM nodes, not innerHTML"
+
+
+@pytest.mark.unit
+def test_package_markers_and_static_assets_present() -> None:
+    assert (FND_ROOT / "py.typed").is_file(), "PEP 561 py.typed marker required for typed wheel"
+    assert (FND_ROOT / "static" / "index.html").is_file()
