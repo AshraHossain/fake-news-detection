@@ -23,10 +23,13 @@ htmlcov/
 dist/
 *.egg-info/
 
-# Local secrets & config backups
+# Local secrets, agent harness state & config backups
 .env
 .env.*
 *.bak
+.claude-flow/
+.serena/
+.swarm/
 
 # OS files
 .DS_Store

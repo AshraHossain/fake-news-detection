@@ -20,14 +20,14 @@ make typecheck
 ```bash
 make test
 ```
-Verify branch coverage is `>= 80%` (target `>= 95%`) with zero warnings or skipped offline tests.
+Verify branch coverage is `>= 90%` (target `>= 95%`) with zero warnings or skipped offline tests.
 
 ## 3. Deterministic Evaluation & Guardrail Scorecard
 ```bash
 make eval
 uv run python -m fnd.eval --json
 ```
-Confirm `guardrail_pass_rate == 1.0` and held-out synthetic accuracy/F1/ROC-AUC exceed `0.95`.
+Confirm `guardrail_pass_rate == 1.0` (`11/11` checks) and held-out synthetic accuracy/F1/ROC-AUC exceed `0.95`.
 
 ## 4. CLI Offline Mock Verification
 ```bash

@@ -86,10 +86,10 @@ def test_downloader_load_frame_and_mocked_network(
 
     class _FakeResp:
         def __init__(self, payload: bytes) -> None:
-            self._payload = payload
+            self._stream = io.BytesIO(payload)
 
-        def read(self) -> bytes:
-            return self._payload
+        def read(self, size: int = -1) -> bytes:
+            return self._stream.read(size)
 
         def __enter__(self) -> _FakeResp:
             return self
@@ -97,7 +97,18 @@ def test_downloader_load_frame_and_mocked_network(
         def __exit__(self, *args: object) -> None:
             return None
 
-    monkeypatch.setattr(downloader.urllib.request, "urlopen", lambda *a, **k: _FakeResp(padded))
+    class _FakeOpener:
+        def __init__(self, fn: Any) -> None:
+            self._fn = fn
+
+        def open(self, url: str, timeout: float = 60.0) -> Any:
+            return self._fn(url, timeout=timeout)
+
+    monkeypatch.setattr(
+        downloader.urllib.request,
+        "build_opener",
+        lambda *handlers: _FakeOpener(lambda *a, **k: _FakeResp(padded)),
+    )
     dl_path = tmp_path / "dl" / "news.csv"
     result_path = downloader.download_corpus(dl_path, force=True)
     assert result_path.exists()
@@ -108,17 +119,127 @@ def test_downloader_load_frame_and_mocked_network(
     assert len(downloader.load_frame(auto_path, auto_download=True)) == len(synthetic_frame)
 
     # Implausibly small download rejected
-    monkeypatch.setattr(downloader.urllib.request, "urlopen", lambda *a, **k: _FakeResp(b"tiny"))
+    monkeypatch.setattr(
+        downloader.urllib.request,
+        "build_opener",
+        lambda *handlers: _FakeOpener(lambda *a, **k: _FakeResp(b"tiny")),
+    )
     with pytest.raises(contracts.DataError, match="implausibly small"):
         downloader.download_corpus(tmp_path / "small.csv", force=True)
 
-    # Network failure wrapped in DataError
+    # Bounded retries with backoff: transient failure then success
+    attempts = {"n": 0}
+    sleeps: list[float] = []
+
+    def _flaky(url: str, timeout: float = 60.0) -> _FakeResp:
+        attempts["n"] += 1
+        if attempts["n"] == 1:
+            raise TimeoutError("transient")
+        return _FakeResp(b"ok-bytes")
+
+    monkeypatch.setattr(
+        downloader.urllib.request,
+        "build_opener",
+        lambda *handlers: _FakeOpener(_flaky),
+    )
+    fetched = downloader.fetch_https_bytes(
+        downloader.DATA_URL,
+        allowed_hosts=downloader.ALLOWED_DOWNLOAD_HOSTS,
+        max_bytes=1024,
+        max_retries=3,
+        sleep_fn=sleeps.append,
+    )
+    assert fetched == b"ok-bytes"
+    assert attempts["n"] == 2
+    assert sleeps == [0.5]
+
+    # Kill switch after 3 failed retries raises DataError
+    retry_sleeps: list[float] = []
+
     def _boom(*args: object, **kwargs: object) -> object:
         raise urllib.error.URLError("offline")
 
-    monkeypatch.setattr(downloader.urllib.request, "urlopen", _boom)
-    with pytest.raises(contracts.DataError, match="could not download"):
-        downloader.download_corpus(tmp_path / "fail.csv", force=True)
+    monkeypatch.setattr(
+        downloader.urllib.request,
+        "build_opener",
+        lambda *handlers: _FakeOpener(_boom),
+    )
+    with pytest.raises(contracts.DataError, match="after 3 attempt"):
+        downloader.fetch_https_bytes(
+            downloader.DATA_URL,
+            allowed_hosts=downloader.ALLOWED_DOWNLOAD_HOSTS,
+            max_retries=3,
+            sleep_fn=retry_sleeps.append,
+        )
+    assert retry_sleeps == [0.5, 1.0]
+
+    # Oversized response exceeds max_bytes without retrying
+    oversize_calls = {"n": 0}
+
+    def _huge(*args: object, **kwargs: object) -> _FakeResp:
+        oversize_calls["n"] += 1
+        return _FakeResp(b"x" * 200)
+
+    monkeypatch.setattr(
+        downloader.urllib.request,
+        "build_opener",
+        lambda *handlers: _FakeOpener(_huge),
+    )
+    with pytest.raises(contracts.DataError, match="exceeds max size"):
+        downloader.fetch_https_bytes(
+            downloader.DATA_URL,
+            allowed_hosts=downloader.ALLOWED_DOWNLOAD_HOSTS,
+            max_bytes=64,
+            sleep_fn=lambda _: None,
+        )
+    assert oversize_calls["n"] == 1
+
+    # Invalid fetch bounds rejected
+    with pytest.raises(ValueError, match="max_bytes"):
+        downloader.fetch_https_bytes(downloader.DATA_URL, max_bytes=0)
+    with pytest.raises(ValueError, match="max_retries"):
+        downloader.fetch_https_bytes(downloader.DATA_URL, max_retries=0)
+
+    # Redirect handler re-validates every hop against HTTPS + host allowlist
+    import urllib.request as urllib_req
+
+    handler = downloader._SafeHTTPSRedirectHandler(downloader.ALLOWED_DOWNLOAD_HOSTS)
+    req = urllib_req.Request(
+        "https://raw.githubusercontent.com/lutzhamel/fake-news/master/data/fake_or_real_news.csv"
+    )
+    for bad_target in (
+        "http://raw.githubusercontent.com/file.csv",
+        "https://169.254.169.254/latest/meta-data",
+        "https://evil.example.com/steal.csv",
+    ):
+        with pytest.raises(contracts.DataError):
+            handler.redirect_request(req, None, 302, "Found", {}, bad_target)  # type: ignore[arg-type]
+
+    ok_redirect = handler.redirect_request(
+        req,
+        None,  # type: ignore[arg-type]
+        302,
+        "Found",
+        {},  # type: ignore[arg-type]
+        "https://raw.githubusercontent.com/lutzhamel/fake-news/main/data/fake_or_real_news.csv",
+    )
+    assert ok_redirect is not None
+    assert ok_redirect.full_url.startswith("https://raw.githubusercontent.com/")
+
+    # atomic_write_bytes cleans up .partial file on write/replace error
+    failed_target = tmp_path / "atomic_fail.bin"
+    orig_replace = Path.replace
+
+    def _fail_replace(self: Path, target: Path) -> Path:
+        if self.name.endswith(".partial"):
+            raise OSError("rename failed")
+        return orig_replace(self, target)
+
+    monkeypatch.setattr(Path, "replace", _fail_replace)
+    with pytest.raises(OSError, match="rename failed"):
+        downloader.atomic_write_bytes(failed_target, b"data")
+    assert not failed_target.exists()
+    assert not failed_target.with_suffix(".bin.partial").exists()
 
 
 @pytest.mark.unit
@@ -164,17 +285,7 @@ def test_deep_keras_adapter_offline_with_mocked_tensorflow(
         zf.writestr(deep.GLOVE_MEMBER, glove_content)
     zip_bytes = buf.getvalue()
 
-    class _FakeResp:
-        def read(self) -> bytes:
-            return zip_bytes
-
-        def __enter__(self) -> _FakeResp:
-            return self
-
-        def __exit__(self, *args: object) -> None:
-            return None
-
-    monkeypatch.setattr(deep_keras.urllib.request, "urlopen", lambda *a, **k: _FakeResp())
+    monkeypatch.setattr(deep_keras, "fetch_https_bytes", lambda *a, **k: zip_bytes)
     extracted = deep.ensure_glove(glove_file)
     assert extracted == glove_file
     assert glove_file.exists()
@@ -182,12 +293,16 @@ def test_deep_keras_adapter_offline_with_mocked_tensorflow(
     assert deep.ensure_glove(glove_file) == glove_file
 
     # Corrupt zip / network failure raises DataError
-    def _bad_glove(*args: object, **kwargs: object) -> object:
-        raise urllib.error.URLError("offline")
+    def _bad_glove(*args: object, **kwargs: object) -> bytes:
+        raise contracts.DataError("offline")
 
-    monkeypatch.setattr(deep_keras.urllib.request, "urlopen", _bad_glove)
+    monkeypatch.setattr(deep_keras, "fetch_https_bytes", _bad_glove)
     with pytest.raises(contracts.DataError, match="could not fetch GloVe"):
         deep.ensure_glove(tmp_path / "missing_glove.txt")
+
+    monkeypatch.setattr(deep_keras, "fetch_https_bytes", lambda *a, **k: b"not-a-zip")
+    with pytest.raises(contracts.DataError, match="could not fetch GloVe"):
+        deep.ensure_glove(tmp_path / "corrupt_glove.txt")
 
     # Test load_embeddings
     emb = deep.load_embeddings({"shocking": 1, "unknownword": 2}, glove_path=glove_file)

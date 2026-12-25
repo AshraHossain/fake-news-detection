@@ -12,7 +12,6 @@ script downloads LIAR over HTTPS, maps its 6 labels onto FAKE/REAL, and prints t
 from __future__ import annotations
 
 import sys
-import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -20,10 +19,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 from fnd import model
-from fnd.core.validation import validate_https_url
+from fnd.adapters.downloader import atomic_write_bytes, fetch_https_bytes
 
 LIAR_URL = "https://raw.githubusercontent.com/thiagorainmaker77/liar_dataset/master/test.tsv"
 ALLOWED_LIAR_HOSTS: frozenset[str] = frozenset({"raw.githubusercontent.com"})
+MAX_LIAR_BYTES: int = 10_000_000
 LIAR_PATH = Path(__file__).resolve().parent.parent / "data" / "liar_test.tsv"
 
 # LIAR's 6-way truthfulness scale collapsed to the model's binary labels.
@@ -40,12 +40,13 @@ LABEL_MAP: dict[str, str] = {
 def load_liar() -> tuple[list[str], list[str]]:
     """Load cached LIAR test statements or download them once over HTTPS."""
     if not LIAR_PATH.exists():
-        LIAR_PATH.parent.mkdir(parents=True, exist_ok=True)
-        validated = validate_https_url(LIAR_URL, allowed_hosts=ALLOWED_LIAR_HOSTS)
-        tmp = LIAR_PATH.with_suffix(".partial")
-        with urllib.request.urlopen(validated, timeout=60) as response:  # noqa: S310
-            tmp.write_bytes(response.read())
-        tmp.replace(LIAR_PATH)
+        payload = fetch_https_bytes(
+            LIAR_URL,
+            allowed_hosts=ALLOWED_LIAR_HOSTS,
+            timeout=60.0,
+            max_bytes=MAX_LIAR_BYTES,
+        )
+        atomic_write_bytes(LIAR_PATH, payload)
 
     statements: list[str] = []
     labels: list[str] = []

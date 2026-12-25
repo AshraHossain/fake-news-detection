@@ -68,6 +68,8 @@ def test_cli_full_offline_lifecycle_and_subparser_flags(
     assert cli.main(["eval", "--json"]) == 0
     scorecard = json.loads(capsys.readouterr().out)
     assert scorecard["guardrail_pass_rate"] == 1.0
+    assert scorecard["guardrails_total"] == 11
+    assert scorecard["guardrails_passed"] == 11
     assert scorecard["accuracy"] >= 0.95
     assert cli.main(["eval", "--mock"]) == 0
     assert "Offline Evaluation Scorecard (mock)" in capsys.readouterr().out
@@ -116,6 +118,8 @@ def test_eval_runner_modes_and_cli_entry(capsys: pytest.CaptureFixture[str]) -> 
     assert scorecard.f1_fake >= 0.95
     assert scorecard.roc_auc >= 0.95
     assert scorecard.guardrail_pass_rate == 1.0
+    assert scorecard.guardrails_total == 11
+    assert scorecard.guardrails_passed == 11
     assert scorecard.p50_latency_ms >= 0.0
     assert scorecard.p95_latency_ms >= scorecard.p50_latency_ms
 
@@ -170,3 +174,16 @@ def test_crossdomain_eval_script_offline(
     output = capsys.readouterr().out
     assert "LIAR cross-domain test: 2 statements" in output
     assert "cross-domain accuracy (LIAR)" in output
+
+    # Verify download path uses safe fetch + atomic write when file does not exist yet
+    dl_liar = tmp_path / "downloaded_liar.tsv"
+    monkeypatch.setattr(crossdomain_eval, "LIAR_PATH", dl_liar)
+    monkeypatch.setattr(
+        crossdomain_eval,
+        "fetch_https_bytes",
+        lambda *a, **k: ("\n".join(lines) + "\n").encode("utf8"),
+    )
+    stmts, lbls = crossdomain_eval.load_liar()
+    assert dl_liar.exists()
+    assert len(stmts) == 2
+    assert lbls == ["FAKE", "REAL"]

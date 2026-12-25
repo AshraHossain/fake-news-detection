@@ -21,6 +21,8 @@ jobs:
         run: uv sync --frozen --group dev
       - name: Run lint, typecheck, offline tests + branch coverage, and eval scorecard
         run: make check
+      - name: Audit pinned dependencies for known vulnerabilities
+        run: make audit
 
   docker:
     runs-on: ubuntu-latest
